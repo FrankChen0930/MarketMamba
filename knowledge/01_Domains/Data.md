@@ -1,3 +1,9 @@
+## F2 既有 operational 輸出盤點 — 2026-11-28
+
+[F2 報告](../../reports/live_reference_f2_20261128.md)盤點 20 個 kept48 原來源消費檔；主 checkout `Data/processed_v6` 的這 20 個檔 realpath 全在既有 Windows processed_v6。唯讀檔案觀測及逐檔 hash／mtime／欄位／尾端日期保存於主 checkout `.artifacts/live-reference/f2-20261128-builder/source_inventory.json`，另封存 20 檔 723,618,848 bytes 的固定私有輸入。這不表示每次 fetch 都重寫 20 檔，也不刷新 scheduler enabled／last-run observation。
+
+本次 operational 路徑有 17/20 整檔 hash 與舊 prepared 不同；前次 T2 14/20 指的是另一個 `Data/v7_through_20260911/processed_v6`，兩根不能混用或把整檔尾端新增直接說成歷史值漂移。最新價格存量日 2026-11-27 共 1,941 檔，macro 當日有 Date 卻六欄 NaN，維持 BLOCKED／0 列。公開 MOPS 月營收現成 parser 缺 publication／receipt／scope／currency／版本完整證據；只評估，不抓取、不替換凍結 TEJ 五欄。
+
 ## 第三步洩漏稽核來源語義 — 2026-11-28
 
 [稽核報告 T1](../../reports/leak_audit_20261128.md)以2024-01-05／04-30／07-04的原始 cache、processed 與 prepared 逐層對照：2330 的 `Securities_Balance` 分別為1426／326／7732，精確等於當日原始借券成交 `volume` 加總，不能僅憑名稱當成借券餘額或每週資料。這三個實例不認證全部歷史的餘額語義；原48欄／正式Data沒有變動。集保 Week 與月資料 period 不能等同 publication_at；國際數據同曆日也不能等同台股收盤可得。缺 receipt／vintage 仍列 LAG_RISK／UNKNOWN。

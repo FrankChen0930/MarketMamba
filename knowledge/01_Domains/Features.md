@@ -1,3 +1,11 @@
+## 每日參考 B190 與既有 lagus 補證 — 2026-11-28
+
+[F2 adapter](../../tools/live_reference_features.py)沿用原 raw reader／OHLC quarantine／gap_safe_features／PIT size override／matrix materializer／c0plus／TEJ monthly_events。原 shared X 還含七個 US／商品／匯率／Fear_Greed 欄的前 observed session 轉換；從 unlagged E5 重建全 7,423,927×48 後檔案 SHA 精確等於凍結 shared。此前 T1/T2 同曆日解讀限 raw／prepared，不能用來認定實際已 lagus 的第三步 X 同日讀入美國值。原 lagus 腳本 provenance 仍 STOP，沒有放寬 strict PIT 或另開 lag-US 家族。
+
+[F2 報告](../../reports/live_reference_f2_20261128.md)把現行 raw 來源差異、缺值、既有 lagus 接線與模型版本分開。當日來源缺日期／payload／必要股鍵即 BLOCKED，既有 lag 不是缺源替代；internal base48 非有限值的原補零規則另保留 lineage。原 185＋5 欄序、全部股票市場截面與月營收事件時鐘不變，候選 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，全欄 raw 僅完成 49/61 區塊，1,408/1,952 檔診斷為 PARTIAL；市場價格聚合仍使用全部股票 raw 重算。完整現行來源驗收仍待完成。
+
+F2 固定子集合 30 日 41,450×190：168 欄相同、22 欄不同；同 fold2026 三 seed 每日 Spearman 最低 0.910294／平均 0.963798，未達固定 0.99。原 shared 重建 B190 對 eval 0 差異、原 2026 分數重現差 0；現行來源漂移仍待完整 universe／vintage 追查，NOT_ACCEPTED。
+
 ## 第三步價格水準與來源時鐘稽核 — 2026-11-28
 
 36個 matched CPU refits 依固定門檻為早期MINOR（IC下降0.007036）、後期NOT_MATERIAL（下降−0.002744），未達material≥0.02。指定15欄無尺度化不能解釋原IC的大部分；不因此推定其他來源無洩漏。原shared端到端擾動仍未重現，僅現存來源48欄子建構15/15 bitwise通過；14/20來源整檔及helper hashes與舊prepared identity不同。

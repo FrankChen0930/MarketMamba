@@ -1,3 +1,13 @@
+## F2 每日參考特徵接線候選 — 2026-11-28
+
+[報告](../../reports/live_reference_f2_20261128.md)、[adapter](../../tools/live_reference_features.py)、[CPU 驗證 driver](../../tools/live_reference_f2_audit.py)及[新增測試](../../tests/test_live_reference_features.py)為指派 `builder_live_f2`、detached `4eb2f9f` 的有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不 commit／push。私有產物在主 checkout `.artifacts/live-reference/f2-20261128-builder/`，不讀 blind、不訓練／使用 GPU、不改 Data／排程／正式權重。
+
+數值接線補證：原 prepared 的指定 30 日 56,203×48 與 unlagged E5 逐值 0 差異；七欄 `SPX_Return/VIX/TNX/Gold_Return/Oil_Return/USD_TWD/Fear_Greed` 前 observed session 的既有 lagus 轉換重建 7,423,927×48 後，完整檔案 SHA 精確等於第三步 shared X。前次 T1/T2 的 raw／prepared 同日解讀不能直接套到實際已 lagus 的 shared；舊稽核報告保留，原 lagus 程式 provenance 未恢復、strict PIT／execution STOP 不變。
+
+現行 DataFetch raw 全欄重播在 120 分鐘上限內僅完成 49/61 區塊；固定前 1,408/1,952 檔的 30 日 190 欄／三 seed 比較為 PARTIAL，全部股票的市場價格聚合支援另已從 raw 重算。沒有全宇宙 complete pointer，不能宣稱服務一致。最新存量 2026-11-27 有 1,941 檔價格，macro 六欄當日缺值，adapter BLOCKED／0 列；合格 calendar／universe／receipt／TEJ 日更仍未知。磁碟觀測不刷新 scheduler observation；production authority／前瞻家族不變。Next：由協調者依 manifest 接續剩餘全宇宙重播與固定 0.99 Spearman gate，再由協調者獨立複核與 Human acceptance。
+
+F2 固定子集合 30 日 41,450×190：168 欄相同、22 欄不同；同 fold2026 三 seed 每日 Spearman 最低 0.910294／平均 0.963798，未達固定 0.99。原 shared 重建 B190 對 eval 0 差異、原 2026 分數重現差 0；現行來源漂移仍待完整 universe／vintage 追查，NOT_ACCEPTED。
+
 ## 第三步已曝光歷史洩漏稽核 — 2026-11-28
 
 36/36 CPU fits：audit A190→scalefree191 的平均IC早期0.162916→0.155880（下降0.007036，MINOR），後期0.151981→0.154725（下降−0.002744，NOT_MATERIAL）；未達任一期間下降0.02的material門檻，不能把高IC主要歸因這15個價格量綱欄。T2現存來源子建構15/15、0差異，但14/20 raw source及helper hash與舊prepared不同，原shared完整重播仍未證實。T5十次洗牌均接近0。T6主情境淨年化14.36%／21.65%、同宇宙超額9.65%／10.59%，只覆蓋至2026-05-22；−100%敏感度淨年化9.73%／18.91%。這些數字仍受T1來源與T4存活者偏差限制，不能解除strict PIT／execution STOP或更動前瞻家族。

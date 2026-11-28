@@ -1,3 +1,13 @@
+## F2 frozen B190 接線補證界線 — 2026-11-28
+
+[原決定](../../tasks/decision-live-reference-20261128.md)、第三步原 bundle／model／matrix hashes 仍控制 B190；新 [F2 報告](../../reports/live_reference_f2_20261128.md)與 [adapter](../../tools/live_reference_features.py)只作 branch-local 工程候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。沒有 machine authority-map repin、來源准入、部署或前瞻 supersession。
+
+指定 shared X hash `9778392d…b55363` 實際包含七欄前 observed session 的既有 lagus；本輪用 c0plus 原 lagged 純函式，從明示 unlagged E5 重建完整 X 並逐檔 SHA 相同。這澄清先前 T1/T2 raw→cache→materializer 的來源鏈還缺既有 lagus 一步；同日美國值的指控不能直接升格為實際 shared 的事實。原程式 provenance 未恢復，沿用 [WP3 mask 的既有 STOP](../../reports/forward_wp3_mask_20261126.md)，不因數值復原解除 PIT／lifecycle／execution gate。
+
+現行 DataFetch 來源僅完成 49/61 全欄 raw 區塊，固定 1,408/1,952 檔比較為 PARTIAL；全市場價格聚合支援另從完整 raw 重算。全宇宙與模型一致性仍待完整驗收，最新日明確 BLOCKED；不能由檔案存在、fixture 通過或舊 hash 來源重建推定每日可用。前次歷史報告與 artifacts 不改寫；新證據／限制以 F2 私有 manifest 及獨立審查為準，完成不等於 Human acceptance。
+
+F2 固定子集合 30 日 41,450×190：168 欄相同、22 欄不同；同 fold2026 三 seed 每日 Spearman 最低 0.910294／平均 0.963798，未達固定 0.99。原 shared 重建 B190 對 eval 0 差異、原 2026 分數重現差 0；現行來源漂移仍待完整 universe／vintage 追查，NOT_ACCEPTED。
+
 ## 第三步洩漏稽核導航 — 2026-11-28
 
 [洩漏稽核](../../reports/leak_audit_20261128.md)及 [leak_audit_run.py](../../tools/leak_audit_run.py)只提供已曝光歷史的 branch-local 稽核與新增對照擬合。原 bundle／keys／labels／sample／target／LightGBM 參數仍為第三步 machine authority；原 A185／B190 不重新命名，報告的 audit A190 明指原 B。新 transformed matrix、模型與預測只屬主 checkout `.artifacts/leak-audit/run-20261128-builder/` 的研究稽核證據，不 supersede 凍結規格、來源 gate、決定檔、前瞻家族或 production authority。
