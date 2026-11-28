@@ -59,3 +59,15 @@ push 失敗會保留本機 commit 與 exit 非0；恢復連線／權限後重跑
 ## 停用
 
 尚未啟用時無需操作。日後若已註冊，協調者只停用獨立 `MarketMamba_LiveReference` task，或從 action 暫時改用 DryRun；不更改或停止 DataFetch／PIT ledger。移除本工具不等於刪除 live-results 歷史或私有 artifacts。不要新增 wakeup、通知或其他 recurring jobs。
+
+## 已註冊（2026-11-29 06:3x Asia/Taipei，協調者依 Human「剩下的就交給你了」授權）
+
+- Windows 排程 `\MarketMamba_LiveReference`，註冊腳本是 [register_live_reference_task.ps1](register_live_reference_task.ps1)，包裝腳本另存一份在 `D:\Desktop\work\ProjectForMe\MarketMamba-ops\live_reference_nightly.ps1`。
+- 觸發條件：
+  - `\MarketMamba_DataFetch` 完成時（EventID 102），延遲 5 分鐘；
+  - 每天 08:00 起每小時一次；
+  - 使用者登入後 10 分鐘。
+- 執行設定：StartWhenAvailable、IgnoreNew（不重疊執行）、時間上限 2 小時、不喚醒電腦。
+- 首次手動觸發 exit 0，沒有新資料時約 20 秒結束。`live-results` 分支首次推送是 `5a6793d`。
+- 公開網址：`https://raw.githubusercontent.com/FrankChen0930/MarketMamba/live-results/data/reference/{status,latest}.json`
+- 停用：`Disable-ScheduledTask -TaskName MarketMamba_LiveReference`；移除：`Unregister-ScheduledTask -TaskName MarketMamba_LiveReference -Confirm:$false`。這兩個指令都不影響 DataFetch 與 PIT ledger。
