@@ -1,3 +1,13 @@
+## F3 現行資料參考線候選 — 2026-11-29
+
+[F3 報告](../../reports/live_reference_f3_20261129.md)、[CPU 重建／固定訓練工具](../../tools/live_reference_train.py)、[每日 CLI](../../tools/live_reference.py)與[測試](../../tests/test_live_reference.py)屬本次有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。依[11/29 Human 補充決定](../../tasks/decision-live-reference-20261128.md)，參考模型改用現行資料重訓，推論目標為 DataFetch 後每晚；本輪沒有啟用或更動排程、production 或前瞻 origin 模型。
+
+gate已改為原macro helper後取lagus前一observed session；週頻驗原ffill。完整byte oracle 7,423,927×48 SHA相同；61批重播得到 **7,519,992×190**，六固定模型各500,000樣本／200trees。獨立近21日raw與近20日 **38,439×190 bitwise差異0**；OOT共同153日IC新0.1044329865、原B0.0991560359，差+0.0052769506，未超過0.02。
+
+**整體BLOCKED，F3(c)及每日OK驗收未通過**：原價格9/20（週日）只有5276／5878兩列，法人與融資融券0列；該observed session使最新11/27的1,910有效cohort列全部W60不合格。未刪日、放寬60日或改正式Data。私有1,910列finite分數只作不合格診斷，未公開；真CLI exit2、無成功state／latest。需合格正向日曆與來源修復後，以新identity重建。模型／報告完成不是Human acceptance。
+
+來源的逐列還原價、receipt／PIT／交易所 lifecycle／下一交易日資格未因此獲證；目前 processed 價格不含實際金額，tradable 缺證據為 false。新 vintage 需完整 CPU 特徵刷新，partial 不可推論。每日 atomics、補跑、公開 allowlist 與 late 使用獨立 tests；builder 完成不是 Human acceptance。私有產物沿用主 checkout `.artifacts/live-reference/f3-20261129-builder/` 及指定 models／daily／public，無 commit／push；交接須保存 dirty patch。
+
 ## F2 每日參考特徵接線候選 — 2026-11-28
 
 [報告](../../reports/live_reference_f2_20261128.md)、[adapter](../../tools/live_reference_features.py)、[CPU 驗證 driver](../../tools/live_reference_f2_audit.py)及[新增測試](../../tests/test_live_reference_features.py)為指派 `builder_live_f2`、detached `4eb2f9f` 的有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不 commit／push。私有產物在主 checkout `.artifacts/live-reference/f2-20261128-builder/`，不讀 blind、不訓練／使用 GPU、不改 Data／排程／正式權重。

@@ -72,12 +72,15 @@ def lag_us_features(values, date_idx, calendar, *, out=None):
     return result
 
 
-def source_reasons(frames, as_of, stocks=None):
-    """A source carrying yesterday's date cannot satisfy today's gate.
+def source_reasons(frames, as_of, stocks=None, *, calendar=None):
+    """Use session-aware gate when calendar is supplied (all inference paths).
 
-    This checks stored observations, not receipt/vintage certification. A row
-    fabricated upstream with today's date remains a provenance blocker.
+    Without a calendar this retains F2's raw same-day inventory diagnostic,
+    which cannot certify lagus. It must not be used for inference admission.
+    Stored observations never certify receipt/vintage provenance.
     """
+    if calendar is not None:
+        return source_gate(frames, as_of, stocks, calendar=calendar)['reasons']
     reasons = []
     for name in DAILY_SOURCES:
         f = frames.get(name)
@@ -95,6 +98,86 @@ def source_reasons(frames, as_of, stocks=None):
                 if column not in today or today.empty or not np.isfinite(pd.to_numeric(today[column], errors='coerce')).all():
                     reasons.append(name + ':' + column + ':MISSING_T_VALUE')
     return reasons
+
+
+def source_gate(frames, as_of, stocks=None, *, calendar):
+    """Reference numeric gate. Does not certify receipt, PIT or executability.
+
+    US values are evaluated by the ORIGINAL merge helper then lagus primitive.
+    No alternative holiday calendar, extra ffill or hand-coded default exists.
+    Daily Taiwan payload checks retain F2's rules. Weekly holdings require an
+    observation on a price session in the current contiguous stock segment.
+    """
+    from marketmamba.data.feature_engineer import _merge_macro, _merge_holdings
+    t = pd.Timestamp(as_of)
+    days = pd.DatetimeIndex(calendar)
+    if not days.is_unique or not days.is_monotonic_increasing or t not in days:
+        raise ValueError('STOP gate calendar')
+    days = days[days <= t]
+    clipped = clip_sources(frames, t)
+    # Keep every non-US daily rule unchanged; macro needs TWII today only.
+    shim = dict(clipped)
+    macro = shim.get('macro')
+    if macro is not None:
+        shim['macro'] = macro.copy()
+        for c in DAILY_PAYLOADS['macro'][1:]:
+            shim['macro'][c] = 1.  # removed from this daily-only validation
+    reasons = source_reasons(shim, t, stocks)
+    values = {}
+    if macro is None or macro.empty:
+        reasons.append('macro:NO_HISTORY_FOR_LAGUS')
+    else:
+        # At least one finite source observation is necessary. Missing holiday
+        # payloads themselves follow the frozen helper, including its defaults.
+        aliases = {'SPX':('SPX','US_QQQ'), 'VIX':('VIX','US_VIX'), 'TNX':('TNX','US_TNX'),
+                   'Gold':('Gold',), 'Oil':('Oil',), 'USD_TWD':('USD_TWD',)}
+        previous = days[max(len(days)-2, 0)]
+        history = macro[pd.to_datetime(macro.Date) <= previous]
+        for c, candidates in aliases.items():
+            cols = [v for v in candidates if v in history]
+            if not cols or not np.isfinite(history[cols].apply(pd.to_numeric, errors='coerce').to_numpy(float)).any():
+                reasons.append('macro:'+c+':NO_LAGUS_HISTORY')
+        grid = pd.DataFrame({'Date':days})
+        merged = _merge_macro(grid, macro, clipped.get('fear_greed'), clipped.get('business_indicator'),
+                              clipped.get('fed_rate'), clipped.get('futures_inst'), clipped.get('options_inst'))
+        x = np.zeros((len(days),48),np.float32)
+        for c in LAG_US:
+            x[:,feature_names().index(c)] = merged[c].to_numpy(np.float32)
+        shifted = lag_us_features(x, np.arange(len(days)), days)
+        values = {c:float(shifted[-1,feature_names().index(c)]) for c in LAG_US}
+        if not np.isfinite(list(values.values())).all():
+            reasons.append('macro:NONFINITE_AFTER_HELPER_LAGUS')
+            values={c:v if np.isfinite(v) else None for c,v in values.items()}
+    holdings = clipped.get('holdings')
+    prices = clipped.get('prices')
+    if holdings is None or holdings.empty:
+        reasons.append('holdings:NO_FFILL_OBSERVATION')
+    else:
+        wanted = list(map(str, stocks)) if stocks is not None else sorted(holdings.stock_id.astype(str).unique())
+        price_groups=prices.groupby(prices.stock_id.astype(str),sort=False).indices if prices is not None and 'stock_id' in prices else None
+        holding_groups=holdings.groupby(holdings.stock_id.astype(str),sort=False).indices
+        # Replay helper availability before fillna(0), using actual price dates
+        # and the last contiguous segment, as gap_safe_features does.
+        for code in wanted:
+            if price_groups is not None:
+                segment=prices.iloc[price_groups.get(code,np.empty(0,dtype=int))]
+                if 'observation_valid' in segment:segment=segment[segment.observation_valid.eq(True)]
+                ds = pd.DatetimeIndex(segment.Date).sort_values().unique()
+                ds = ds[ds.isin(days)]
+                pos = days.get_indexer(ds)
+                cuts = np.flatnonzero(np.diff(pos)!=1)+1
+                if len(cuts):ds=ds[cuts[-1]:]
+            else:
+                ds = days
+            h = holdings.iloc[holding_groups.get(code,np.empty(0,dtype=int))]
+            result = _merge_holdings(pd.DataFrame({'Date':ds,'stock_id':code}),h,availability_flags=True)
+            if result.empty or not bool(result['Avail_Holdings'].iloc[-1]):
+                reasons.append('holdings:NO_FFILL_OBSERVATION'+(':'+code if stocks is not None else ''))
+    return dict(reasons=list(dict.fromkeys(reasons)), lagus_source_session=str(days[max(len(days)-2,0)].date()),
+                lagus_values=values, rules={'daily':'F2 same-day payload/stock coverage except lagus US',
+                'US':'original _merge_macro then lag_us_features; helper defaults preserved',
+                'weekly':'original _merge_holdings availability before fillna, contiguous price segment',
+                'monthly':'original monthly_events effective_session and as-of ffill; no daily publication required'})
 
 
 def clip_sources(frames, as_of):
@@ -315,10 +398,10 @@ def main():
     if a.out.exists():
         raise ValueError('STOP output attempt already exists')
     stocks = json.loads(a.universe.read_text()); days = np.load(a.calendar)
-    frames = load_sources(a.data_root, stocks, as_of_only=a.as_of)
-    reasons = source_reasons(frames, a.as_of, stocks)
+    frames = load_sources(a.data_root, stocks)
+    reasons = source_reasons(frames, a.as_of, stocks, calendar=days)
     reasons += [name + ':MISSING_SOURCE' for name in REQUIRED_KEPT48_SOURCES if frames.get(name) is None]
-    base = replay_base(load_sources(a.data_root, stocks), days, a.as_of) if not reasons else None
+    base = replay_base(frames, days, a.as_of) if not reasons else None
     result = assemble(base, a.as_of, days, stocks, pd.read_parquet(a.events), reasons)
     a.out.mkdir(parents=True, exist_ok=False)
     values = result.pop('matrix')

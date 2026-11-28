@@ -1,3 +1,11 @@
+## F3 現行來源參考重建 — 2026-11-29
+
+終局：完整矩陣7,519,992列、六模型完成，但9/20（週日）原價格只有5276／5878兩列，法人／融資融券當日0列；被納入observed calendar使最新1,910列全部W60不合格，**BLOCKED**。不為此刪正式Data、用weekday猜交易日或改frozen研究；需合格正向calendar與新artifact identity後重驗。近20日190欄0差異不能消除日曆／來源限制。
+
+[F3 報告](../../reports/live_reference_f3_20261129.md)與[重建工具](../../tools/live_reference_train.py)封存現行20檔來源、完整 realpath／SHA；沿用原研究1,952代碼，9/11後以同 cohort 的有效價格 keys 延伸，W60仍要求連續觀測。這不是補齊交易所 lifecycle 或新上市准入。最新11/27、20-session maturity cutoff10/30，完整重播／模型結果以本輪私有 complete manifests 為準。
+
+現行 `prices_raw` 無實際金額；舊 raw-cache 最新對應日亦缺，不能用調整價乘成交量作交易篩選。yfinance調整價與直接來源fallback混合、逐列還原證據、receipt／PIT仍UNKNOWN；F3只提供參考診斷。未取得資料、不改正式Data、未刷新scheduler observation；`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
 ## F2 既有 operational 輸出盤點 — 2026-11-28
 
 [F2 報告](../../reports/live_reference_f2_20261128.md)盤點 20 個 kept48 原來源消費檔；主 checkout `Data/processed_v6` 的這 20 個檔 realpath 全在既有 Windows processed_v6。唯讀檔案觀測及逐檔 hash／mtime／欄位／尾端日期保存於主 checkout `.artifacts/live-reference/f2-20261128-builder/source_inventory.json`，另封存 20 檔 723,618,848 bytes 的固定私有輸入。這不表示每次 fetch 都重寫 20 檔，也不刷新 scheduler enabled／last-run observation。

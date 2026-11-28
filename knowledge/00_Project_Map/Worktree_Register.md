@@ -1,3 +1,12 @@
+## F3 每日參考線 builder — 2026-11-29
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mx0lwri3-da514e/builder_live_f3`；只修lagus／週頻gate、現行B190 CPU重建與固定六fits、每日CLI與tests／報告／導航。
+- Path／branch／base：既有 `.worktrees/ruflo-workers/run-mx0lwri3-da514e/builder_live_f3`，detached HEAD/base `51ddaa5f8237b210ca60d1da6b42bc9bf4ffa354`；created UNKNOWN、接手2026-11-29、retired N/A，起始clean。Human禁止commit／push／merge，交接保留指定dirty patch，不新增／移除worktree。
+- State／authority：[F3報告](../../reports/live_reference_f3_20261129.md)及[決定](../../tasks/decision-live-reference-20261128.md)界定範圍；`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。61批／7,519,992×190／六fits完成，bitwise0、OOT差+0.005277；9/20稀疏session令最新W60=0，真CLI exit2／BLOCKED、無成功state，F3(c)未通過。需新identity修復驗收，無production authority。
+- Artifact／merge dependencies：GENERATED私有產物在主checkout `.artifacts/live-reference/f3-20261129-builder/` 及指定 models／daily／public；需保存唯一source patch、原始來源／完整批次／模型hash與報告。沒有改frozen bundle、Data或V6/models。
+- Safe removal：先保存no-commit patch與唯一artifacts、確認manifest references與可重建性；另案退休並確認history保留／clean前不可移除。
+- Runtime：WSL本機CPU，pilot09既有venv；helper初始化root `/tmp/marketmamba-live-reference-runtime`，實際Data來源顯式唯讀。無網路／GPU／新agents／排程／wakeup；不更新外部runtime observed_at。
+
 ## 年報具名率 builder — 2026-11-28
 
 - Purpose／owner／task：Human／Codex builder，`job-run-mwz6kjr0-686acf/builder_ar_gate`；固定20份年報具名率盤點、私有CSV／公開彙總及knowledge，不含獨立審查。

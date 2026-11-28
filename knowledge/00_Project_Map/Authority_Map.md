@@ -1,3 +1,9 @@
+## F3 參考模型與數值 gate 界線 — 2026-11-29
+
+[Human 11/29 補充](../../tasks/decision-live-reference-20261128.md)只取代參考線的模型訓練資料版本與目標推論時點。[F3 報告](../../reports/live_reference_f3_20261129.md)、[訓練工具](../../tools/live_reference_train.py)、[CLI](../../tools/live_reference.py)是 detached `51ddaa5` 上未提交的有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；不 repin machine authority-map，不取代第三步歷史 bundle／模型、前瞻家族或 production authority。
+
+US數值語義由原 `_merge_macro`、`lag_us_features`／c0plus `lagged`及完整byte oracle控制；週頻依原ffill。六fits、190欄0差異、OOT差+0.005277僅為本輪generated工程證據，不認證來源。**9/20兩列污染observed calendar導致最新W60=0，整體BLOCKED**；不得從weekday猜正向交易日或為單一案例改日曆／W60／舊bundle。模型指標為BLOCKED候選，沒有服務或production權威。逐列還原、receipt／PIT／universe／execution及下一session仍缺合格證據，strict STOP不變；F2歷史結論保留。
+
 ## F2 frozen B190 接線補證界線 — 2026-11-28
 
 [原決定](../../tasks/decision-live-reference-20261128.md)、第三步原 bundle／model／matrix hashes 仍控制 B190；新 [F2 報告](../../reports/live_reference_f2_20261128.md)與 [adapter](../../tools/live_reference_features.py)只作 branch-local 工程候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。沒有 machine authority-map repin、來源准入、部署或前瞻 supersession。

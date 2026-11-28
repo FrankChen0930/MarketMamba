@@ -156,3 +156,10 @@ Intensity. Research-only timestamp-gated formulas and9synthetic tests provide no
 RankIC/admission evidence. Existing RS20 and reversal of Return1d are redundant
 under equal raw-data conventions. Real diagnostics remain BLOCKED by F0 evidence.
 [Report](../../reports/v7_window05_market_candidates.md).
+## F3 lagus 與週頻 gate — 2026-11-29
+
+終局：獨立raw近21日、最近20日38,439×190皆bitwise差異0；但9/20兩列污染observed calendar令最新W60=0，不能由數值一致推定合格日曆或可服務。保留原60-session gate，未公開不合格診斷分數，詳F3報告。
+
+[adapter](../../tools/live_reference_features.py)的 session-aware `source_gate`先用原 `_merge_macro`，再用原 lagus primitive取前 observed session，保留美國假日／NaN的原helper數值行為；其餘台灣daily payload規則保留。週頻集保直接驗原 `_merge_holdings` fillna(0)之前的availability，僅在當前連續有效價格segment前填；月頻沿用原TEJ event生效與ffill，不要求每日公告。沒有calendar的舊source_reasons只供raw inventory，不能作推論准入。
+
+[F3報告](../../reports/live_reference_f3_20261129.md)記錄完整7,423,927×48 byte oracle重跑相同；原helper預設值不認證receipt或PIT。新資料B190最近20日一致性與模型驗收以私有complete artifacts為準，候選 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不取代原研究欄序或spec。

@@ -310,3 +310,8 @@ W34 model JSON/scaler/recipe/feature identity is available through `V6/experimen
 from=4e56e9d 不變，to 為 generation-time HEAD／working hashes；matrix 只沿用版本化 identity、未重新認證資料。36 個 W60 完成 fit 全數 resume_fit／不改歷史 bytes／不重訓、64-fit queue SHA、舊 notebook 與 P3 凍結檔均維持。只限本機 CPU 工程，不取代真實官方 mixer／Colab／Drive／現場 artifacts／獨立複審或 Human acceptance。沒有更新外部 observed_at；沒有原研究結論或 production authority supersession。
 
 本輪最終完整CPU回歸（2026-11-25）1204 passed／7 skipped／4 warnings／0 failed（608.24s，exit0）；最終focused 12 passed，3項mutation killed，236成員bytes/hash不變。7 skip為既有套件／nbformat／CUDA環境限制，明細見報告；不等於現場或研究驗收。
+## F3 固定參考配方／時間外 sanity — 2026-11-29
+
+[重訓工具](../../tools/live_reference_train.py)依[11/29決定](../../tasks/decision-live-reference-20261128.md)沿用第三步B190、原日內rank target、每seed最多500,000列與原固定LightGBM參數，seeds17／29／43全部保留。reference用最新已成熟label；sanity以2025-12-01當時已成熟label另訓同配方，2026只評sanity，不把reference in-sample表現算驗收。與原fold2026 B的paired IC差絕對值>0.02須追來源／label／共同鍵支援，不放寬門檻或挑seed。
+
+原h20 helper／連續有效價格要求不變；還原基準混合與PIT未知保留。[報告](../../reports/live_reference_f3_20261129.md)記六fits均500,000樣本／200trees：reference可用列5,122,256、最後signal10/30；sanity4,718,893、最後signal2025-11-03（label截至12/1已成熟）。OOT共同153日IC新0.104433、原0.099156，差+0.005277；近20日190欄0差異。但來源9/20稀疏session使最新W60=0，F3(c)及每日OK驗收未過，模型指標BLOCKED，非Human acceptance。`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不改前瞻T0或production。
