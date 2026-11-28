@@ -154,6 +154,8 @@ def tradability(prices, day, codes):
     """Actual turnover/volume; adjusted Close is never a price fallback."""
     p=prices.copy();p['Date']=pd.to_datetime(p.Date);p['stock_id']=p.stock_id.astype(str)
     amount=next((c for c in ('Trading_money','Trading_Money','Turnover','Amount','Trading_value') if c in p),None)
+    if amount is None:
+        return {code:(False,'TURNOVER_OR_20_VALID_SESSIONS_UNKNOWN') for code in codes}
     result={}
     for code in codes:
         g=p[(p.stock_id==code)&(p.Date<=pd.Timestamp(day))].sort_values('Date').tail(21)
@@ -231,6 +233,7 @@ class ReferencePredictor:
         self.next_sessions=next_sessions or {}
         self.prices=pd.read_parquet(self.out/'source-snapshot/prices_raw.parquet')
         self.prices['Date']=pd.to_datetime(self.prices.Date)
+        self.prices=self.prices.loc[self.prices.Date.isin(self.days)].copy()
         info_path=self.out/'source-snapshot/stock_info.parquet'
         self.names={}
         if info_path.exists():
@@ -246,6 +249,9 @@ class ReferencePredictor:
         from tools.step3 import sha256
         payload['lineage']={'matrix_manifest':str(self.out/'matrix_complete.json'),
                             'matrix_manifest_sha256':sha256(self.out/'matrix_complete.json'),'models':self.model_manifests}
+        calendar_evidence=self.out/'calendar_validation.json'
+        if calendar_evidence.exists():
+            payload['lineage']['calendar_validation']={'path':str(calendar_evidence),'sha256':sha256(calendar_evidence)}
         if not len(rows):payload['reasons']=['NO_W60_ROWS'];return payload
         # Daily payloads need t only. Weekly availability also needs the SAME
         # valid member history that the helper/matrix used; invalid quarantined
@@ -296,8 +302,10 @@ def main():
         saved=json.loads(state_path.read_text())
         if a.as_of=='auto':
             from tools.live_reference_train import SOURCE
-            raw=pd.read_parquet(SOURCE/'Data/processed_v6/prices_raw.parquet',columns=['Date'])
-            observed=pd.DatetimeIndex(pd.to_datetime(raw.Date).unique()).sort_values()
+            from tools.live_reference_calendar import classify_prices
+            raw=pd.read_parquet(SOURCE/'Data/processed_v6/prices_raw.parquet',columns=['Date','stock_id'])
+            accepted,_,_=classify_prices(raw)
+            observed=pd.DatetimeIndex(accepted.Date.unique()).sort_values()
             stamp=datetime.now(TAIPEI)
             observed=observed[(observed.date<stamp.date())|((observed.date==stamp.date())&(stamp.hour>=14))]
             cached_day=str(observed[-1].date()) if len(observed) else None

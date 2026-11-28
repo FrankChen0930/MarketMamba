@@ -1,4 +1,14 @@
-## F3 現行來源參考重建 — 2026-11-29
+## F3b 覆蓋日曆隔離 — 2026-11-29
+
+Human 核准[日曆實作](../../tools/live_reference_calendar.py)使用全來源每日不同股票數，≥前20個已接受交易日中位數50%才納入；首日seed、歷史不足20日採expanding warmup，TWII是否有值另記、不作唯一條件。[F3b](../../reports/live_reference_f3_20261129.md)在凍結2005-01-03～2026-09-11共7,922曆日／5,334 sessions逐日0差異；全史只隔離2026-09-20兩列5276／5878，保留23個週末交易日。該日中位數1,945.5、門檻972.75、實際2、TWII缺值。
+
+隔離發生在私有矩陣及helper入口；原來源與source-snapshot完整保留，完整隔離列及理由另存calendar_quarantine，逐日股票數／門檻／TWII／accepted存calendar_lineage，由calendar_validation記hash。新矩陣7,519,990×190與六模型完成；最新11/27 raw1,941、cohort／matrix1,910，W60由0恢復至1,687、排除223；近20日38,439×190獨立adapter bitwise0。舊F3候選identity保留並以新supersession事件標記SUPERSEDED。
+
+**來源gate仍STOP**：11/2四類缺列聯集142檔，11/27聯集147檔（inst29／margin24／securities90／daytrade122），20日診斷皆有缺列；缺列是否為零活動沒有合格absence證據，不補零或縮股票池。價格schema無實際金額，交易篩選通過數0並明記UNKNOWN，不以調整價×量推估；latest下一交易日亦缺qualified證據。真CLI未產成功state／latest，不能把數值finite視為來源准入。
+
+這是覆蓋日曆、不是交易所／來源PIT／lifecycle認證，不改正式Data或舊bundle；候選`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。下一決策為補來源完整性／absence語義與next-session正向證據，本輪未取得資料、未改排程或production。
+
+## F3 現行來源參考重建 — 2026-11-29（SUPERSEDED候選／歷史）
 
 終局：完整矩陣7,519,992列、六模型完成，但9/20（週日）原價格只有5276／5878兩列，法人／融資融券當日0列；被納入observed calendar使最新1,910列全部W60不合格，**BLOCKED**。不為此刪正式Data、用weekday猜交易日或改frozen研究；需合格正向calendar與新artifact identity後重驗。近20日190欄0差異不能消除日曆／來源限制。
 

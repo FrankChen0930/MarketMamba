@@ -1,4 +1,12 @@
-## F3 參考模型與數值 gate 界線 — 2026-11-29
+## F3b 核准覆蓋日曆候選界線 — 2026-11-29
+
+本次 Human 有界指派核准[覆蓋日曆規則](../../tools/live_reference_calendar.py)：前20個 accepted sessions 價格股票數中位數的50%門檻，TWII另記；凍結涵蓋範圍必須逐日0差異才可繼續。新 [F3b 證據](../../reports/live_reference_f3_20261129.md)的 calendar_validation 已驗7,922曆日／5,334 sessions零差異，只隔離9/20兩列，不改正式Data／凍結研究artifact／W60／模型配方。此核准僅控制參考線本輪重建；不 repin machine authority-map，不建立交易所或production日曆權威。
+
+新矩陣7,519,990×190與六個固定模型完成，(a)38,439×190 bitwise0、(b)153共同日IC差+0.0052769506、(c)最新1,687 W60列三seed finite及native round-trip0，僅為參考數值工程驗收。**真CLI在11/2首日STOP，11/27隔離實跑也STOP**：四類daily stock keys缺證與最新NEXT_EXCHANGE_SESSION_UNKNOWN；第二次BLOCKED retry有新封存，不是無新產出。不得把缺列推定0、改universe或依weekday猜下一session來通過驗收。
+
+`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。原F3 identity在新supersession紀錄標SUPERSEDED，原manifests／weights／pointer保留；僅候選lineage，不repin machine authority-map或第三步／production authority。下一session、PIT、lifecycle、逐列還原價、成交金額與strict execution仍缺合格證據，原STOP不因此解除；engineering profile COMPLETE不代表每日鏈ready。
+
+## F3 參考模型與數值 gate 界線 — 2026-11-29（SUPERSEDED候選／歷史）
 
 [Human 11/29 補充](../../tasks/decision-live-reference-20261128.md)只取代參考線的模型訓練資料版本與目標推論時點。[F3 報告](../../reports/live_reference_f3_20261129.md)、[訓練工具](../../tools/live_reference_train.py)、[CLI](../../tools/live_reference.py)是 detached `51ddaa5` 上未提交的有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；不 repin machine authority-map，不取代第三步歷史 bundle／模型、前瞻家族或 production authority。
 

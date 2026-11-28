@@ -62,3 +62,14 @@
 - 本階段只交付兩件事，供日後重製的前端直接讀取：
   1. **公開資料契約**：每日 JSON 推到 `live-results` 分支。
   2. 必要時，本 repo 後端新增的唯讀端點。是否部署（合併到 main，或調整 Render 設定）由 Human 另行決定。
+
+## 工程修正紀錄（2026-11-29，協調者在 Human「剩下的就交給你」授權範圍內指派 F3b；非 Human 逐項核准）
+
+依 `MODE: EXECUTE_APPROVED / ROLE: builder` 的本次明示指派，修正 F3 被 2026-09-20 兩列污染的 observed 日曆；不是調參或改第三步凍結研究。
+
+- 交易日定義：全來源當日有價格的不同股票數 ≥ 前20個交易日股票數中位數的50%。TWII_Close有值另記，不作唯一條件。規則不得依星期或單一日期設例外；不足門檻的價格列隔離並記理由，原始資料不刪除。
+- 硬 gate：新規則在第三步凍結日曆涵蓋範圍內必須逐日完全相同，差異必須為0，否則 STOP 並報差異。[實作與測試](../tools/live_reference_calendar.py)明示初始 warmup，不使用未來股票數。
+- 通過後以新日曆重建歷史 B190，依 F3 原參數、抽樣、seeds17／29／43重訓 live三模型與截至2025-12-01的OOT三模型；採新model_id／identity。舊F3產物保留，替代關係另記SUPERSEDED，不能覆寫歷史identity。
+- 重驗F3(a)(b)(c)，使用真CLI依序補跑2026-11-02起所有交易日、驗第二次執行冪等，核對最新可得日（預期11/27）及公開latest投影；報每日覆蓋、可交易篩選股數與遲到旗標。未知下一交易日或成交證據仍遵守既有fail-closed gate，不以預期OK取代證據。
+- 僅本機CPU、無網路、GPU、資料取得、其他agents、commit／push／merge、排程、production或部署，不讀blind，不改正式Data、V6/models、Windows排程或凍結bundle；`df -h /mnt/d`可用空間<60GB即停，作業上限120分鐘。
+- [F3b報告](../reports/live_reference_f3_20261129.md)及本輪獨立私有manifests記實際結果、限制與identity；builder完成不等於Human acceptance，亦不建立production、strict PIT或可交易權威。

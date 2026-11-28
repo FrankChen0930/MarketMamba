@@ -29,6 +29,11 @@ F2 = SOURCE/'.artifacts/live-reference/f2-20261128-builder'
 BUNDLE = SOURCE/'.artifacts/step3/bundle-72'
 SHARED = Path('/home/frank/projects/p4-bundles/prepared/shared')
 DEFAULT_ROOT = SOURCE/'.artifacts/live-reference'
+PREVIOUS_F3 = DEFAULT_ROOT/'f3-20261129-builder'
+NUMERIC_IMPLEMENTATION = ('tools/live_reference_features.py','tools/step3.py','tools/step3_runner.py',
+    'V6/research_lab/c0plus.py','V6/experimental/v7_integrated_train.py',
+    'V6/experimental/v7_integrated_data_quality.py','V6/experimental/v7_integrated_point_in_time.py',
+    'V6/experimental/v7_corrected_e5_matrix.py','V6/marketmamba/data/feature_engineer.py')
 
 
 def write_json(path, value):
@@ -94,11 +99,24 @@ def snapshot(out):
 
 
 def prepare_axes(out):
+    from tools.live_reference_calendar import classify_prices, frozen_comparison
     raw=out/'source-snapshot'
-    prices=pd.read_parquet(raw/'prices_raw.parquet',columns=['Date','stock_id','Open','High','Low','Close','Volume'])
+    prices=pd.read_parquet(raw/'prices_raw.parquet')
     prices['Date']=pd.to_datetime(prices.Date);prices['stock_id']=prices.stock_id.astype(str)
     if prices.duplicated(['Date','stock_id']).any():raise ValueError('STOP duplicate prices')
+    prices,quarantine,lineage=classify_prices(prices,pd.read_parquet(raw/'macro_raw.parquet'))
+    quarantine.to_parquet(out/'calendar_quarantine.parquet',index=False)
+    lineage.to_parquet(out/'calendar_lineage.parquet',index=False)
     days=pd.DatetimeIndex(sorted(prices.Date.unique()))
+    frozen=json.loads((out/'sources.json').read_text())['frozen']['matrix_dates']
+    if sha256(frozen['path'])!=frozen['sha256']:raise ValueError('STOP frozen calendar identity')
+    comparison=frozen_comparison(days,np.load(frozen['path'],mmap_mode='r'))
+    write_json(out/'calendar_validation.json',dict(**comparison,frozen=identity(frozen['path']),
+        rule='stock count >= 50% median of previous 20 accepted sessions; expanding warmup; first observed day seeds history',
+        evidence_class='COVERAGE_CALENDAR_RESEARCH_ONLY_NOT_EXCHANGE_CERTIFIED',
+        quarantine_rows=len(quarantine),quarantine=identity(out/'calendar_quarantine.parquet'),
+        lineage=identity(out/'calendar_lineage.parquet'),implementation=identity(Path(__file__).with_name('live_reference_calendar.py'))))
+    if comparison['status']!='PASS':raise ValueError('STOP calendar differs from frozen sessions; see calendar_validation.json')
     old_si=np.load(SHARED/'stock_idx.npy',mmap_mode='r');ids=np.load(SHARED/'stock_ids.npy',mmap_mode='r')
     unique,first=np.unique(old_si,return_index=True);codes=np.asarray(ids[first]).astype(str)
     if not np.array_equal(unique,np.arange(len(codes))) or not np.array_equal(codes,np.sort(codes)):raise ValueError('STOP stock axis')
@@ -116,9 +134,69 @@ def prepare_axes(out):
     np.save(out/'label_panel.npy',labels)
     write_json(out/'axes.json',dict(status='COMPLETE',old_member_end=str(last.date()),latest=str(days[-1].date()),
         codes=len(codes),sessions=len(days),membership_rows=len(member),tail_rows=len(tail),
-        extension='Frozen Step3 research code cohort, current observed price keys after frozen end; helper quarantines invalid prices; W60 requires 60 consecutive member/valid observations. No new code admission or exchange lifecycle certification.',
+        extension='Frozen Step3 research code cohort, coverage-calendar accepted price keys after frozen end; helper quarantines invalid prices; W60 requires 60 consecutive member/valid observations. No new code admission or exchange lifecycle certification.',
         maturity_cutoff=str(days[-21].date()),membership=identity(out/'membership.parquet')))
     print('axes',len(member),len(codes),'latest',str(days[-1].date()),flush=True)
+
+
+def replay_sources(out, codes):
+    """Keep immutable raw snapshots intact; isolate rejected rows before helpers."""
+    frames=live.load_sources(out/'source-snapshot',codes)
+    days=pd.DatetimeIndex(np.load(out/'raw_calendar.npy'))
+    frames['prices']=frames['prices'].loc[pd.to_datetime(frames['prices'].Date).isin(days)].copy()
+    return frames
+
+
+def verify_f3_prefix(out):
+    """Certify the old raw prefix only; never reuse its contaminated tail."""
+    previous=PREVIOUS_F3
+    if not (previous/'matrix_complete.json').exists():return False
+    old_sources=json.loads((previous/'sources.json').read_text())
+    current=json.loads((out/'sources.json').read_text())
+    def content(document):
+        return {r['name']:None if r.get('missing') else r['snapshot']['sha256'] for r in document['files']}
+    if content(old_sources)!=content(current):
+        if (out/'f3_prefix_reuse.json').exists():raise ValueError('STOP F3 prefix source vintage changed after reuse')
+        return False
+    complete=json.loads((previous/'matrix_complete.json').read_text())
+    if complete['status']!='COMPLETE' or sha256(previous/'sources.json')!=complete['sources']['sha256']:
+        raise ValueError('STOP F3 prefix source seal')
+    repo=Path(__file__).resolve().parents[1];checked=[]
+    for relative in NUMERIC_IMPLEMENTATION:
+        record=next(r for r in complete['implementation'] if r['path'].endswith('/'+relative))
+        if sha256(repo/relative)!=record['sha256']:raise ValueError('STOP F3 prefix numeric implementation '+relative)
+        checked.append(identity(repo/relative))
+    old_axis=next(r for r in complete['files'] if Path(r['path']).name=='raw_calendar.npy')
+    if sha256(previous/'raw_calendar.npy')!=old_axis['sha256']:raise ValueError('STOP F3 prefix calendar identity')
+    audit=json.loads((out/'calendar_validation.json').read_text())
+    if audit['status']!='PASS' or audit['difference_days']!=0:raise ValueError('STOP F3 prefix calendar gate')
+    cutoff=pd.Timestamp(audit['last']);old_days=np.load(previous/'raw_calendar.npy');new_days=np.load(out/'raw_calendar.npy')
+    if not np.array_equal(old_days[old_days<=cutoff.to_datetime64()],new_days[new_days<=cutoff.to_datetime64()]):
+        raise ValueError('STOP F3 prefix calendar mismatch')
+    proof=dict(status='EXACT_SOURCES_HELPERS_AND_PREFIX_CALENDAR',cutoff=str(cutoff.date()),
+        previous=str(previous),sources=identity(previous/'sources.json'),matrix=identity(previous/'matrix_complete.json'),
+        replay=identity(previous/'replay_complete.json'),calendar_validation=identity(out/'calendar_validation.json'),
+        implementation=checked)
+    write_json(out/'f3_prefix_reuse.json',proof)
+    return True
+
+
+def f3_prefix(out, begin, codes):
+    proof=json.loads((out/'f3_prefix_reuse.json').read_text())
+    if sha256(proof['replay']['path'])!=proof['replay']['sha256']:raise ValueError('STOP F3 prefix replay seal')
+    records=json.loads(Path(proof['replay']['path']).read_text())['batches']
+    record=next(r for r in records if Path(r['path']).stem==f'{begin:04d}')
+    if sha256(record['path'])!=record['sha256']:raise ValueError('STOP F3 prefix batch marker')
+    marker=json.loads(Path(record['path']).read_text());payload=marker['file']
+    if marker['source_identity']!=proof['sources']['sha256'] or sha256(payload['path'])!=payload['sha256']:
+        raise ValueError('STOP F3 prefix payload identity')
+    frame=pd.read_parquet(payload['path']);frame['Date']=pd.to_datetime(frame.Date).astype('datetime64[ns]')
+    frame=frame.loc[frame.Date<=pd.Timestamp(proof['cutoff'])].reset_index(drop=True)
+    member=pd.read_parquet(out/'membership.parquet',filters=[('stock_id','in',list(codes)),('Date','<=',pd.Timestamp(proof['cutoff']))])
+    member['Date']=pd.to_datetime(member.Date).astype('datetime64[ns]')
+    if not frame[['Date','stock_id']].equals(member[['Date','stock_id']].reset_index(drop=True)):
+        raise ValueError('STOP F3 prefix membership mismatch')
+    return frame,dict(marker=record,payload=payload,cutoff=proof['cutoff'])
 
 
 def replay_worker(out_string, begin, count=32):
@@ -134,13 +212,15 @@ def replay_worker(out_string, begin, count=32):
         m=json.loads(marker.read_text())
         if m['source_identity']!=request or sha256(target)!=m['file']['sha256']:raise ValueError('STOP batch identity')
         return begin,m['rows'],0.
-    # Reuse only F2's explicitly hash-verified COMPLETE original full-history
-    # batches, never its partial/context arrays. Tail replay retains the full
-    # source history of every segment that intersects the new dates.
+    # Reuse sealed same-vintage raw prefixes only. F3 is restricted to the
+    # unchanged frozen calendar; F2 remains a verified fallback. Never use
+    # partial/context arrays. Tail replay retains full intersecting segments.
     reuse=None
     old_inventory=json.loads((F2/'reusable_batches.json').read_text())
     record=next((r for r in old_inventory['batches'] if r['start']==begin and r['stocks']==len(codes)),None)
-    if record is not None:
+    if (out/'f3_prefix_reuse.json').exists():
+        reuse,record=f3_prefix(out,begin,codes)
+    elif record is not None:
         current=json.loads((out/'sources.json').read_text())['files']
         old={Path(r['path']).name:r['sha256'] for r in json.loads((F2/'source_snapshot.json').read_text())['files']}
         same=all(r.get('missing') or old.get(Path(r['snapshot']['path']).name)==r['snapshot']['sha256'] for r in current)
@@ -155,7 +235,7 @@ def replay_worker(out_string, begin, count=32):
             all_codes=np.load(out/'codes.npy')
             reuse=pd.DataFrame(oldx,columns=live.feature_names()[:48]);reuse.insert(0,'stock_id',all_codes[old_si[loc]])
             reuse.insert(0,'Date',pd.to_datetime(old_dates[loc]));del oldx,oldm
-    frames=live.load_sources(out/'source-snapshot',codes)
+    frames=replay_sources(out,codes)
     required_from=None if reuse is None else pd.Timestamp(reuse.Date.max())+pd.Timedelta(days=1)
     base=live.replay_base(frames,days,days[-1],required_from=required_from)
     member=pd.read_parquet(out/'membership.parquet',filters=[('stock_id','in',list(codes))]).rename(columns={'Date':'session'})
@@ -166,11 +246,13 @@ def replay_worker(out_string, begin, count=32):
         result=pd.concat([reuse,result],ignore_index=True).sort_values(['Date','stock_id']).reset_index(drop=True)
     tmp=target.with_suffix('.partial');result.to_parquet(tmp,index=False);os.replace(tmp,target)
     atomic_json(marker,dict(status='COMPLETE',source_identity=request,file=identity(target),rows=len(result),seconds=time.monotonic()-started,
-                           f2_reuse=record if reuse is not None else None))
+                           f2_reuse=record if reuse is not None and not (out/'f3_prefix_reuse.json').exists() else None,
+                           f3_reuse=record if reuse is not None and (out/'f3_prefix_reuse.json').exists() else None))
     return begin,len(result),round(time.monotonic()-started,1)
 
 
 def replay(out, workers):
+    verify_f3_prefix(out)
     codes=np.load(out/'codes.npy')
     with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context('spawn')) as pool:
         futures=[pool.submit(replay_worker,str(out),b) for b in range(0,len(codes),32)]
@@ -191,7 +273,7 @@ def recent_worker(out_string, begin):
         m=json.loads(marker.read_text())
         if m['source_identity']!=request or sha256(path)!=m['file']['sha256']:raise ValueError('STOP recent batch identity')
         return begin,m['rows'],0.
-    frames=live.load_sources(out/'source-snapshot',codes)
+    frames=replay_sources(out,codes)
     base=live.replay_base(frames,days,days[-1],required_from=first)
     member=pd.read_parquet(out/'membership.parquet',filters=[('stock_id','in',list(codes)),('Date','>=',first)])
     mat=live.materialize_base(base,member.rename(columns={'Date':'session'}))
@@ -287,7 +369,8 @@ def matrix(out):
         'V6/research_lab/c0plus.py','V6/experimental/v7_integrated_train.py','V6/experimental/v7_integrated_data_quality.py',
         'V6/experimental/v7_integrated_point_in_time.py','V6/experimental/v7_corrected_e5_matrix.py','V6/marketmamba/data/feature_engineer.py')]
     write_json(out/'matrix_complete.json',dict(status='COMPLETE',shape=list(target.shape),feature_order=names,implementation=implementation,
-         sources=identity(out/'sources.json'),files=[identity(out/p) for p in ('B190.npy','base48.npy','labels.npy','keys.parquet','eligible.npy','calendar.npy','raw_calendar.npy','codes.npy','date_idx.npy','stock_idx.npy','monthly.npy','membership.parquet','axes.json')]))
+         sources=identity(out/'sources.json'),files=[identity(out/p) for p in ('B190.npy','base48.npy','labels.npy','keys.parquet','eligible.npy','calendar.npy','raw_calendar.npy','codes.npy','date_idx.npy','stock_idx.npy','monthly.npy','membership.parquet','axes.json','calendar_validation.json','calendar_lineage.parquet','calendar_quarantine.parquet')]
+         +([identity(out/'f3_prefix_reuse.json')] if (out/'f3_prefix_reuse.json').exists() else [])))
 
 
 def fit(out, root):
@@ -312,7 +395,7 @@ def fit(out, root):
         predictions=[];latest_predictions=[];models=[]
         for seed in SEEDS:
             rows,target=sample_training(tr,y,di,seed)
-            model_id=f'b190-{kind}-{str(pd.Timestamp(cut).date())}-s{seed}-{complete["sources"]["sha256"][:12]}'
+            model_id=f'b190-{kind}-{str(pd.Timestamp(cut).date())}-s{seed}-{sha256(out/"matrix_complete.json")[:12]}'
             dest=root/'models'/model_id;dest.mkdir(parents=True,exist_ok=True)
             if (dest/'manifest.json').exists():
                 m=json.loads((dest/'manifest.json').read_text())
@@ -350,6 +433,13 @@ def fit(out, root):
         engineering_validation='PENDING',evidence_class='REFERENCE_ONLY_CURRENT_VINTAGE_NOT_PIT_CERTIFIED'))
 
 
+def session_keys_equal(left, right):
+    """Compare ordered keys exactly, independent of Parquet datetime precision."""
+    return (np.array_equal(pd.to_datetime(left.Date).to_numpy(dtype='datetime64[ns]'),
+                           pd.to_datetime(right.Date).to_numpy(dtype='datetime64[ns]'))
+            and np.array_equal(left.stock_id.to_numpy(),right.stock_id.to_numpy()))
+
+
 def acceptance(out):
     from scipy.stats import rankdata
     from tools.step3_evaluation import _spearman
@@ -363,7 +453,7 @@ def acceptance(out):
     frames=[]
     for p in sorted((out/'batches').glob('*.parquet')):frames.append(pd.read_parquet(p))
     base=pd.concat(frames,ignore_index=True).sort_values(['Date','stock_id']).reset_index(drop=True);del frames
-    if not keys.equals(base[['Date','stock_id']]):raise ValueError('STOP independent adapter row alignment')
+    if not session_keys_equal(keys,base[['Date','stock_id']]):raise ValueError('STOP independent adapter row alignment')
     unlagged=base[live.feature_names()[:48]].to_numpy(np.float32,copy=True)
     recent_records=json.loads((out/'recent_replay_complete.json').read_text())['batches'];recent_frames=[]
     for r in recent_records:
@@ -373,7 +463,7 @@ def acceptance(out):
         recent_frames.append(pd.read_parquet(p['path']))
     recent=pd.concat(recent_frames,ignore_index=True).sort_values(['Date','stock_id']).reset_index(drop=True)
     first=pd.Timestamp(np.load(out/'raw_calendar.npy')[-21]);recent_rows=np.flatnonzero(base.Date>=first)
-    if not base.loc[recent_rows,['Date','stock_id']].reset_index(drop=True).equals(recent[['Date','stock_id']]):
+    if not session_keys_equal(base.loc[recent_rows,['Date','stock_id']],recent[['Date','stock_id']]):
         raise ValueError('STOP independent recent raw key coverage')
     fresh=recent[live.feature_names()[:48]].to_numpy(np.float32)
     raw_difference=int((fresh.view(np.uint32)!=unlagged[recent_rows].view(np.uint32)).sum())
@@ -449,11 +539,11 @@ def acceptance(out):
     counts=np.bincount(di,minlength=len(days))
     sparse=[{'session':str(days[t].date()),'rows':int(counts[t])} for t in range(max(0,len(days)-75),len(days)) if counts[t]<1000]
     write_json(out/'latest_coverage.json',dict(status='PASS' if supported else 'BLOCKED',as_of=str(days[-1].date()),rows=len(r),finite=supported,
-        diagnostic_rows=len(ranked),diagnostic_finite=finite_prediction_support(diagnostic),diagnostic_evidence='INELIGIBLE_DIAGNOSTIC_NOT_FOR_SERVING',tail_sparse_days_diagnostic_only=sparse,
+        diagnostic_rows=len(ranked),diagnostic_finite=finite_prediction_support(diagnostic),diagnostic_evidence='ALL_MATRIX_ROWS_DIAGNOSTIC_NOT_FOR_SERVING',tail_sparse_days_diagnostic_only=sparse,
         raw_price_rows=len(latest_prices),current_cohort_price_rows=cohort_prices,valid_cohort_matrix_rows=valid_rows,
         outside_frozen_cohort=len(latest_prices)-cohort_prices,quarantined_or_missing_rows=cohort_prices-valid_rows,w60_excluded_rows=valid_rows-len(r),
         frozen_codes=len(codes),w60_rows=len(r),model_ids=fit_summary['reference']['models'],saved_model_roundtrip_max_abs_difference=reload_difference,
-        note='Sparse-day count is diagnostic only, not a new threshold/calendar filter. Zero W60 support fails closed. Numeric ineligible scores never enter daily/public outputs. Round-trip uses fixed final 1000 stored evaluation rows, not predictive validation.'))
+        note='Coverage calendar is separately validated in calendar_validation.json. Sparse matrix-day counts are diagnostic only and never relax W60. Zero W60 support fails closed. Numeric ineligible scores never enter daily/public outputs. Round-trip uses fixed final 1000 stored evaluation rows, not predictive validation.'))
     if mismatch.any() or raw_difference:raise ValueError('STOP independent adapter bitwise mismatch')
     pointer=out.parent/'reference_model.json';profile=json.loads(pointer.read_text())
     profile['engineering_validation']='COMPLETE' if supported else 'BLOCKED'

@@ -1,5 +1,81 @@
 # F3：現行資料 B190 參考線、重訓與每日輸出
 
+## F3b — 2026-11-29：日曆及模型驗收通過，每日鏈仍 BLOCKED
+
+白話結論：**9/20 的日曆問題已解決，完整 B190、六模型與 F3(a)(b)(c)均通過；每日補跑仍被原來源 gate 擋住，沒有成功日或 latest.json。** 11/2 首日已有四類來源缺股票列，11/27 亦缺列及合格下一交易日；第二次執行會新增 BLOCKED 封存，未達「無新產出」驗收。不補零、不縮小股票池或放寬 gate。本工作包完成了日曆／模型工程修正與失敗驗證，**未完成每日 OK 驗收，不是 Human acceptance**。
+
+- 本輪 Human 指派為 `EXECUTE_APPROVED / builder_live_f3b`，detached `95ae67393b0f5ee3806582ed3cf7a8abc873cd87`；`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。無 commit／push／merge、其他 agents、網路、資料取得、GPU、排程或部署。
+- 工作樹：`/home/frank/projects/MarketMamba/.worktrees/ruflo-workers/run-mx0qxz0g-906fbf/builder_live_f3b`。沿用既有 `.artifacts/live-reference/` 結構，本輪獨立 namespace 為工作樹內 `f3b-20261129-builder/`，models／daily／public 與舊 F3 隔離。新日曆改變矩陣及標籤 identity，舊 attempt 不可覆寫或直接充作新 complete。
+- 正式 Data 及第三步凍結 bundle 唯讀；來源／快照的 realpath、size、SHA 與凍結輸入 identity 記於新 attempt 的 `sources.json`。原始價格快照不刪列；`calendar_quarantine.parquet` 保存被隔離的完整兩列與原因。
+- 規則：全來源當日價格股票數 ≥ 前 20 個**已接受交易日**股票數中位數的 50%；初始不足 20 日採既有 accepted 歷史，首個 observed 日作 warmup seed。不以星期或 TWII 決定交易日；TWII 是否有值另記 `calendar_lineage.parquet`。
+- 凍結驗收：`2005-01-03～2026-09-11` 共 **7,922 曆日、5,334 個凍結交易日，extra=0、missing=0**。凍結 dates 檔 SHA 為 `b0632562242f107855770742762f15fa1f82b6d8e012dce8e4cfd1d68c641016`；不一致時 axes 階段先落差異報告並 STOP，不進矩陣。
+- 全史 observed 5,385 日 → accepted **5,384 日**；保留 **23 個週末交易日**。唯一隔離日期 `2026-09-20`，股票 `5276／5878`，股票數 2、前 20 日中位數 1,945.5、門檻 972.75、TWII 無值；原因 `BELOW_HALF_PREVIOUS_20_ACCEPTED_MEDIAN`。不設單日特例。
+- 已驗：最終新增與相關 reference／Step3 測試合計 **53 passed、80 個既有 pandas deprecation warnings**，未跑全套。涵蓋 h20／purge／rank sampling／W60／calendar origin。RED 包括缺少日曆實作、auto 冪等入口錯把零星最新日期視作新 session、來源換版沿用舊 proof，以及日期 ms／ns 的鍵比較；最後治理與完整性檢查見本節末段。
+- 成本控制：F2 僅有28個全史 raw 批次可重用；首輪完成28批後主動中斷昂貴的剩餘全史 fallback（exit130），保留完成批次，改以完整 F3 的**凍結日前** raw 前綴補足。`f3_prefix_reuse.json` 逐一核對20檔來源 content identity、原matrix／replay seals、九個numeric helper hashes、凍結日前calendar完全相同；逐batch再驗marker／payload hash與membership鍵順序。只重用≤2026-09-11，9/20污染尾段絕不重用；新尾段與近21日仍獨立raw重播，完整segment暖身保留。ms／ns差異只統一日期表示，首失敗批106,395鍵的集合與順序原已完全相同；未放寬鍵比對。
+- CPU Python 沿用 `/home/frank/projects/ruflo-evaluation/pilot09/.venv/bin/python`，`PYTHONPATH=.:V6`、`CUDA_VISIBLE_DEVICES=''`、`MARKETMAMBA_DATA_ROOT=/tmp/marketmamba-live-reference-runtime`，實際來源顯式傳入；BLAS／OMP 各 1 thread，LightGBM 固定配方 n_jobs=4。開工 `/mnt/d` 可用 127GB，後續 126GB，均 ≥60GB；不使用 Colab。
+- 既有邊界：覆蓋日曆不是交易所認證；原 cohort 存活者偏誤、逐列還原價、publication／receipt／PIT／lifecycle 與 strict execution 未獲補證。沒有實際成交金額就維持 tradable=false。最新日缺 qualified 下一交易日時，現有 CLI 仍須 BLOCKED，不能以 weekday 猜測。
+
+### F3b 重建、六模型與 F3(a)(b)(c)
+
+- 新矩陣 **7,519,990×190**，17個檔案 identities 封存於 `matrix_complete.json`；raw與matrix日曆均 **5,384 sessions**，逐值相同。原F3是7,519,992列；兩列日曆污染被隔離，其他OHLCV numeric quarantine規則保留。矩陣階段實際exit0、445.7秒。
+- 六個全新identity均使用suffix **`911af063f990`**：`b190-reference-2026-10-30-s{17,29,43}-911af063f990` 與 `b190-sanity-2025-12-01-s{17,29,43}-911af063f990`。每個fit實際500,000 samples／200 trees，參數、抽樣方式、feature order及seeds皆與F3相同；六fits合計240.5秒、exit0。
+
+| 類別 | 合格訓練pool列數 | 最後signal | 標籤成熟邊界 | 三seed各eval列數 |
+|---|---:|---|---|---:|
+| reference | 5,157,969 | 2026-10-30 | source截至2026-11-27 | 347,328 |
+| sanity／OOT | 4,718,893 | 2025-11-03 | t+20≤2025-12-01 | 347,328 |
+
+- **(a) PASS**：11/2～11/27共20日、**38,439×190＝7,303,410 cells，190欄bitwise差異0**。另從raw獨立重播近21日 **40,360×48，差異0**，保留完整segment暖身與原rolling前綴。證據 `consistency.json`、`acceptance_columns.csv`、`recent_replay_complete.json`。
+- **(b) PASS_MAGNITUDE_ONLY**：2026-01-02～10/30新有效198日，完整新均IC **0.1117413331**；新舊共同153日，新 **0.1044329865**、原B **0.0991560359**、配對差 **+0.0052769506**，未超過固定0.02。完整198日均值不可與原153日均值直接相減。原baseline CSV SHA已核；不做額外fits或依結果選seed。
+- **(c) PASS（數值／W60，不是每日服務驗收）**：11/27 raw 1,941檔、cohort／有效matrix各1,910，cohort外31；W60合格 **1,687**、排除223。合格三seed分數全finite；全1,910列另作私有diagnostic，223個不合格列不公開。保存模型重載對固定1,000個eval rows的最大差 **0**。證據 `latest_coverage.json`、保存模型與private prediction arrays。
+- OOT三seed的sample／target與舊F3皆相同，各500,000×190訓練輸入 **bitwise差異0**；權重檔僅seed29逐bytes相同，seed17／43不同，未歸因其原因，未切換deterministic參數或重挑fit。`oot_training_identity.json`記實測結果。這不等於跨fit bitwise保證；native重載round-trip仍為0差異。
+- `supersession.json`把舊F3六identity記為 **SUPERSEDED（僅參考候選lineage）**，保留舊matrix／manifest／權重與原pointer，不改第三步或production authority。
+- 首次acceptance exit1，是Date `ns`／`ms`使DataFrame dtype比對失敗；40,360個日期／股票鍵集合與順序均完全相同。新增 `session_keys_equal`只統一日期比較精度，改股號、少列或改順序仍STOP。重試exit0、113.3秒；沒有重訓。六models實際fit driver在修改前完整保存為 `model_training_driver_source.py`，SHA與六manifest記錄完全相同；驗收driver另記identity，沒有改寫完成的models。
+- 成交金額缺欄時維持同一false／UNKNOWN原因，加入純效能快速返回；實際8,885,540列快照、16檔測量由 **1.270秒→0.109秒**，旗標完全相同，既有有／無實際金額測試通過。沒有以還原Close×Volume推算金額。
+
+### F3b 真 CLI 與每日覆蓋：STOP
+
+真命令為 `python -m tools.live_reference run --root <本worktree的.artifacts/live-reference> --start 2026-11-02 --as-of auto`，兩次均exit2。第一次61.5秒，在最早11/2停；第二次70.2秒，同樣停於11/2，新增1個BLOCKED封存並改寫1個當日失敗payload。`completed=[] / count=0`只代表沒有成功日，**不是無新產出**。主namespace只有11/2的BLOCKED，沒有state／latest；未跳過失敗日推進游標，無法實證多日成功排序或成功補跑冪等。
+
+11/2缺inst30、margin28、securities108、daytrade119檔，四類缺列聯集142檔。為不越過主游標，另用attempt內 `latest-cli-audit/`（只讀同一組models／matrix，獨立daily／public／state）實跑11/27，85.1秒、exit2：缺inst29、margin24、securities90、daytrade122，聯集147，另有 **NEXT_EXCHANGE_SESSION_UNKNOWN**。隔離namespace同樣沒有state／latest。兩個公開day JSON皆空rows，沒有發布不合格分數。
+
+以下為 `daily_coverage.csv` 的**私有診斷覆蓋**，不是20個成功補跑結果。四類缺列聯集已足以讓20日全數fail closed；未宣稱這涵蓋所有來源問題，其他gate只在實際兩個CLI日期完整觀測。金額schema無任何合格amount欄，因此篩選通過數各日均0，UNKNOWN金額沒有填成0。主補跑11/2的late=null，其餘主日期未執行；隔離11/27亦late=null。歷史19日以已觀測next session可判deadline已過，只記於診斷欄，**沒有把它當成成功payload的遲到旗標**；最新next session仍UNKNOWN。遲到與latest OK驗收未通過。
+
+| 日期 | raw市場 | 有效matrix | W60 | 四來源缺列聯集 | 交易篩選通過 |
+|---|---:|---:|---:|---:|---:|
+| 11/02 | 1,940 | 1,909 | 1,684 | 142 | 0 |
+| 11/03 | 1,949 | 1,918 | 1,686 | 136 | 0 |
+| 11/04 | 1,963 | 1,932 | 1,688 | 134 | 0 |
+| 11/05 | 1,961 | 1,929 | 1,686 | 130 | 0 |
+| 11/06 | 1,954 | 1,923 | 1,691 | 129 | 0 |
+| 11/09 | 1,964 | 1,933 | 1,691 | 132 | 0 |
+| 11/10 | 1,947 | 1,916 | 1,691 | 137 | 0 |
+| 11/11 | 1,950 | 1,919 | 1,693 | 139 | 0 |
+| 11/12 | 1,946 | 1,915 | 1,687 | 133 | 0 |
+| 11/13 | 1,954 | 1,923 | 1,684 | 130 | 0 |
+| 11/16 | 1,955 | 1,924 | 1,686 | 121 | 0 |
+| 11/17 | 1,945 | 1,914 | 1,684 | 128 | 0 |
+| 11/18 | 1,949 | 1,918 | 1,686 | 124 | 0 |
+| 11/19 | 1,954 | 1,923 | 1,685 | 119 | 0 |
+| 11/20 | 1,962 | 1,931 | 1,687 | 120 | 0 |
+| 11/23 | 1,953 | 1,922 | 1,687 | 124 | 0 |
+| 11/24 | 1,969 | 1,938 | 1,689 | 139 | 0 |
+| 11/25 | 1,945 | 1,914 | 1,688 | 138 | 0 |
+| 11/26 | 1,959 | 1,928 | 1,687 | 144 | 0 |
+| 11/27 | 1,941 | 1,910 | 1,687 | 147 | 0 |
+
+需下一個有界工作包處理四類來源的完整鍵／可證明的absence語義及qualified下一交易日；不可把缺列自行當零、刪除缺列股票來改universe，或以weekday猜11/30。實際金額、PIT／lifecycle／逐列還原價及strict execution仍未獲證；不因IC或finite scores解除。`engineering_validation=COMPLETE`只指(a)(b)(c)，每日狀態仍STOP。
+
+### F3b 變更與交接檢查
+
+指定變更：`tools/live_reference_calendar.py`、`tools/live_reference_train.py`、`tools/live_reference.py`、`tests/test_live_reference_calendar.py`、本報告、`tasks/decision-live-reference-20261128.md`、`knowledge/00_Project_Map/Current_State.md`、`knowledge/00_Project_Map/Authority_Map.md`、`knowledge/01_Domains/Data.md`；另有本worktree內私有GENERATED artifacts。初始clean，依指示不stage／commit／push，最後保留dirty patch與完整產物，不可直接移除worktree。
+
+Knowledge-impact gate：semantics／新generated artifacts／major blocker為YES，已更新上述三份knowledge；GOVERNANCE政策本身不變，僅人工覆核其artifact／worktree／authority邊界，不repin machine authority-map。完整性、health、patch及最後git status的實測結果於本輪私有 `handoff_manifest.json` 記錄；完成不是Human acceptance。
+
+終局檢查：內容完整性 **476次hash核對PASS**，另 **22次lineage／acceptance／supersession連結hash核對PASS**；20來源的原檔與snapshot內容一致，新舊矩陣／批次與新舊六模型保留，六組實際500,000樣本的成熟邊界違規均0。Knowledge health `--ci --json` **exit0、0 FAIL、5 PASS／3 WARNING components**；WARNING為Governance、Authority Drift、Legacy Docs，未自動repin或修無關legacy文件。最後 `/mnt/d` **119GB可用**，未觸及60GB停線。Source patch保存在本attempt的 `handoff.patch`，不含Data／模型權重；交接仍為7 modified＋2 untracked、未stage／commit／push，不宣稱clean或Human接受。
+
+### 以下為原 F3 歷史紀錄
+
 白話結論：**gate 已修、完整 B190 與六個固定模型已完成，最近20日190欄逐位元0差異，時間外IC量級也通過；但最新每日輸出仍必須 BLOCKED。** 原價格在2026-09-20（週日）有2列，進入 observed calendar 後，原W60規則讓最新1,910檔全部不合格。沒有刪正式資料、猜日曆、放寬W60或公開不合格分數。本工作包是有明確阻擋的部分完成，不是每日鏈READY或Human acceptance。
 
 狀態：`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。本報告不改寫 F2／第三步歷史 artifacts；11/29 Human 決定取代參考模型與執行時點，沒有 supersede 第三步凍結研究規格或 production authority。

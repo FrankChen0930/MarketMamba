@@ -1,4 +1,12 @@
-## F3 現行資料參考線候選 — 2026-11-29
+## F3b 日曆／模型通過、每日鏈STOP — 2026-11-29
+
+Human 已核准以當日價格股票數 ≥ 前20個 accepted sessions 中位數50%決定參考線日曆；TWII有值另記，不以weekday或單日特例排除。[F3b](../../reports/live_reference_f3_20261129.md)與[日曆實作](../../tools/live_reference_calendar.py)已驗凍結2005-01-03～2026-09-11的7,922曆日／5,334 sessions **0差異**，全史只隔離9/20的5276／5878兩列，保留23個週末交易日。來源不刪列、不改正式Data／凍結bundle。新矩陣 **7,519,990×190**、六模型各500,000 samples／200 trees完成；(a)38,439×190 bitwise0、(b)共同153日IC差+0.0052769506、(c)最新11/27 **1,687 W60合格**三seed finite、native round-trip差0。
+
+**每日鏈仍STOP**：真CLI兩次均在最早11/2因四類來源缺股票鍵而exit2；第二次新增BLOCKED封存，未通過無新產出驗收。獨立namespace實跑11/27亦缺inst29／margin24／securities90／daytrade122檔（聯集147）及NEXT_EXCHANGE_SESSION_UNKNOWN。兩namespace皆無state／latest，沒有成功排名／虛擬交易；20日診斷四來源均有缺列，金額缺證故交易篩選通過0，late=null／未執行不能說成成功遲到補跑。下一步需正向來源／absence語義與qualified下一session證據；本輪不縮universe、不補零、不放寬gate。
+
+本輪工作樹 `builder_live_f3b`、detached `95ae673`，產物在該工作樹 `.artifacts/live-reference/f3b-20261129-builder/` 與獨立models／daily／public；`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不commit／push。舊F3六identity在新supersession紀錄標SUPERSEDED、原產物保留；只取代參考候選lineage，不取代第三步或production authority。53項相關測試通過，不等於每日OK或Human acceptance；需保存dirty patch／私有產物，不直接移除工作樹。
+
+## F3 現行資料參考線候選 — 2026-11-29（SUPERSEDED候選／歷史）
 
 [F3 報告](../../reports/live_reference_f3_20261129.md)、[CPU 重建／固定訓練工具](../../tools/live_reference_train.py)、[每日 CLI](../../tools/live_reference.py)與[測試](../../tests/test_live_reference.py)屬本次有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。依[11/29 Human 補充決定](../../tasks/decision-live-reference-20261128.md)，參考模型改用現行資料重訓，推論目標為 DataFetch 後每晚；本輪沒有啟用或更動排程、production 或前瞻 origin 模型。
 
