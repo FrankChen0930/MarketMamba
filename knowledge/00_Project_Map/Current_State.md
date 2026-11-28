@@ -1,4 +1,14 @@
-## F3c 參考線工程政策已接線；實跑依賴 STOP — 2026-11-29
+## F3d 參考線重建與每日鏈實跑完成 — 2026-11-29
+
+[F3d實跑](../../reports/live_reference_f3c_20261129.md)以既有程式重建缺失F3b產物，沒有改程式／配方。新GENERATED root固定為主checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder/`，矩陣在`rebuild/`、六模型在`models/`、root pointer僅供本次參考線；不覆寫舊F3共用pointer或凍結bundle。工作樹`builder_live_f3d` detached `3b9e696b101705cb8d14f0893fea3d77cb9d0b1f`，依禁令不commit／push，交接保留4個文件dirty；產物不在worktree `.artifacts`，不可隨worktree刪除。
+
+凍結日曆7,922曆日／5,334 sessions差異0；B190 **7,519,990×190**；六模型各500,000 samples／200 trees，新suffix **dc7a22309c90**。驗收(a)38,439×190 bitwise0、獨立raw21日差0；(b)共同153日OOT IC差 **+0.005276950561247245**，與F3b一致；(c)最新11/27 W60 **1,687**、三seed finite、native roundtrip0。469個檔案identity驗證PASS，相關測試111 passed／80個既有warnings。
+
+**每日鏈20日全OK**：11/2～11/27全部late，第二次CLI count0，除執行log外新增／改寫0。11/27 raw1,941、同cohort有效matrix1,910、W60排名1,687、其中代理可交易**1,000**，不同於F3c全來源母體1,037。paper截至11/29為`PENDING_OPEN`、待11/30首次開盤，start_date=null，NAV／持股／成交皆0筆；不可回填歷史成交。指定主checkout`publish/`公開包25 JSON驗schema／私有欄位路徑通過，沒有發布。
+
+本段取代下方F3c「依賴缺失而STOP」的當前狀態，舊觀察保留歷史。`REFERENCE_ONLY_CURRENT_VINTAGE_NOT_PIT_CERTIFIED / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；工程完成不是Human acceptance。strict PIT／publication／lifecycle／逐列還原價與execution限制不變；未啟動GPU、網路、資料取得、排程、production或未來工作。下一步為協調者核對新root、獨立審查及Human驗收；11/30實際開盤與建倉仍待觀測。核心及每日等階段合計55分35.31秒，磁碟127→119GB，未觸發60GB停止門檻。
+
+## F3c 參考線工程政策已接線；實跑依賴 STOP — 2026-11-29（歷史，已由F3d補證）
 
 [決定檔最後的參考線工程政策](../../tasks/decision-live-reference-20261128.md)取代以下 F3b 過嚴的逐股來源 gate／未知下一 session 處置，**只限參考線**。本輪 [F3c 報告](../../reports/live_reference_f3c_20261129.md)、[每日入口](../../tools/live_reference.py)、[paper](../../tools/live_reference_paper.py)、[公開包](../../tools/live_reference_publish.py)及[資料契約](../../docs/operations/live-reference-data-contract.md)實作來源全體 80%／20 日中位數、原 helper 缺列、公開 data_gaps、官方 2026／2027 休市、還原價×量代理與不可回填的開盤模擬；不修改前瞻 strict gate、正式 Data 或 production。
 

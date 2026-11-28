@@ -1,4 +1,10 @@
-## F3c 參考線專用例外與依賴缺口 — 2026-11-29
+## F3d 新實跑證據與參考線界線 — 2026-11-29
+
+[F3d實跑報告](../../reports/live_reference_f3c_20261129.md)記錄重新執行的可得證據：主checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder/`，source commit `3b9e696b101705cb8d14f0893fea3d77cb9d0b1f`，矩陣7,519,990×190、日曆零差異、六模型新suffix `dc7a22309c90`、(a)(b)(c)與469檔identity通過。模型身份以新root的matrix／fit／model manifests及acceptance SHA為準；不得沿用缺失F3b的`911af063f990`身份，或以相同數值推定權重相同。舊F3共用pointer與歷史artifacts保留，本輪pointer只服務隔離參考線，不改machine authority-map或production authority。
+
+依既有F3c政策，11/2～11/27真CLI20日全OK，第二輪count0且產物新增／改寫0；公開25 JSON是核准白名單投影，指定`publish/`只是本機交付，未發布。paper只有`PENDING_OPEN`／11/30待開盤，無NAV／持股／成交；這不是交易或未來開盤證據。F3c當時缺失依賴STOP已由新實跑解除，strict PIT／lifecycle／execution等外部證據缺口仍在。`REFERENCE_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不代表Human acceptance；不刷新scheduler observation、不啟用排程、不授未來執行。
+
+## F3c 參考線專用例外與依賴缺口 — 2026-11-29（歷史，已由F3d補證）
 
 本工作包依[決定檔最後的工程政策](../../tasks/decision-live-reference-20261128.md)，以 [reference_source_gate](../../tools/live_reference.py) 的來源列數 ≥ 前20交易日中位數80% 取代以下 F3b 逐股缺列 STOP；個股缺列交原 helper，私有記來源、公開只計數。下一 session 依週一至五扣官方年度休市、observed 補班日，2027表排除開始／最後交易日；成交金額明示 `adjusted_close_x_volume`。這些是參考工程規則，不授 strict PIT／lifecycle／execution 或前瞻權威，不 repin machine authority-map。
 

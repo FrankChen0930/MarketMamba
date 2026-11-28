@@ -1,3 +1,9 @@
+## F3d 可得產物與每日覆蓋 — 2026-11-29
+
+[F3d實跑](../../reports/live_reference_f3c_20261129.md)已用原程式／配方重建缺失F3b產物；全數新產物在主checkout絕對root `/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder/`，不在worktree。20項來源身份及realpath記於`rebuild/sources.json`，正式來源`/mnt/d/Desktop/work/ProjectForMe/MarketMamba/Data/processed_v6`唯讀，沒有取得新資料。日曆凍結比較0差異、隔離兩列，B190 7,519,990×190、近20日38,439×190及獨立raw21日bitwise差異0；469檔identity通過，新模型suffix `dc7a22309c90`。不覆寫歷史artifacts、Data或凍結研究bundle。
+
+F3c下方原有「可得模型BLOCKED／實跑STOP」為當時歷史；新root模型驗收COMPLETE，11/2～11/27共20日全OK／late，重跑無新產物。最新raw1,941、cohort／有效matrix1,910、W60排名1,687，其中代理可交易1,000；來源全體1,037與排名池1,000母體不同，不能混稱覆蓋。最新147個排名列有data_gaps，依核准原helper語義處理，未新補值或刪股。公開包25 JSON通過schema及私有欄位／路徑檢查；paper待11/30開盤、無成交。參考日曆、還原價×量代理、來源publication／PIT及lifecycle限制維持，不升格strict交易證據。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，未發布或改production權威。
+
 ## F3b 覆蓋日曆隔離 — 2026-11-29
 
 Human 核准[日曆實作](../../tools/live_reference_calendar.py)使用全來源每日不同股票數，≥前20個已接受交易日中位數50%才納入；首日seed、歷史不足20日採expanding warmup，TWII是否有值另記、不作唯一條件。[F3b](../../reports/live_reference_f3_20261129.md)在凍結2005-01-03～2026-09-11共7,922曆日／5,334 sessions逐日0差異；全史只隔離2026-09-20兩列5276／5878，保留23個週末交易日。該日中位數1,945.5、門檻972.75、實際2、TWII缺值。
