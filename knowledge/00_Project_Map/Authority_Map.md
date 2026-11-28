@@ -1,3 +1,9 @@
+## F4 公開格式與發布工具權威邊界 — 2026-11-29
+
+[公開契約v2](../../docs/operations/live-reference-data-contract.md)及[publisher](../../tools/live_reference_publish.py)規範新的欄式公開包；v2取代此分支的公開v1格式，**不改私有歷史／模型／matrix identity**，不repin machine authority-map。最新成功日與最新BLOCKED狀態須分開解讀，公開原因僅允安全代碼。
+
+[夜間操作](../../docs/operations/live-reference-nightly.md)與[F4報告](../../reports/live_reference_f4_20261129.md)只證明branch-local實作、離線測試及本機dry-run。release的git commit／push能力存在不等於已發布或授權未來執行；Windows包裝、DataFetch guard及排程建議尚無Windows實機驗收。專用live-results worktree本輪未建立，未commit／push／merge／部署或註冊任務。F4隔離公開產物在 `/home/frank/projects/MarketMamba/.artifacts/live-reference/f4-20261129-builder/publish/`，不取代共用publish或F3d私有root。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；scheduler freshness不刷新，production及strict PIT／execution權威維持原狀。
+
 ## F3d 新實跑證據與參考線界線 — 2026-11-29
 
 [F3d實跑報告](../../reports/live_reference_f3c_20261129.md)記錄重新執行的可得證據：主checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder/`，source commit `3b9e696b101705cb8d14f0893fea3d77cb9d0b1f`，矩陣7,519,990×190、日曆零差異、六模型新suffix `dc7a22309c90`、(a)(b)(c)與469檔identity通過。模型身份以新root的matrix／fit／model manifests及acceptance SHA為準；不得沿用缺失F3b的`911af063f990`身份，或以相同數值推定權重相同。舊F3共用pointer與歷史artifacts保留，本輪pointer只服務隔離參考線，不改machine authority-map或production authority。

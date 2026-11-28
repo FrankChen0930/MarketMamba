@@ -1,3 +1,11 @@
+## F4 公開 v2 與夜間編排 — 2026-11-29
+
+[F4報告](../../reports/live_reference_f4_20261129.md)新增[夜間操作](../../docs/operations/live-reference-nightly.md)及[公開schema v2](../../docs/operations/live-reference-data-contract.md)：每日檔頭＋六欄等長陣列，percentile四位小數精度，latest另含可交易top30；公開v1不相容，私有daily與v1投影介面保留。每日超過150,000 bytes即STOP，不截斷股票池。BLOCKED保留空每日欄式陣列、status帶受限原因碼，latest仍指最後成功日，不能代替當日成功。
+
+bash採全流程flock、run auto補算→paper→staging生成／驗證→release；專用live-results orphan分支僅允公開包歷史，無變更不commit，push失敗留commit且下次無變更仍重試。dry-run不建正式worktree、不commit／push；no-push只作本機commit。Windows包裝參考PIT ledger，要求DataFetch最近6小時成功，否則SKIP；事件／08:00／登入與失敗重試僅為文件建議，**未註冊、未啟用、未觀測Windows實機**，不刷新scheduler observed_at。僅這次本機CPU實跑獲准，未來push／排程仍由協調者另行處理。
+
+實跑沿用F3d私有root及模型suffix dc7a22309c90；20日訊號皆late、auto補算count0，paper仍PENDING_OPEN／11-30。隔離包位於 `/home/frank/projects/MarketMamba/.artifacts/live-reference/f4-20261129-builder/publish/`，25 JSON；每日61,479～61,839 bytes，11/27 rows1,687、tradable1,000、top30=30。log位於 `/home/frank/projects/MarketMamba/.artifacts/live-reference/nightly.log`。沒有改共用publish或模型pointer、正式Data、凍結研究、前瞻與production authority。`REFERENCE_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；builder完成不等於Human acceptance，下一步是協調者獨立審查、整合後Windows dry-run與另行核准發布。
+
 ## F3d 參考線重建與每日鏈實跑完成 — 2026-11-29
 
 [F3d實跑](../../reports/live_reference_f3c_20261129.md)以既有程式重建缺失F3b產物，沒有改程式／配方。新GENERATED root固定為主checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder/`，矩陣在`rebuild/`、六模型在`models/`、root pointer僅供本次參考線；不覆寫舊F3共用pointer或凍結bundle。工作樹`builder_live_f3d` detached `3b9e696b101705cb8d14f0893fea3d77cb9d0b1f`，依禁令不commit／push，交接保留4個文件dirty；產物不在worktree `.artifacts`，不可隨worktree刪除。

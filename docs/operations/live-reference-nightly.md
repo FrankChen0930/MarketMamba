@@ -1,0 +1,61 @@
+# 每晚參考線編排（F4，待整合、未啟用）
+
+這套工具把「本機補算 → 模擬帳本 → 公開資料包 → live-results」串起來。現在只有程式、離線測試與 dry-run，**沒有註冊排程、沒有發布**，也不是 Human acceptance。工程狀態 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。資料語義仍依 [決定](../../tasks/decision-live-reference-20261128.md)及 [v2 公開契約](live-reference-data-contract.md)，不能用此參考線調整前瞻家族。
+
+## 固定路徑與前提
+
+- 主 checkout：`/home/frank/projects/MarketMamba`。程式整合後，入口為 `/home/frank/projects/MarketMamba/tools/live_reference_nightly.sh` 與 `/home/frank/projects/MarketMamba/tools/live_reference_nightly.ps1`。
+- CPU Python：`/home/frank/projects/ruflo-evaluation/pilot09/.venv/bin/python`；需要既有 Python 套件（含 jsonschema）、git、rsync、flock；不安裝、不抓資料、不訓練。
+- 預設私有 root：`/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder`。這是 F3d 可得模型的新 identity，**不是**舊共用 root 的失效 pointer。變更 root 需先核對 manifests／model identity，不可只改名稱。
+- `MARKETMAMBA_DATA_ROOT` 預設 `/tmp/marketmamba-live-reference-runtime`，沿用已驗證 runtime。價格預設 `/home/frank/projects/MarketMamba/Data/processed_v6/prices_raw.parquet`，實際來源位於 `/mnt/d/Desktop/work/ProjectForMe/MarketMamba/Data/processed_v6`，唯讀。重開機後先確認 runtime、symlinks、資料 realpath 與 manifests；不要把 worktree 的範例 Data 當正式資料。
+- log：`/home/frank/projects/MarketMamba/.artifacts/live-reference/nightly.log`；全域鎖：`/home/frank/projects/MarketMamba/.artifacts/live-reference/.nightly.lock`。每步記起訖時間、exit code 與工具輸出；整條鏈持有 flock，重入 exit 75。
+- 正常本機包：`/home/frank/projects/MarketMamba/.artifacts/live-reference/publish`；專用 worktree：`/home/frank/projects/MarketMamba/.worktrees/live-results`。只同步 README 與 data/reference；不得把 source、模型、原始資料或私有 artifacts 放進該分支。
+
+## 執行模式與手動補跑
+
+以下命令是整合後的操作方式，這份文件不代表核准實際 push。
+
+```bash
+bash /home/frank/projects/MarketMamba/tools/live_reference_nightly.sh --dry-run
+bash /home/frank/projects/MarketMamba/tools/live_reference_nightly.sh --no-push
+# 僅在協調者取得發布授權後：
+bash /home/frank/projects/MarketMamba/tools/live_reference_nightly.sh
+```
+
+`--dry-run` 跑真實 run／paper／publish 與全包驗證，更新私有衍生帳本並寫 log；輸出到私有 root 下 nightly-dry-run/publish，不覆寫共用 publish，不建 live-results worktree、不 commit、不 push。`--no-push` 會在專用分支建立本機 commit，但不連遠端。兩旗標同時存在時以 dry-run 為準。一般模式最後才 push。
+
+本次 F4 dry-run 使用 `LIVE_REFERENCE_CHECKOUT` 指向指派工作樹，`LIVE_REFERENCE_DRY_OUTPUT=/home/frank/projects/MarketMamba/.artifacts/live-reference/f4-20261129-builder/publish`，以便驗證尚未整合的程式；詳見 [實跑報告](../../reports/live_reference_f4_20261129.md)。
+
+預設 `run --as-of auto` 補上自上次成功日起缺的交易日，已成功日不改寫；遲到只於產生後尚未開盤的交易日模擬成交。無人工限時、無 GPU、無資料取得。若第一次建立不同 root 而需指定起日，應先獨立用既有 live_reference CLI 的 `--start`，驗完 identity 再交夜間鏈；不要改既有每日證據。
+
+有界測試／隔離操作可覆寫 `LIVE_REFERENCE_CHECKOUT`、`LIVE_REFERENCE_PYTHON`、`LIVE_REFERENCE_ROOT`、`LIVE_REFERENCE_PRICES`、`LIVE_REFERENCE_LOG`、`LIVE_REFERENCE_LOCK`、`LIVE_REFERENCE_REPOSITORY`、`LIVE_REFERENCE_WORKTREE`、`LIVE_REFERENCE_PUBLISH`、`LIVE_REFERENCE_DRY_OUTPUT`；正式操作維持同一把全域鎖，不可為避開鎖而另開 namespace。
+
+## Windows 包裝與建議排程（未註冊）
+
+Windows 包裝仿 [PIT ledger](pit-ledger-task.md)，先查 `\MarketMamba_DataFetch`：**只在 DataFetch 正在執行時跳過**（記 SKIP、exit 75），避免讀到寫到一半的檔案。上次抓取失敗或時間較舊時只記 WARN，仍照常執行補跑，因為每個交易日的資料是否齊全，由 live_reference 的來源層級 gate 逐日判斷。這是協調者在 2026-11-29 修改的：原本 6 小時新鮮度的限制，會讓 08:00、登入時、每小時這幾個補跑觸發全部失效。通過檢查後才進入 Ubuntu-24.04，以主 checkout、pilot09 venv、`CUDA_VISIBLE_DEVICES=''` 執行 bash。根目錄改用穩定的 symlink `.artifacts/live-reference/current`。
+
+建議由協調者另行核准並設定獨立 task `MarketMamba_LiveReference`：
+
+1. 事件觸發：TaskScheduler Operational EventID 102、TaskName=`\MarketMamba_DataFetch`，可延遲2分鐘。102只代表完成，成功仍由包裝內 guard 確認。
+2. 另加每日08:00及使用者登入時觸發；`StartWhenAvailable`；互動登入帳號；不喚醒電腦（WakeToRun=false）。
+3. 多重實例 `IgnoreNew`；另有 bash flock 保護手動與排程競爭。不設任意訓練／推論時間上限。
+4. 失敗每1小時重試，重試窗口涵蓋當日（例如24次）；當次成功 exit 0 後停止失敗重試。下一次 DataFetch 成功事件或翌日仍會觸發。BLOCKED exit 2 即使已發布狀態也保持重試資格；DataFetch 過期時不越過 guard，等待下一個成功事件。這不建立任何自動任務。
+5. Action 是已審查的 PowerShell wrapper 絕對路徑，可由協調者複製到既有 `D:\Desktop\work\ProjectForMe\MarketMamba-ops\live_reference_nightly.ps1`；設 `-NoProfile -File`，正式模式不傳 DryRun。驗收前先傳 `-DryRun`。
+
+Windows fallback log 為 `D:\Desktop\work\ProjectForMe\MarketMamba-ops\live_reference_nightly.log`；wrapper 亦將 SKIP／起訖以 stdin 寫入上述 WSL nightly.log，避免將訊息插入 shell 程式。WSL 不可用時保留 Windows fallback 並記錄失敗。此環境沒有 PowerShell／Windows Task Scheduler，不能宣稱 guard 已在 Windows 實機驗收，也未刷新任何 scheduler observed_at。
+
+## 原子發布與復原
+
+每輪先在私有 root 的臨時 staging 建完整包，驗 schema、必要檔案、欄長、每日150,000 bytes、top30及檔案白名單；任何 run／paper／publish／驗證錯誤皆不進入 release。只有 run exit 2 且 CLI JSON 的日期／BLOCKED 與 durable result.json 完全吻合，才當作可發布的 BLOCKED 日。BLOCKED daily 空陣列，status 帶受限原因碼；latest 仍是最後成功日，網頁須優先讀 status，不能拿舊排名當今日通過。
+
+首次啟用前，協調者需依 `/home/frank/projects/MarketMamba/knowledge/GOVERNANCE.md`，在 Worktree Register 記錄專用worktree的purpose、branch、base（orphan）、owner／task、建立時間、authority、artifact dependency及safe-removal條件；本次未建立正式worktree。
+
+新專用 worktree 沒有本機 live-results 分支時，先 detach 建 worktree 再 switch --orphan；首次 commit 沒有 source 歷史。既有分支只可含公開檔案歷史，且必須 clean、同一 Git repository、分支名稱正確。rsync --delete 同步整包但排除 .git；只有 staged diff 非空才 commit，訊息含最新嘗試訊號日。無變更仍嘗試 push，因為前次可能已 commit 但 push 失敗。
+
+push 失敗會保留本機 commit 與 exit 非0；恢復連線／權限後重跑，無新資料也會重推。**不 force-push、不自動改寫歷史、不自動拉取／合併遠端**。遠端已存在不相容歷史或 non-fast-forward 時，協調者先查明差異與 authority 再決定。
+
+若 rsync／stage／commit 中斷造成 dirty 專用 worktree，下輪 STOP；先 inventory、保存差異並比對來源包及 HEAD，再由協調者修復，禁止直接 reset／清空以掩蓋問題。不可用舊成功狀態掩蓋中途錯誤；只有完整的新包才會推送。staging 在正常退出／失敗時清除；SIGKILL 遺留目錄須先確認無執行中程序及 manifest reference 才清理。log 尚未自動輪替，保留稽核證據並另行規劃容量。
+
+## 停用
+
+尚未啟用時無需操作。日後若已註冊，協調者只停用獨立 `MarketMamba_LiveReference` task，或從 action 暫時改用 DryRun；不更改或停止 DataFetch／PIT ledger。移除本工具不等於刪除 live-results 歷史或私有 artifacts。不要新增 wakeup、通知或其他 recurring jobs。

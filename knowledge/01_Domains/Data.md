@@ -1,3 +1,9 @@
+## F4 公開投影 v2 與隔離 dry-run — 2026-11-29
+
+[公開契約v2](../../docs/operations/live-reference-data-contract.md)將共用日期／模型／產生時間移到檔頭，rows改六欄等長陣列，percentile四位小數精度；latest另有可交易top30。公開v1讀者須遷移，私有daily與v1投影函式不變。每日大小硬限150,000 bytes，超出STOP，不刪股。BLOCKED空每日列、status含受限原因碼，latest維持最後成功日，前端必須先讀status。
+
+[F4實跑](../../reports/live_reference_f4_20261129.md)以F3d模型與來源、CPU-only完整dry-run產25 JSON，20每日61,479～61,839 bytes；最新1,687列／代理可交易1,000／top30=30。隔離產物 `/home/frank/projects/MarketMamba/.artifacts/live-reference/f4-20261129-builder/publish/`，未覆寫共用包，沒有新資料、推送或正式worktree。夜間staging／驗證不改來源、特徵、PIT、日曆、標籤或模擬成交口徑；來源gate與所有證據限制保持。Windows／排程／遠端發布尚待協調者審查與實機驗收。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
 ## F3d 可得產物與每日覆蓋 — 2026-11-29
 
 [F3d實跑](../../reports/live_reference_f3c_20261129.md)已用原程式／配方重建缺失F3b產物；全數新產物在主checkout絕對root `/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder/`，不在worktree。20項來源身份及realpath記於`rebuild/sources.json`，正式來源`/mnt/d/Desktop/work/ProjectForMe/MarketMamba/Data/processed_v6`唯讀，沒有取得新資料。日曆凍結比較0差異、隔離兩列，B190 7,519,990×190、近20日38,439×190及獨立raw21日bitwise差異0；469檔identity通過，新模型suffix `dc7a22309c90`。不覆寫歷史artifacts、Data或凍結研究bundle。

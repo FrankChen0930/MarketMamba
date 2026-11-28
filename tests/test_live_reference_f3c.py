@@ -164,7 +164,7 @@ def test_public_package_schema_and_incremental_economics(tmp_path):
     schema=json.loads(doc.split('```json\n')[1].split('```')[0])
     jsonschema.Draft202012Validator.check_schema(schema)
     for path in out.rglob('*.json'):
-        name=path.stem if path.parent.name=='paper' or path.stem=='status' else 'daily'
+        name=path.stem if path.parent.name=='paper' or path.stem in ('status','latest') else 'daily'
         validator=jsonschema.Draft202012Validator({**schema,'$ref':'#/$defs/'+name},format_checker=jsonschema.FormatChecker())
         validator.validate(json.loads(path.read_text()))
     before={str(p): (p.stat().st_mtime_ns,p.read_bytes()) for p in out.rglob('*') if p.is_file()}
