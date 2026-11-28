@@ -105,7 +105,7 @@ def test_public_allowlist_and_deterministic_ties():
                'rows':[{'stock_id':'1101','name':'台泥','rank':1,'percentile':1.,'tradable':False,
                         'monthly_yoy':1.,'TEJ':'private','score':.9,'features':[1.]}]}
     row = public_projection(payload)['rows'][0]
-    assert set(row) == {'date','stock_id','name','rank','percentile','tradable','model_id','generated_at','late'}
+    assert set(row) == {'date','stock_id','name','rank','percentile','tradable','model_id','generated_at','late','data_gaps'}
     assert 'score' not in json.dumps(row) and 'TEJ' not in json.dumps(row)
 
 
@@ -126,14 +126,16 @@ def test_public_or_cursor_interruption_recovers_private_day(tmp_path, monkeypatc
     assert json.loads((tmp_path/'state.json').read_text())['last_success']=='2026-11-23'
 
 
-def test_actual_turnover_unknown_never_uses_adjusted_close():
+def test_approved_proxy_uses_adjusted_close_and_volume():
     from tools.live_reference import tradability
     days=pd.bdate_range('2026-10-01',periods=21)
     prices=pd.DataFrame({'Date':days,'stock_id':'1101','Close':100.,'Volume':1_000_000.})
-    assert tradability(prices,days[-1],['1101'])['1101'][0] is False
+    assert tradability(prices,days[-1],['1101'])['1101'][0] is True
     prices['Trading_money']=20_000_000.
     assert tradability(prices,days[-1],['1101'])['1101'][0] is True
     prices.loc[20,'Trading_money']=9_000_000.
+    assert tradability(prices,days[-1],['1101'])['1101'][0] is True
+    prices.loc[20,'Close']=9.
     assert tradability(prices,days[-1],['1101'])['1101'][0] is False
 
 

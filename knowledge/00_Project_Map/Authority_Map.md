@@ -1,3 +1,9 @@
+## F3c 參考線專用例外與依賴缺口 — 2026-11-29
+
+本工作包依[決定檔最後的工程政策](../../tasks/decision-live-reference-20261128.md)，以 [reference_source_gate](../../tools/live_reference.py) 的來源列數 ≥ 前20交易日中位數80% 取代以下 F3b 逐股缺列 STOP；個股缺列交原 helper，私有記來源、公開只計數。下一 session 依週一至五扣官方年度休市、observed 補班日，2027表排除開始／最後交易日；成交金額明示 `adjusted_close_x_volume`。這些是參考工程規則，不授 strict PIT／lifecycle／execution 或前瞻權威，不 repin machine authority-map。
+
+[paper](../../tools/live_reference_paper.py)與[公開契約](../../docs/operations/live-reference-data-contract.md)只授模擬帳本與白名單投影。遲到只能於實際產生後尚未開盤日成交；T6最後收盤退出只屬敏感度約定，不是成交證據。模型仍須逐檔 hash 與 COMPLETE acceptance；**F3b 報告不能取代已缺失的模型／矩陣產物**。本輪真 CLI 使用可得的舊 BLOCKED pointer 而 STOP，paper無訊號、公開狀態為BLOCKED；詳細數值見 [F3c](../../reports/live_reference_f3c_20261129.md)。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；無 commit／push／排程／部署，主 checkout publish目錄只是本機交付物。
+
 ## F3b 核准覆蓋日曆候選界線 — 2026-11-29
 
 本次 Human 有界指派核准[覆蓋日曆規則](../../tools/live_reference_calendar.py)：前20個 accepted sessions 價格股票數中位數的50%門檻，TWII另記；凍結涵蓋範圍必須逐日0差異才可繼續。新 [F3b 證據](../../reports/live_reference_f3_20261129.md)的 calendar_validation 已驗7,922曆日／5,334 sessions零差異，只隔離9/20兩列，不改正式Data／凍結研究artifact／W60／模型配方。此核准僅控制參考線本輪重建；不 repin machine authority-map，不建立交易所或production日曆權威。

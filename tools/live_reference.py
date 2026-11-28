@@ -10,6 +10,7 @@ from datetime import datetime
 import fcntl
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -40,6 +41,25 @@ def atomic_json(path, value):
         if os.path.exists(tmp):os.unlink(tmp)
 
 
+def write_json_changed(path,value):
+    path=Path(path)
+    if not path.exists() or json.loads(path.read_text())!=value:
+        atomic_json(path,value)
+
+
+def read_daily(root):
+    """Only canonical date directories; blocked archives are private history."""
+    result=[]
+    for path in sorted((Path(root)/'daily').glob('*/result.json')):
+        day=path.parent.name
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',day):continue
+        if str(pd.Timestamp(day).date())!=day:raise ValueError('STOP daily directory date')
+        payload=json.loads(path.read_text())
+        if payload['date']!=day:raise ValueError('STOP daily payload/directory mismatch')
+        result.append(payload)
+    return result
+
+
 @contextmanager
 def exclusive(root):
     root=Path(root);root.mkdir(parents=True,exist_ok=True)
@@ -67,7 +87,7 @@ def rank_scores(codes, predictions):
     return f
 
 
-PUBLIC_FIELDS=('date','stock_id','name','rank','percentile','tradable','model_id','generated_at','late')
+PUBLIC_FIELDS=('date','stock_id','name','rank','percentile','tradable','model_id','generated_at','late','data_gaps')
 
 
 def validate_model_group(manifests, feature_order):
@@ -84,11 +104,18 @@ def validate_model_group(manifests, feature_order):
 def public_projection(payload):
     rows=[]
     for r in payload.get('rows',[]) if payload['status']=='OK' else []:
-        combined={**payload,**r}
+        combined={'name':'','percentile':None,'data_gaps':0,**payload,**r}
         rows.append({k:combined[k] for k in PUBLIC_FIELDS})
     # Status stays private. A blocked date has an empty public projection and
     # never replaces latest.json, so consumers cannot mistake it for success.
-    return {'date':payload['date'],'rows':rows}
+    result={'date':payload['date'],'rows':rows}
+    if 'amount_proxy' in payload:
+        result['amount_proxy']='adjusted_close_x_volume'
+    if 'calendar_source' in payload:
+        source=payload['calendar_source']
+        result['calendar_source']={k:source[k] for k in ('policy','supported_years') if k in source}
+        result['calendar_source']['files']=[{'name':Path(r['name']).name,'sha256':r['sha256']} for r in source.get('files',[])]
+    return result
 
 
 def publish_day(root, day, payload):
@@ -97,6 +124,8 @@ def publish_day(root, day, payload):
     if final.exists():
         existing=json.loads((final/'result.json').read_text())
         if existing['status']=='OK':return existing
+        if {k:v for k,v in existing.items() if k!='generated_at'}=={k:v for k,v in payload.items() if k!='generated_at'}:
+            return existing  # unchanged BLOCKED evidence is also idempotent
         # A blocked attempt is immutable; successful retries occupy a new
         # attempt beneath the same date before replacing the date directory.
         archive=parent/f'.{day}.blocked.{datetime.now(TAIPEI).strftime("%Y%m%d%H%M%S%f")}'
@@ -130,7 +159,7 @@ def run_days(root, days, produce):
             payload={**payload,'date':day}
             payload=publish_day(root,day,payload)
             if payload['status']!='OK':
-                atomic_json(root/'public'/f'{day}.json',public_projection(payload));break
+                write_json_changed(root/'public'/f'{day}.json',public_projection(payload));break
             projection=public_projection(payload)
             atomic_json(root/'public'/f'{day}.json',projection)
             atomic_json(root/'public'/'latest.json',projection)
@@ -151,24 +180,66 @@ def reference_payload(predictor, day):
 
 
 def tradability(prices, day, codes):
-    """Actual turnover/volume; adjusted Close is never a price fallback."""
+    """Approved reference proxy; twenty valid observations ending at signal close."""
     p=prices.copy();p['Date']=pd.to_datetime(p.Date);p['stock_id']=p.stock_id.astype(str)
-    amount=next((c for c in ('Trading_money','Trading_Money','Turnover','Amount','Trading_value') if c in p),None)
-    if amount is None:
-        return {code:(False,'TURNOVER_OR_20_VALID_SESSIONS_UNKNOWN') for code in codes}
+    p=p[(p.Date<=pd.Timestamp(day))&p.stock_id.isin(codes)].sort_values(['stock_id','Date'])
+    grouped={str(code):g for code,g in p.groupby('stock_id',sort=False).tail(20).groupby('stock_id',sort=False)}
     result={}
     for code in codes:
-        g=p[(p.stock_id==code)&(p.Date<=pd.Timestamp(day))].sort_values('Date').tail(21)
+        g=grouped.get(code,p.iloc[:0])
         valid=False;reason='TURNOVER_OR_20_VALID_SESSIONS_UNKNOWN'
-        if amount is not None and len(g)==21:
-            a=pd.to_numeric(g[amount],errors='coerce').to_numpy(float);v=pd.to_numeric(g.Volume,errors='coerce').to_numpy(float)
-            ok=np.isfinite(a)&np.isfinite(v)&(a>=0)&(v>0)
+        if len(g)==20 and g.Date.nunique()==20:
+            close=pd.to_numeric(g.Close,errors='coerce').to_numpy(float);v=pd.to_numeric(g.Volume,errors='coerce').to_numpy(float)
+            a=close*v
+            ok=np.isfinite(a)&np.isfinite(close)&np.isfinite(v)&(close>0)&(v>0)
             if ok.all() and g.Date.iloc[-1]==pd.Timestamp(day):
-                average=a[-1]/v[-1]
-                valid=bool(a[:-1].mean()>=10_000_000 and average>=10.)
+                valid=bool(a.mean()>=10_000_000 and close[-1]>=10.)
                 reason='PASS' if valid else 'BELOW_FROZEN_AMOUNT_OR_PRICE_THRESHOLD'
         result[code]=(valid,reason)
     return result
+
+
+def reference_source_gate(frames, as_of, stocks=(), *, calendar, required=None):
+    """Source rows, not per-stock admission; helper/materializer owns missing values.
+
+    Twenty preceding sessions are mandatory. Periodic releases forward-fill row
+    counts only; no feature values are synthesized here. Macro embedded columns
+    take precedence over standalone fallback files exactly as _merge_macro does.
+    """
+    from tools.live_reference_features import REQUIRED_KEPT48_SOURCES, DAILY_SOURCES
+    t=pd.Timestamp(as_of);days=pd.DatetimeIndex(calendar);previous=days[days<t][-20:]
+    reasons=[];coverage={};gaps={str(c):[] for c in stocks}
+    for name in required or REQUIRED_KEPT48_SOURCES:
+        f=frames.get(name)
+        embedded={'fear_greed':'CNN_FearGreed','business_indicator':'TW_Biz_Signal','fed_rate':'FED_Rate'}.get(name)
+        macro=frames.get('macro')
+        if embedded and macro is not None and embedded in macro:
+            f=macro[['Date',embedded]]
+        dc=next((c for c in ('Date','date','Week') if f is not None and c in f),None)
+        if dc is None:
+            reasons.append(name+':MISSING_SOURCE');continue
+        f=f.copy();f[dc]=pd.to_datetime(f[dc]);f=f[f[dc]<=t]
+        counts=f.groupby(dc).size().sort_index()
+        periodic=name not in DAILY_SOURCES or bool(embedded)
+        dates=previous.append(pd.DatetimeIndex([t]))
+        values=counts.reindex(counts.index.union(dates)).sort_index().ffill().reindex(dates) if periodic else counts.reindex(dates,fill_value=0)
+        count=float(values.iloc[-1]) if pd.notna(values.iloc[-1]) else 0
+        history=values.iloc[:-1]
+        median=float(history.median()) if len(history)==20 and history.notna().all() else None
+        threshold=None if median is None else .8*median
+        if count<=0 or threshold is None or count<threshold:
+            reasons.append(name+':SOURCE_COVERAGE_BELOW_80_PERCENT_OR_HISTORY_UNKNOWN')
+        effective=counts.index[-1] if len(counts) else None
+        coverage[name]=dict(rows=int(count),previous_20_median=median,threshold=threshold,
+                            effective_date=None if effective is None else str(effective.date()))
+        if 'stock_id' in f:
+            current=f[f[dc]==(effective if periodic else t)]
+            have=set(current.stock_id.astype(str))
+            for code in gaps:
+                if code not in have:gaps[code].append(name)
+    return dict(reasons=reasons,coverage=coverage,stock_gaps=gaps,
+                lagus_source_session=str(previous[-1].date()) if len(previous) else None,
+                policy='REFERENCE_SOURCE_ROWS_80_PERCENT_PREVIOUS_20_MEDIAN_HELPER_STOCK_GAPS')
 
 
 def current_matrix(root, reference):
@@ -208,7 +279,7 @@ def current_matrix(root, reference):
 
 
 class ReferencePredictor:
-    def __init__(self, root, matrix_dir, next_sessions=None):
+    def __init__(self, root, matrix_dir, next_sessions=None, backfill=False):
         import lightgbm as lgb
         from tools import live_reference_features as live
         from tools.step3 import sha256
@@ -230,7 +301,12 @@ class ReferencePredictor:
         self.model_id='+'.join(ref['model_ids']);self.di=np.load(self.out/'date_idx.npy');self.si=np.load(self.out/'stock_idx.npy')
         self.days=pd.DatetimeIndex(np.load(self.out/'calendar.npy'));self.codes=np.load(self.out/'codes.npy')
         self.x=np.load(self.out/'B190.npy',mmap_mode='r');self.eligible=np.load(self.out/'eligible.npy')
-        self.next_sessions=next_sessions or {}
+        from tools.live_reference_calendar import ReferenceCalendar
+        self.calendar=ReferenceCalendar(self.days)
+        for day,next_day in (next_sessions or {}).items():
+            if self.calendar.next_session(day)!=next_day:
+                raise ValueError('STOP supplied next-session assertion conflicts with reference policy')
+        self.backfill=backfill
         self.prices=pd.read_parquet(self.out/'source-snapshot/prices_raw.parquet')
         self.prices['Date']=pd.to_datetime(self.prices.Date)
         self.prices=self.prices.loc[self.prices.Date.isin(self.days)].copy()
@@ -253,25 +329,18 @@ class ReferencePredictor:
         if calendar_evidence.exists():
             payload['lineage']['calendar_validation']={'path':str(calendar_evidence),'sha256':sha256(calendar_evidence)}
         if not len(rows):payload['reasons']=['NO_W60_ROWS'];return payload
-        # Daily payloads need t only. Weekly availability also needs the SAME
-        # valid member history that the helper/matrix used; invalid quarantined
-        # rows never bridge a gap for the holdings ffill check.
-        frames=live.load_sources(self.out/'source-snapshot',codes,as_of_only=day)
+        # Read source-wide rows: restricting to the model cohort would change
+        # coverage whenever W60 eligibility changes. Features remain untouched.
         from V6.experimental.v7_integrated_train import RAW_SOURCES, _read_bounded_parquet
-        for name in ('macro','fear_greed','business_indicator','fed_rate'):
+        frames={}
+        for name in live.REQUIRED_KEPT48_SOURCES:
             path=self.out/'source-snapshot'/RAW_SOURCES[name]
-            frames[name]=_read_bounded_parquet(path,None,None,None) if path.exists() else None
-        frames['holdings']=pd.read_parquet(self.out/'source-snapshot/holdings_raw.parquet',filters=[('stock_id','in',list(codes))])
-        keys=pd.read_parquet(self.out/'keys.parquet',filters=[('stock_id','in',list(codes))])
-        keys['observation_valid']=True
-        # Preserve actual daily OHLCV payload for the non-US daily gate.
-        today=self.prices[self.prices.Date.eq(pd.Timestamp(day))]
-        frames['prices']=keys.merge(today,on=['Date','stock_id'],how='left')
-        gate=live.source_gate(frames,day,codes,calendar=self.days)
-        gate['reasons'] += [name+':MISSING_SOURCE' for name in live.REQUIRED_KEPT48_SOURCES if frames.get(name) is None]
+            start=str(self.days[max(t-20,0)].date()) if name in live.DAILY_SOURCES else None
+            frames[name]=_read_bounded_parquet(path,None,start,day) if path.exists() else None
+        gate=reference_source_gate(frames,day,codes,calendar=self.days)
         payload['gate']=gate;payload['reasons']=gate['reasons']
-        next_day=str(self.days[t+1].date()) if t+1<len(self.days) else self.next_sessions.get(day)
-        if next_day is None:payload['reasons'].append('NEXT_EXCHANGE_SESSION_UNKNOWN')
+        next_day=self.calendar.next_session(day)
+        payload.update(next_session=next_day,calendar_source=self.calendar.source,amount_proxy='adjusted_close_x_volume')
         if payload['reasons']:return payload
         prediction=np.column_stack([m.predict(self.x[rows],num_threads=4) for m in self.models])
         ranked=rank_scores(codes,prediction);flags=tradability(self.prices,day,codes)
@@ -279,17 +348,21 @@ class ReferencePredictor:
             original_position=int(np.flatnonzero(codes==r['stock_id'])[0])
             r['seed_scores']={str(seed):float(prediction[original_position,j]) for j,seed in enumerate((17,29,43))}
             r['name']=self.names.get(r['stock_id'],'');r['tradable'],r['tradability_reason']=flags[r['stock_id']]
+            r['missing_sources']=gate['stock_gaps'].get(r['stock_id'],[])
+            r['data_gaps']=len(r['missing_sources'])
             r['lineage']=dict(matrix_dir=str(self.out),base_row=int(rows[original_position]),lagus_source_session=gate['lagus_source_session'])
             payload['rows'].append(r)
         payload['generated_at']=datetime.now(TAIPEI).isoformat()
-        payload['late']=is_late(payload['generated_at'],next_day)
+        payload['late']=self.backfill or is_late(payload['generated_at'],next_day)
+        payload['backfill']=self.backfill
+        payload['requested_execution_session']=max(next_day,self.calendar.first_unopened(payload['generated_at']))
         payload['status']='OK';return payload
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     run=sub.add_parser('run');run.add_argument('--as-of',default='auto');run.add_argument('--root',type=Path,default=DEFAULT_ROOT)
-    run.add_argument('--next-sessions',type=Path,help='Explicit qualified date->next-session JSON; no weekday guesses')
+    run.add_argument('--next-sessions',type=Path,help='Optional date->next-session assertions; must match approved reference policy')
     run.add_argument('--start',help='First date on initial run; default latest completed day')
     a=p.parse_args()
     os.environ.setdefault('MARKETMAMBA_DATA_ROOT','/tmp/marketmamba-live-reference-runtime')
@@ -340,7 +413,7 @@ def main():
     for record in complete['files']:
         if sha256(record['path'])!=record['sha256']:raise ValueError('STOP matrix file changed')
     next_sessions=json.loads(a.next_sessions.read_text()) if a.next_sessions else {}
-    predictor=ReferencePredictor(a.root,out,next_sessions)
+    predictor=ReferencePredictor(a.root,out,next_sessions,backfill=bool(a.start and not state_path.exists()))
     now=datetime.now(TAIPEI)
     completed=predictor.days[(predictor.days.date<now.date())|((predictor.days.date==now.date())&(now.hour>=14))]
     if not len(completed):raise ValueError('BLOCKED no completed observed session')

@@ -975,3 +975,10 @@ Prior19trees preserved fixed purposes; no equivalent current window exists.
 Dependencies: Git pinned metadata, existing recovery venv read-only, original
 matrix unavailable. No data mount. Safe removal requires preserved clean commits,
 no unique consumers/artifacts, resolved dependencies and separate retirement approval.
+## F3c bounded reference builder — 2026-11-29
+
+- Purpose/owner/task：Human `EXECUTE_APPROVED`／Codex builder／每日參考線來源政策、paper、公開資料契約；不開其他agent。
+- Path：`.worktrees/ruflo-workers/run-mx0ulspf-5054f4/builder_live_f3c`；branch detached HEAD；base `8788f83701606ed158e3f50921356f13ef52110a`；created 2026-11-29；retired N/A。
+- State/authority：初始clean，交接保留未提交變更；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，只carry參考工程候選，無production或strict執行authority。
+- Dependencies：本worktree `.artifacts/live-reference/f3c-20261129-builder/` 私有GENERATED診斷／帳本；主checkout `.artifacts/live-reference/publish/` 白名單資料包；目前缺F3b可驗證模型／矩陣／acceptance identities，真CLI STOP。
+- Merge/artifact dependency：由協調者保留patch與manifest、獨立審查後另行處理；本工作包禁止commit／push／merge。安全移除前需保存全部變更與唯一產物、解決路徑依賴並確認無遺失；此次不移除任何worktree。

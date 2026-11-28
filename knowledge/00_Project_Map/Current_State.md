@@ -1,3 +1,13 @@
+## F3c 參考線工程政策已接線；實跑依賴 STOP — 2026-11-29
+
+[決定檔最後的參考線工程政策](../../tasks/decision-live-reference-20261128.md)取代以下 F3b 過嚴的逐股來源 gate／未知下一 session 處置，**只限參考線**。本輪 [F3c 報告](../../reports/live_reference_f3c_20261129.md)、[每日入口](../../tools/live_reference.py)、[paper](../../tools/live_reference_paper.py)、[公開包](../../tools/live_reference_publish.py)及[資料契約](../../docs/operations/live-reference-data-contract.md)實作來源全體 80%／20 日中位數、原 helper 缺列、公開 data_gaps、官方 2026／2027 休市、還原價×量代理與不可回填的開盤模擬；不修改前瞻 strict gate、正式 Data 或 production。
+
+**工程與實跑分開：20 日來源診斷全 PASS，但成功訊號仍為 0。** 實際可得模型 pointer 為舊 F3 `engineering_validation=BLOCKED`，F3b 報告所列工作樹／`911af063f990` 模型產物不在可得檔案系統；不得憑 prose 升格。真 CLI 兩次均 exit2、停 11/2，第二次新增與改寫檔案均 0；paper 為 `BLOCKED_NO_SIGNALS`、無 NAV／持股／成交，不能聲稱已有 11/30 pending order。11/27 來源全集有價1,941檔、代理可交易1,037檔，並非 W60 排名池股數。週末後第一個預期開盤為11/30，合成測試已驗遲到不回填。
+
+本輪 worktree `builder_live_f3c`，detached `8788f83701606ed158e3f50921356f13ef52110a`；初始 clean，依明示禁令不 commit／push，保留 dirty patch。私有 GENERATED 產物位於本 worktree `.artifacts/live-reference/f3c-20261129-builder/`；公開包只寫主 checkout `.artifacts/live-reference/publish/`，沒有發布。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。下一步由協調者恢復並逐檔驗證 F3b pointer／matrix／weights／acceptance identities 後重跑，不放寬工程模型 COMPLETE gate，不在此重訓。
+
+F3c最終79項新增／相關測試通過（80個既有pandas警告）；6個公開JSON通過schema／欄位與路徑檢查，14/14必要來源snapshot hash符合既有manifest。Knowledge health exit0／WARNING，無structural FAIL；不將警告或工程完成升格為每日成功驗收。
+
 ## F3b 日曆／模型通過、每日鏈STOP — 2026-11-29
 
 Human 已核准以當日價格股票數 ≥ 前20個 accepted sessions 中位數50%決定參考線日曆；TWII有值另記，不以weekday或單日特例排除。[F3b](../../reports/live_reference_f3_20261129.md)與[日曆實作](../../tools/live_reference_calendar.py)已驗凍結2005-01-03～2026-09-11的7,922曆日／5,334 sessions **0差異**，全史只隔離9/20的5276／5878兩列，保留23個週末交易日。來源不刪列、不改正式Data／凍結bundle。新矩陣 **7,519,990×190**、六模型各500,000 samples／200 trees完成；(a)38,439×190 bitwise0、(b)共同153日IC差+0.0052769506、(c)最新11/27 **1,687 W60合格**三seed finite、native round-trip差0。

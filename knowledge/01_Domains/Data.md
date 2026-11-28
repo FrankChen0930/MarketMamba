@@ -333,3 +333,8 @@ See [report](../../reports/v7_window25_robustness_audit.md) and solebacklog. 0da
 ## Window35 complete raw missingness
 
 [W35 closure](../../research/v7/window35-closure.json) rebuilds all217 missing rows from12031 raw CSV rows, not capped exception samples. All are outside the current fixedTWSE64, whose5-session Feature-only inputs are64/64 each day. This is scope impact, not confirmation of legitimate no-price/suspension or instrument type. Original raw/vintage/QC retained, no zero-fill/ffill/data admission; [full distribution](../../research/v7/window35-missing-distribution.json) keeps UNKNOWN causes and lexical type hints separate.
+## F3c 參考線來源層級 gate — 2026-11-29
+
+依[工程政策](../../tasks/decision-live-reference-20261128.md)，[每日參考入口](../../tools/live_reference.py)只以每必要來源全體當日列數對前20交易日中位數80% admission；週／月頻按原helper最新期，macro內嵌欄位優先於standalone fallback。個股缺列不刪股、不增加新補值，仍由既有訓練helper／materializer處理；private保留缺來源、public `data_gaps` 計數。舊F2 strict診斷函式保留供歷史證據，不再用作本參考線admission。
+
+[日曆](../../tools/live_reference_calendar.py)的未來 session 採2026 known_closures＋官方年度快取、2027 TWSE roc116快取（SHA `df6e0f8fac14030c1cd2d7fd49ee915f9365d49b9d833c588d121567d49c0281`）；開始／最後交易日不是休市，適用年度外STOP。價格×量僅代理成交金額。20日來源診斷全PASS不等於成功排名：可得模型pointer仍BLOCKED、F3b產物缺失，實跑STOP；見[F3c](../../reports/live_reference_f3c_20261129.md)。不改正式Data、來源PIT或production權威，`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
