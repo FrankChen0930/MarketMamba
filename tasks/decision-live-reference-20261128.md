@@ -73,3 +73,21 @@
 - 重驗F3(a)(b)(c)，使用真CLI依序補跑2026-11-02起所有交易日、驗第二次執行冪等，核對最新可得日（預期11/27）及公開latest投影；報每日覆蓋、可交易篩選股數與遲到旗標。未知下一交易日或成交證據仍遵守既有fail-closed gate，不以預期OK取代證據。
 - 僅本機CPU、無網路、GPU、資料取得、其他agents、commit／push／merge、排程、production或部署，不讀blind，不改正式Data、V6/models、Windows排程或凍結bundle；`df -h /mnt/d`可用空間<60GB即停，作業上限120分鐘。
 - [F3b報告](../reports/live_reference_f3_20261129.md)及本輪獨立私有manifests記實際結果、限制與identity；builder完成不等於Human acceptance，亦不建立production、strict PIT或可交易權威。
+
+## 參考線工程政策（2026-11-29，協調者依 Human「剩下的就交給你了」授權決定）
+
+參考線是只做模擬的輔助選股，目標是「與訓練語義一致、限制清楚標示、每天能產出」，不套用前瞻檢驗的 strict PIT／lifecycle／execution 標準。前瞻的嚴格 gate 不因本政策放寬。
+
+1. **來源 gate 改為來源層級**：每個必要來源必須有 t 日資料，或依訓練時的 ffill 語義取得對應的最新期（週／月頻來源），而且當日列數 ≥ 前 20 個交易日中位數的 80%。未達標準即 BLOCKED。
+2. **個股缺列**：與訓練時完全相同，交由原 helper／materializer 處理（例如原規則下的 ffill 或非有限值補 0）。不另外擋，也不刪股票。
+   - 依據：F3／F3b 的 (a) 已證明重算矩陣與訓練矩陣逐欄 bitwise 相同，所以訓練資料中的個股缺列就是這樣處理的。
+   - 私有產物記錄每股缺哪些來源；公開投影加上 `data_gaps` 計數。
+3. **下一交易日**：依「星期一到五，扣除證交所公告休市日」判定。
+   - 2026 年採 `research/v7/window34-calendar.json` 的 known_closures 加上官方年度表。
+   - 2027 年採 `.artifacts/calendar/twse_holidaySchedule_roc116_fetched20261129.json`（TWSE OpenAPI，2026-11-29 取得，SHA df6e0f8f…）。
+   - 補班日以實際有價格的日子為準（日曆規則會自動納入）。
+   - 臨時休市（例如颱風）事後發現時，模擬成交順延到下一個實際交易日。
+   - 產物記錄 `calendar_source`。遲到判定：產生時間晚於下一交易日台北 09:00。
+4. **成交金額**：processed_v6 沒有成交金額欄，可交易篩選改用近似值。
+   - 20 日均額 ≈ 平均(還原收盤 × 成交股數)；價格門檻用還原收盤。
+   - 標記為 `amount_proxy=adjusted_close_x_volume`，並在報告中說明，除息股的價格會略被低估。
