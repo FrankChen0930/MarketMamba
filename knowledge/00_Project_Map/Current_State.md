@@ -1,3 +1,9 @@
+## P4e GRU h20／整合排名草稿 — 2026-11-30
+
+[P4e規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)為 **DRAFT，待Human決定**：回答神經網路h20未知表現，以及不同類型模型是否改善B190參考線整合排名。建議F-53、d256×2、17/29、第三步十二折凍結資料；H-E1單模型差與H-E2等權排名整合差分列，H-E2為關鍵。F-48、d512、四seeds、歷史門檻／Holm與現行版另訓均列利弊及待決選項，不是已凍結或已批准的新fits。
+
+本輪僅文件／導航，未產生新IC、報酬或分數，未讀blind／正式Data、未用GPU／網路／Colab，未改production／排程或前瞻家族m，未commit／push。`EXPOSED_DESCRIPTIVE_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；builder完成不是Human acceptance。Next：Human決定規格選項與獨立審查，之後另案machine contract、資源核准及工程驗收；原P4d與來源／PIT／universe／execution限制保留。沿用指派detached worker `builder_p4e_spec`、base `7b37c6b`，不刷新外部observed_at。
+
 ## P4d stage1 CPU評估完成、完整家族仍DEFERRED — 2026-11-30
 
 [CPU評估報告](../../reports/p4d_stage1_results_20261130.md)：原140 fits完整性重驗通過；核准sidecar與原manifest除新增source_provenance外完全一致，兩價格檔size/SHA通過。sidecar為協調者2026-11-30事後補登，非原凍結時已有來源證據；不改原manifest。固定GRU K2在2021–2023池日淨報酬差 -2.3090 bp/day（CI [-5.5387, 0.2560]、raw p 0.118881119）；CI下界未>0。GRU加寬改善IC但六容量集成格舊池與六折池仍低於C0+，B種子曲線非單調；D／Mamba2／N12 deferred，完整Holm m=2不判定，不把固定配方冒充tuning勝者。IC逐日／池平均及主要組合格NAV重算誤差≤1e-9，詳報告與私有machine artifacts。2026僅部分年度；已曝光歷史／E2 RESEARCH_ONLY／UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；builder完成非Human acceptance。所有私有輸出在 `/home/frank/projects/MarketMamba/.artifacts/p4d/results-20261130/`；不公開逐日IC／scores。
