@@ -41,12 +41,19 @@ step() {
     record "step=$name exit=$code"
     return "$code"
 }
+notify() {
+    # Never let notification affect the chain result; dry-run never notifies.
+    ((dry)) && return 0
+    [[ ${LIVE_REFERENCE_NOTIFY:-1} == 0 ]] && return 0
+    "$python" -m tools.live_reference_notify --root "$root" "$@" >> "$log" 2>&1 || true
+}
+fail() { local name=$1 code=$2; notify --failed-step "$name" --exit-code "$code"; exit "$code"; }
 record "START checkout=$checkout root=$root data_root=$MARKETMAMBA_DATA_ROOT prices=$(realpath "$prices") dry_run=$dry"
 step run "$python" -m tools.live_reference run --as-of auto --root "$root"
 run_code=$?
 if ((run_code != 0)); then
     # Exit 2 alone is insufficient: require CLI JSON and matching durable BLOCKED result.
-    if ((run_code != 2)); then exit "$run_code"; fi
+    if ((run_code != 2)); then fail run "$run_code"; fi
     step blocked-check "$python" -c '
 import json,sys
 from pathlib import Path
@@ -54,18 +61,19 @@ lines=Path(sys.argv[1]).read_text().splitlines()
 r=json.loads(lines[-1]);p=Path(sys.argv[2])/"daily"/r["as_of"]/"result.json"
 s=json.loads(p.read_text())
 assert r["status"]==s["status"]=="BLOCKED" and s["date"]==r["as_of"]
-' "$stage/run.log" "$root" || exit 2
+ ' "$stage/run.log" "$root" || fail blocked-check 2
 fi
 as_of=$(TZ=Asia/Taipei date +%F)
-step paper "$python" -m tools.live_reference_paper --root "$root" --prices "$prices" --as-of "$as_of" || exit $?
-step publish "$python" -m tools.live_reference_publish --root "$root" --out "$stage/package" || exit $?
+step paper "$python" -m tools.live_reference_paper --root "$root" --prices "$prices" --as-of "$as_of" || fail paper $?
+step publish "$python" -m tools.live_reference_publish --root "$root" --out "$stage/package" || fail publish $?
 # dry-run artifacts have a distinct namespace and never replace the shared package.
 output=${LIVE_REFERENCE_PUBLISH:-/home/frank/projects/MarketMamba/.artifacts/live-reference/publish}
 if ((dry)); then output=${LIVE_REFERENCE_DRY_OUTPUT:-$root/nightly-dry-run/publish}; fi
 mkdir -p "$output" || exit 1
-step local-package rsync -a --delete "$stage/package/" "$output/" || exit $?
+step local-package rsync -a --delete "$stage/package/" "$output/" || fail local-package $?
 step release "$python" -m tools.live_reference_publish --release-package "$stage/package" \
-    --repository "$repository" --worktree "$worktree" "${flags[@]}" || exit $?
+    --repository "$repository" --worktree "$worktree" "${flags[@]}" || fail release $?
+notify
 record "END exit=$run_code output=$output"
 printf '%s\n' "nightly exit=$run_code log=$log output=$output"
 exit "$run_code"

@@ -83,7 +83,7 @@ def test_release_orphan_change_only_commit_and_failed_push_retry(tmp_path,monkey
 
 def nightly_env(tmp_path):
     env=os.environ.copy()
-    env.update(LIVE_REFERENCE_CHECKOUT=str(Path.cwd()), LIVE_REFERENCE_PYTHON='/bin/false',
+    env.update(LIVE_REFERENCE_NOTIFY='0', LIVE_REFERENCE_CHECKOUT=str(Path.cwd()), LIVE_REFERENCE_PYTHON='/bin/false',
                LIVE_REFERENCE_LOG=str(tmp_path/'nightly.log'), LIVE_REFERENCE_ROOT=str(tmp_path/'root'),
                LIVE_REFERENCE_LOCK=str(tmp_path/'nightly.lock'))
     return env

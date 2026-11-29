@@ -71,3 +71,17 @@ push 失敗會保留本機 commit 與 exit 非0；恢復連線／權限後重跑
 - 首次手動觸發 exit 0，沒有新資料時約 20 秒結束。`live-results` 分支首次推送是 `5a6793d`。
 - 公開網址：`https://raw.githubusercontent.com/FrankChen0930/MarketMamba/live-results/data/reference/{status,latest}.json`
 - 停用：`Disable-ScheduledTask -TaskName MarketMamba_LiveReference`；移除：`Unregister-ScheduledTask -TaskName MarketMamba_LiveReference -Confirm:$false`。這兩個指令都不影響 DataFetch 與 PIT ledger。
+
+## Discord 失敗通知（2026-11-29）
+
+- 程式是 `tools/live_reference_notify.py`。每晚的腳本會在任一步失敗時，以及每次結束時呼叫它；dry-run 不發送通知。
+- 設定檔放在本機 `~/.config/marketmamba/discord.env`（WSL Ubuntu-24.04 內，權限 600），**不進 git**。擇一設定：
+  - `DISCORD_WEBHOOK_URL=...`
+  - `DISCORD_BOT_TOKEN=...` 加上 `DISCORD_CHANNEL_ID=...`
+- 沒有設定檔時不發送，只在 log 記 `NO_CONFIG`。
+- 通知種類：
+  - 步驟失敗：`fail:<step>:<日期>`；
+  - 參考線狀態 BLOCKED：`blocked:<日期>`；
+  - 應已產出的交易日訊號尚未產生：`stale:<交易日>`。以台北時間 23:30 作為當日資料就緒的時點，並排除週末與官方休市日。
+- 同一個 key 只發一次，紀錄在 `<root>/notify_sent.json`，所以每小時的補跑不會重複洗版。
+- 發送測試：`PYTHONPATH=.:V6 python -m tools.live_reference_notify --test`。
