@@ -1,6 +1,6 @@
 # P4e：GRU h20 與不同類型模型的整合排名
 
-**DRAFT，待 Human 決定；不是凍結契約或訓練／上線授權。** 文件身分 `p4e-gru-h20-ensemble-20261130`，2026-11-30。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。起草完成不等於 Human acceptance。本輪只寫規格與 knowledge 導航，不計算 IC／報酬，不讀新分數、blind 或正式 Data，不啟動 GPU、Colab、網路、排程或其他 agent，不 commit／push／merge。
+**FROZEN 2026-11-30（Human：「P4e 照建議」）；選項見 `tasks/decision-p4e-freeze-20261130.md`。不是上線授權。** 文件身分 `p4e-gru-h20-ensemble-20261130`，2026-11-30。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。起草完成不等於 Human acceptance。本輪只寫規格與 knowledge 導航，不計算 IC／報酬，不讀新分數、blind 或正式 Data，不啟動 GPU、Colab、網路、排程或其他 agent，不 commit／push／merge。
 
 ## 1. 問題、來源與建立前盤點
 
@@ -113,7 +113,7 @@ H-E2達候選條件只支持Human考慮整合，不自動接線、發布或改�
 | 歷史H-E1／H-E2規則 | 採§4兩期間分報、block20／1000／seed17、Holm m=2及明示p算法；H-E2兩段達門檻才列整合候選，不稱確認成功。 |
 | 資料版本與lagus | 歷史frozen可比；現行版另訓兩模型且獨立驗收；不把來源修正與架構效果混算。 |
 | 資源與交付 | 先本機能力驗證；24 GRU fits、18–36小時規劃量。Colab費用、交付實作與現行重訓另批；D槽<60GB STOP。 |
-| 整合上線與推論時效 | 歷史候選≠上線；現行驗收後才另案，筆電GPU、p95≤10分鐘提案、08:30驗收；GRU失敗只停整合。 |
+| 整合上線與推論時效 | 歷史候選≠上線；現行驗收後才另案，筆電GPU、p95≤10分鐘提案、每晚 DataFetch 後執行（依 2026-11-29 參考線決定），t+1 09:00 前完成為準時；GRU失敗只停整合。 |
 | H-E2不過時 | 預設研究結案；若目的偏向觀察異類模型，可另批獨立顯示，不宣稱增益。 |
 | 前瞻 | 本案不加入；若要加入，T0前另登記，接受m／功效／新起點與成本代價。 |
 
