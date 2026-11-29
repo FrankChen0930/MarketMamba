@@ -1,3 +1,7 @@
+## P4d stage1 接收通過、評估 STOP — 2026-11-30
+
+[接收／STOP報告](../../reports/p4d_stage1_results_20261130.md)：正式140 fits與來源bundle完整性通過；主checkout指定結果ZIP SHA及逐檔round-trip驗證見報告。唯一相關P4b價格snapshot缺source_provenance，P4d CPU預檢實際STOP；依任務停止，未執行完整評估、容量／種子績效判定或獨立IC重算。 所有私有產物在 `/home/frank/projects/MarketMamba/.artifacts/p4d/results-20261130/`，ZIP與解壓產物均保留；無逐日IC公開。已曝光歷史／UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，builder完成非Human acceptance。不改凍結規格、machine authority、正式Data／模型、production／scheduler，不刷新外部observed_at。Next：確認合格凍結價格來源後續原評估與獨立重算，未授資料取得或新訓練。
+
 ## F4 公開 v2 與夜間編排 — 2026-11-29
 
 [F4報告](../../reports/live_reference_f4_20261129.md)新增[夜間操作](../../docs/operations/live-reference-nightly.md)及[公開schema v2](../../docs/operations/live-reference-data-contract.md)：每日檔頭＋六欄等長陣列，percentile四位小數精度，latest另含可交易top30；公開v1不相容，私有daily與v1投影介面保留。每日超過150,000 bytes即STOP，不截斷股票池。BLOCKED保留空每日欄式陣列、status帶受限原因碼，latest仍指最後成功日，不能代替當日成功。

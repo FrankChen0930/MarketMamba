@@ -1,3 +1,7 @@
+## P4d stage1 結果接收與價格 STOP 邊界 — 2026-11-30
+
+[接收／STOP報告](../../reports/p4d_stage1_results_20261130.md)：來源manifest等於既有delivery-p4d-stage1，236份bundle檔及235份repo source相符；completed→140 complete→outputs與lineage通過，只證完整性。價格source_provenance缺失時fail closed，不補造舊snapshot、不縮Holm m=2；Mamba2／D／N12仍deferred，不能宣告完整家族或前瞻／參考線勝出。 所有私有產物在 `/home/frank/projects/MarketMamba/.artifacts/p4d/results-20261130/`，ZIP與解壓產物均保留；無逐日IC公開。已曝光歷史／UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，builder完成非Human acceptance。不改凍結規格、machine authority、正式Data／模型、production／scheduler，不刷新外部observed_at。Next：確認合格凍結價格來源後續原評估與獨立重算，未授資料取得或新訓練。
+
 ## F4 公開格式與發布工具權威邊界 — 2026-11-29
 
 [公開契約v2](../../docs/operations/live-reference-data-contract.md)及[publisher](../../tools/live_reference_publish.py)規範新的欄式公開包；v2取代此分支的公開v1格式，**不改私有歷史／模型／matrix identity**，不repin machine authority-map。最新成功日與最新BLOCKED狀態須分開解讀，公開原因僅允安全代碼。
