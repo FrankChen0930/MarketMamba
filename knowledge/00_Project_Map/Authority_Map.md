@@ -1,6 +1,8 @@
-## P4d stage1 結果接收與價格 STOP 邊界 — 2026-11-30
+## P4d stage1 sidecar價格identity與描述評估邊界 — 2026-11-30
 
-[接收／STOP報告](../../reports/p4d_stage1_results_20261130.md)：來源manifest等於既有delivery-p4d-stage1，236份bundle檔及235份repo source相符；completed→140 complete→outputs與lineage通過，只證完整性。價格source_provenance缺失時fail closed，不補造舊snapshot、不縮Holm m=2；Mamba2／D／N12仍deferred，不能宣告完整家族或前瞻／參考線勝出。 所有私有產物在 `/home/frank/projects/MarketMamba/.artifacts/p4d/results-20261130/`，ZIP與解壓產物均保留；無逐日IC公開。已曝光歷史／UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，builder完成非Human acceptance。不改凍結規格、machine authority、正式Data／模型、production／scheduler，不刷新外部observed_at。Next：確認合格凍結價格來源後續原評估與獨立重算，未授資料取得或新訓練。
+[CPU評估報告](../../reports/p4d_stage1_results_20261130.md)：原140 fits完整性重驗通過；核准sidecar與原manifest除新增source_provenance外完全一致，兩價格檔size/SHA通過。sidecar為協調者2026-11-30事後補登，非原凍結時已有來源證據；不改原manifest。固定GRU K2在2021–2023池日淨報酬差 -2.3090 bp/day（CI [-5.5387, 0.2560]、raw p 0.118881119）；CI下界未>0。GRU加寬改善IC但六容量集成格舊池與六折池仍低於C0+，B種子曲線非單調；D／Mamba2／N12 deferred，完整Holm m=2不判定，不把固定配方冒充tuning勝者。IC逐日／池平均及主要組合格NAV重算誤差≤1e-9，詳報告與私有machine artifacts。2026僅部分年度；已曝光歷史／E2 RESEARCH_ONLY／UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；builder完成非Human acceptance。所有私有輸出在 `/home/frank/projects/MarketMamba/.artifacts/p4d/results-20261130/`；不公開逐日IC／scores。
+
+本節僅更新本次價格snapshot identity的採用與歷史評估狀態：接受指定post-hoc sidecar，不把它提升為PIT證明或原freeze evidence。evaluation/manifest.json綁定run completed與評估器source／output hashes；新增evaluation-snapshot-audit、獨立IC／NAV重算與comparison為GENERATED研究稽核。底層成交引擎共用，未做獨立fill-engine驗證。完整家族、strict PIT／tradability與production authority維持原界線；不改frozen spec／原manifest／threshold，不repin machine authority-map，不刷新runtime observation。Next：獨立審查、Human驗收；未授前瞻、參考線第二階段或新fits。
 
 ## F4 公開格式與發布工具權威邊界 — 2026-11-29
 
