@@ -52,8 +52,10 @@
     "width": 53,
     "base_feature_order_sha256": "7d75d4a74c7802e70e9ca88c13f7c2169a4b4fb974847d907c774e82a9da9696",
     "clock": "strictly after publication date, first session close; first-month values",
-    "missing": "fit-only column median; center mean; population std; no clipping",
-    "constant": "STOP all columns, including inherited frozen zeros",
+    "base_transform": "exact tools.p4d.rankgauss; daily first36 average rank-gauss; macro36:48 zero",
+    "missing": "monthly5 only: fit-only column median; center mean; population std; no clipping",
+    "constant": "monthly5 only: individual unobservable/constant column forced zero; STOP only if all five",
+    "coordinator_decision": "tasks/decision-p4e-freeze-20261130.md coordinator ruling 2026-11-30",
     "fit_support": "union of W60 timesteps of full eligible fit endpoints"
   },
   "split": {
@@ -88,5 +90,5 @@
   "progress_seconds": 60,
   "no_time_limit": true,
   "evidence_class": "EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED",
-  "contract_sha256": "1e3f854ace444b84d522afc5d0237f274b8e0cc24539e271ac9e5563000b983c"
+  "contract_sha256": "97a59fb00619ffb2ad0985663adbd82185543fce8629a97c8909c356681fc46f"
 }

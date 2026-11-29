@@ -1,3 +1,7 @@
+## P4e F-53 裁定前處理 — 2026-11-30
+
+[協調者裁定](../../tasks/decision-p4e-freeze-20261130.md)明定base48完全重用P4d rankgauss，含macro36:48歸零；monthly5才做fit-only median／center／population std，單欄常數整折設0並列名、五欄全常數STOP。候選[contract](../../tasks/p4e-contract-20261130.json) SHA `97a59fb0…`與[工程報告](../../reports/p4e_engineering_20261130.md)記12折無營收常數、complete matrix `73d2682d…`、真frozen輸入及小型真價格重播擾動。凍結spec不變，舊base48常數STOP僅歷史診斷；不把因果重播認證為完整raw48／publication receipt／source PIT／universe證據。`ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
 ## 每日參考 B190 與既有 lagus 補證 — 2026-11-28
 
 [F2 adapter](../../tools/live_reference_features.py)沿用原 raw reader／OHLC quarantine／gap_safe_features／PIT size override／matrix materializer／c0plus／TEJ monthly_events。原 shared X 還含七個 US／商品／匯率／Fear_Greed 欄的前 observed session 轉換；從 unlagged E5 重建全 7,423,927×48 後檔案 SHA 精確等於凍結 shared。此前 T1/T2 同曆日解讀限 raw／prepared，不能用來認定實際已 lagus 的第三步 X 同日讀入美國值。原 lagus 腳本 provenance 仍 STOP，沒有放寬 strict PIT 或另開 lag-US 家族。

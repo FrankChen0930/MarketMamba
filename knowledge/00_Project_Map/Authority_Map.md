@@ -1,8 +1,10 @@
-## P4e凍結工程與常數欄 STOP 邊界 — 2026-11-30
+## P4e 協調者裁定與 F-53 工程交付邊界 — 2026-11-30
 
-[凍結規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md) SHA `6673e9cd…` 與[Human決定](../../tasks/decision-p4e-freeze-20261130.md)承載本次工程授權；[P4e machine contract](../../tasks/p4e-contract-20261130.json)、`tools/p4e*.py`、[工程報告](../../reports/p4e_engineering_20261130.md)為detached worker `builder_p4e_impl@1f3cc33` 未提交工程候選。24-fit queue、F-53、單head h20、inner126＋purge、BEST、兩期間H-E1／H-E2與Holm m=2已依decision固定；不是仍待選的草稿。250份parent檔案與12折支援核驗不解除第一折六個常數欄的凍結STOP；主checkout `.artifacts/p4e/matrix-admission-20261130/STOP.json`僅為GENERATED診斷，無complete matrix或研究結果authority。不得以合成測試、source存在或notebook產生器升格交付／Colab／production acceptance。
+[凍結規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md) SHA `6673e9cd…`不變；[Human凍結決定末段協調者裁定](../../tasks/decision-p4e-freeze-20261130.md)是本次前處理修訂依據。候選[machine contract](../../tasks/p4e-contract-20261130.json) SHA `97a59fb0…`與 `tools/p4e*.py` 明確實作base48＝原P4d rankgauss、monthly5＝fit-only補值／尺度、單欄常數設零、五欄全常數STOP；不再引用原base48常數STOP為目前blocker，也不改其他frozen門檻。
 
-原第三步bundle SHA `97a9d3e8…`與原72-fit completion seal SHA `1e491c8f…`為parent／B190識別，不重寫原bundle或原結果；新F-53仍須另立complete identity。只更新導航，不repin `authority-map.json`、不取代P4d／第三步來源限制／參考線決定或前瞻家族。現行版另訓與接線需另案；歷史已曝光，不宣稱確認性。Next：獨立審查、裁定F-53／常數gate衝突；不靜默放寬。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，無新研究分數／IC／報酬，無外部runtime observation更新；builder完成不等於Human acceptance。
+[工程報告](../../reports/p4e_engineering_20261130.md)與主checkout `.artifacts/p4e/matrix-coordinator-20261130/manifest.json`（identity `73d2682d…`，81檔／12折／24 jobs）是本次GENERATED工程證據入口；同一namespace的來源／檔案hash、原keys／h20 labels-mask比對優於存在性。CPU REHEARSAL成功標記須綁完整交付來源、contract／matrix／環境、checkpoint latest/previous/best及immutable發布物；不把marker或zip升格為formal研究／現場GPU驗收。
+
+交付候選在主checkout `deliveries/P4e-Colab-20261130/`；舊STOP矩陣與本輪bootstrap失敗候選原bytes保留於 `.artifacts/p4e/`，均非現行可採用完成結果。原第三步bundle SHA `97a9d3e8…`／B190 seal SHA `1e491c8f…`不變，未讀其prediction值。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；24-fit正式執行、跨版相容認證、獨立審查、Human Colab／Drive acceptance待辦。只更新候選導航，不repin `authority-map.json` 或改production／來源PIT／tradability authority，不刷新外部observed_at。
 
 ## P4d stage1 sidecar價格identity與描述評估邊界 — 2026-11-30
 

@@ -1,3 +1,7 @@
+## P4e h20 GRU 工程候選 — 2026-11-30
+
+[工程報告](../../reports/p4e_engineering_20261130.md)：依既定12折×17/29、d256×2、F53單head h20；採原Step3 sampled endpoints／rank targets、inner126＋t+21 purge與BEST。基礎／營收前處理依[裁定](../../tasks/decision-p4e-freeze-20261130.md)，不改其他frozen門檻。完整矩陣及真2015/17小子集CPU train／SIGKILL／續跑／scores／無IC支援評估通過；REHEARSAL縮小epochs／steps不產生可選研究結果。交付三檔在主checkout `deliveries/P4e-Colab-20261130/`，來源固定解壓cwd，checkpoint latest/previous/best／fsync/hash／atomic pointer與60秒Drive progress；Colab現場、24 fits、跨版相容認證及獨立審查仍待驗。P4d T4計時規劃8.6–15.5小時非上界；CPU吞吐不直接換算GPU。`ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，無GPU或新研究IC／報酬。
+
 ## 事故狀態機驗收候選 — 2026-11-26
 
 [WP5 報告](../../reports/forward_wp5_20261126.md)與[設計](../../tasks/design-forward-incident-state-machine-20261126.md)：`verdict(sealed_chain)` 統一 attempt、每日與完整鏈開盲；先 OPEN 後驗收再 CLOSE，未關閉／identity／fatal fail closed；跨 session 合法 R+1／R+2 可恢復，無影響代碼保留正常驗收。獨立 oracle 做有限序列窮舉與兩 R_j 等價狀態排列；WP2 20 seeds 全欄／labels／跨欄隨機 missingness oracle 含未成熟 label。此為 `builder_fwd_sm@ed38501` 未提交候選，SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；不改 P2 或 fit 配方，不授正式開盲／production，不解除 seed17／WP6 與原外部 STOP。驗證數值以兩份報告最終補記為準。

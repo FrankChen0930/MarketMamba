@@ -1,3 +1,12 @@
+## P4e 裁定實作與 CPU／Colab 工程 builder — 2026-11-30
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mx28w16l-157cd9/builder_p4e_impl2`；只修F-53裁定、12折矩陣、CPU排練、Colab候選與報告／knowledge。
+- Path／branch／base：既有 `.worktrees/ruflo-workers/run-mx28w16l-157cd9/builder_p4e_impl2`，detached HEAD/base `9396f64b79f992b84e19b879d3c26d1a75eb7328`；created UNKNOWN、接手2026-11-30、retired N/A；起始clean，Human no-commit／push／merge，交接保留dirty patch；未新增／移除worktree。
+- State／authority：[工程報告](../../reports/p4e_engineering_20261130.md)、[裁定](../../tasks/decision-p4e-freeze-20261130.md)及候選machine contract界定範圍；`ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；無formal 24 fits／新IC／GPU／production authority。
+- Artifact／merge dependencies：主checkout `.artifacts/p4e/`（complete matrix identity `73d2682d…`、CPU排練、擾動、STOP與preflight）；`deliveries/P4e-Colab-20261130/` 三檔候選。新增namespace因原常數STOP／不同來源identity不能覆寫沿用，原bundle不改。唯一source patch須連同contract／tests／knowledge保存後才能另案整合。
+- Safe removal：先保存no-commit patch及全部必要artifacts／hash references，確認history與重建路徑／依賴不遺失，另案退休並確認clean；本輪不移除。
+- Runtime：WSL CPU，既有 `/home/frank/.venvs/marketmamba-gpu/bin/python`，`CUDA_VISIBLE_DEVICES=''`；`MARKETMAMBA_DATA_ROOT`未設定，worker Data 是獨立實體目錄，實際矩陣唯讀parent pin `/home/frank/projects/p4-bundles/prepared/shared/X.npy`；不宣稱Windows／Colab等價，不更新外部observed_at。
+
 ## F3 每日參考線 builder — 2026-11-29
 
 - Purpose／owner／task：Human／Codex builder，`job-run-mx0lwri3-da514e/builder_live_f3`；只修lagus／週頻gate、現行B190 CPU重建與固定六fits、每日CLI與tests／報告／導航。

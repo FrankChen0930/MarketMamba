@@ -38,19 +38,39 @@ def test_monthly_each_timestep_and_future_perturbation():
     assert not np.array_equal(d.raw_windows([release+10])[0,0,48:],a[release+10],equal_nan=True)
 
 
-def test_scaler_fit_only_missing_and_constant_stop():
-    rng=np.random.default_rng(5);x=rng.normal(size=(80,53));x[0,1]=np.nan
+def test_scaler_monthly_only_and_coordinator_constant_policy():
+    rng=np.random.default_rng(5);x=rng.normal(size=(80,53));x[0,49]=np.nan
+    x[:,7]=0; x[:,43:48]=0
     a=e.fit_scaler(x[:60]);future=x.copy();future[60:]*=100
     assert a==e.fit_scaler(future[:60])
-    y=e.apply_scaler(x,a);assert np.isfinite(y).all()
-    assert y[0,1]==pytest.approx((a['median'][1]-a['center'][1])/a['scale'][1])
-    x[:,7]=0
+    y=e.apply_scaler(x,a)
+    assert y[:,:48].tobytes()==x[:,:48].astype('float32').tobytes()
+    assert y[0,49]==pytest.approx((a['median'][49]-a['center'][49])/a['scale'][49])
+    x[:,48]=.1; x[:,50]=np.nan
+    a=e.fit_scaler(x)
+    assert a['constant_columns']==[48,50]
+    future=x.copy();future[:,48]=999;future[:,50]=888
+    assert (e.apply_scaler(future,a)[:,[48,50]]==0).all()
+    x[:,48:]=0
     with pytest.raises(e.SupportStop) as ex:e.fit_scaler(x)
-    assert 7 in ex.value.columns
-    x[:,7]=np.nan
-    with pytest.raises(e.SupportStop):e.fit_scaler(x)
-    x[:,7]=.1
-    with pytest.raises(e.SupportStop):e.fit_scaler(x)
+    assert ex.value.columns==list(range(48,53))
+
+
+def test_base_preprocessing_exact_p4d_and_transformed_future_invariance():
+    from tools.p4d import rankgauss
+    rng=np.random.default_rng(8);t=np.repeat(np.arange(80),4);stock=np.tile(np.arange(4),80)
+    x=rng.normal(size=(len(t),48)).astype('float32');x[:,31]=0
+    monthly=rng.normal(size=(len(t),5)).astype('float32');cut=70
+    changed=x.copy();changed[t>cut]*=91
+    a,_=rankgauss(x,np.arange(4,len(t)+1,4),{'test':True})
+    b,_=rankgauss(changed,np.arange(4,len(t)+1,4),{'test':True})
+    scaler=e.fit_scaler(np.column_stack([a[t<65],monthly[t<65]]))
+    later=monthly.copy();later[t>cut]*=83
+    d=e.SequenceData(a,monthly,t,stock,scaler=scaler)
+    z=e.SequenceData(b,later,t,stock,scaler=scaler)
+    rows=np.flatnonzero((t>=59)&(t<=cut))
+    assert d.windows(rows).tobytes()==z.windows(rows).tobytes()
+    assert (a[:,36:]==0).all()
 
 
 def test_split_full_calendar_h20_and_validation_support():

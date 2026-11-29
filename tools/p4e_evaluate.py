@@ -15,6 +15,20 @@ from research_lab.p4_bundle import digest
 from research_lab.rolling_seq_scores import atomic_json
 
 
+def rehearsal_support(keys,labels,scores,expected_keys,expected_labels):
+    """Exercise evaluator admission without computing historical IC or returns."""
+    keys=np.asarray(keys);labels=np.asarray(labels);scores=np.asarray(scores)
+    if keys.ndim!=2 or keys.shape[1]!=2 or len(np.unique(keys,axis=0))!=len(keys):
+        raise ValueError('STOP rehearsal keys')
+    if labels.shape!=(len(keys),) or scores.shape!=labels.shape or not np.isfinite(scores).all():
+        raise ValueError('STOP rehearsal scores/labels')
+    if not np.array_equal(keys,expected_keys) or not np.array_equal(labels,expected_labels,equal_nan=True):
+        raise ValueError('STOP rehearsal expected support')
+    return dict(mode='REHEARSAL',status='PASS',rows=len(keys),mature_rows=int(np.isfinite(labels).sum()),
+        keys_sha256=p4e.array_sha(keys),labels_sha256=p4e.array_sha(labels),scores_sha256=p4e.array_sha(scores),
+        research_metrics_computed=False)
+
+
 def holm(p):
     p=np.asarray(p,float)
     if p.shape!=(2,) or not np.isfinite(p).all() or ((p<0)|(p>1)).any():raise ValueError('STOP Holm family m=2')

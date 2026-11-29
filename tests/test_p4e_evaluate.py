@@ -118,3 +118,11 @@ def test_on_disk_24_fits_and_original_b190_scores_synthetic_only(tmp_path,monkey
     (run/'2015-29/completed.json').unlink()
     with pytest.raises((ValueError,FileNotFoundError)):ev.evaluate(run,matrix,tmp_path/'never-written')
     assert not (tmp_path/'never-written').exists()
+
+
+def test_rehearsal_admission_no_research_metrics():
+    from tools.p4e_evaluate import rehearsal_support
+    keys=np.array([[1,0],[1,1]],dtype='int64');labels=np.array([.1,np.nan]);scores=np.array([2.,3.])
+    r=rehearsal_support(keys,labels,scores,keys,labels)
+    assert r['rows']==2 and r['mature_rows']==1 and not r['research_metrics_computed']
+    with pytest.raises(ValueError,match='support'):rehearsal_support(keys,labels,scores,keys+1,labels)

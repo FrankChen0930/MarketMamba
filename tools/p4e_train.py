@@ -41,6 +41,8 @@ class Progress(BaseProgress):
 
     def start_fit(self,*args,**kwargs):
         with self.lock:self.data.pop('val_ic20',None)
+        cfg=args[3] if len(args)>3 else kwargs['cfg']
+        self.update(window=cfg['window'],lr=cfg['lr'],queue='P4e')
         return super().start_fit(*args,**kwargs)
 
     def update(self,**values):
@@ -50,7 +52,8 @@ class Progress(BaseProgress):
 
     @staticmethod
     def render(data):
-        return BaseProgress.render(data)+' | '+str(data.get('mode'))+' | val_IC20='+str(data.get('val_ic20','UNKNOWN'))
+        parts=[p for p in BaseProgress.render(data).split(' | ') if not p.startswith('驗證 IC5:')]
+        return ' | '.join(parts)+' | val_IC20='+str(data.get('val_ic20','UNKNOWN'))
 
 
 def predict(model,data,rows,device,chunk=256):
@@ -121,19 +124,19 @@ def train(data,fit,validation,target,cfg,seed,device,root,binding,*,mode='FORMAL
             if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):raise ValueError('STOP nonfinite gradient')
             opt.step();sched.step();losses.append(float(loss.detach()));observer('step_end',None);timings.append(time.monotonic()-started)
             if progress and (step+1)%50==0:
-                progress.update(epoch=state['epoch']+1,step=state['epoch']*cfg['steps_per_epoch']+step+1,loss=float(np.mean(losses)));progress.emit()
+                progress.update(epoch=state['epoch']+1,step=state['epoch']*cfg['steps_per_epoch']+step+1,loss=float(np.mean(losses)),lr=sched.get_last_lr()[0]);progress.emit()
         state['epoch']+=1
         # Shape-only rehearsal cannot be selected as a research result.
         val=validation_ic(data,validation,predict(model,data,validation,device),cfg['min_names']) if mode=='FORMAL' else 0.
         if val>state['best']:
             state['best']=val;state['bad']=0;state['selected_epoch']=state['epoch'];best_sd=deepcopy(model.state_dict())
         else:state['bad']+=1
-        state['history'].append(dict(epoch=state['epoch'],loss=float(np.mean(losses)),val_ic20=val if mode=='FORMAL' else None))
+        state['history'].append(dict(epoch=state['epoch'],loss=float(np.mean(losses)),lr=sched.get_last_lr()[0],val_ic20=val if mode=='FORMAL' else None))
         observer('epoch',dict(model=model.state_dict(),opt=opt.state_dict(),sched=sched.state_dict(),state=state,
             best_sd=best_sd,rng_state=rng.bit_generator.state,numpy_rng=np.random.get_state(),python_rng=random.getstate(),
             torch_rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state_all() if str(device).startswith('cuda') else None))
         if progress:
-            progress.update(epoch=state['epoch'],step=state['epoch']*cfg['steps_per_epoch'],loss=float(np.mean(losses)),val_ic20=val if mode=='FORMAL' else None)
+            progress.update(epoch=state['epoch'],step=state['epoch']*cfg['steps_per_epoch'],loss=float(np.mean(losses)),lr=sched.get_last_lr()[0],val_ic20=val if mode=='FORMAL' else None)
             progress.emit();progress.write()
         if after_epoch:after_epoch(deepcopy(state))
     if best_sd is None:raise ValueError('STOP BEST absent')
@@ -149,7 +152,9 @@ def load_data(matrix,mf):
 
 
 def validate_completed(root,binding):
-    root=Path(root);done=json.loads((root/'completed.json').read_text())
+    root=Path(root);marker=root/'completed.json'
+    if marker.resolve()!=marker.absolute():raise ValueError('STOP completed fit symlink')
+    done=json.loads(marker.read_text())
     if done['binding']!=binding:raise ValueError('STOP completed fit binding')
     if not {'scores.npy','keys.npy','labels.npy','BEST.pt','metrics.json','telemetry.json','environment.json'}<=set(done['files']):raise ValueError('STOP completed fit schema')
     for name,info in done['files'].items():
@@ -195,9 +200,10 @@ def run(matrix,output):
     require_cuda()
     import platform
     environment=dict(python=platform.python_version(),torch=torch.__version__,numpy=np.__version__,
-        cuda=torch.version.cuda,device=torch.cuda.get_device_name(0))
-    source={str(p.relative_to(p4e.ROOT)):digest(p) for p in [*sorted((p4e.ROOT/'tools').glob('p4e*.py')),
-        p4e.ROOT/'tools/p4d_train.py',p4e.ROOT/'V6/research_lab/seq_models.py',p4e.ROOT/'V6/research_lab/seq_runner.py',p4e.ROOT/'V6/research_lab/p4_colab.py']}
+        cuda=torch.version.cuda,device=torch.cuda.get_device_name(0),
+        packages={n:__import__('importlib.metadata',fromlist=['version']).version(n) for n in ('torch','numpy','pandas','scipy')})
+    from tools.p4e_bundle import source_identity
+    source=source_identity()
     run_binding=dict(matrix_identity=mf['identity'],contract_sha256=p4e.verify_contract()['contract_sha256'],environment=environment,source=source)
     if (out/'run.json').exists():
         if json.loads((out/'run.json').read_text())!=run_binding:raise ValueError('STOP run environment/source/contract changed')

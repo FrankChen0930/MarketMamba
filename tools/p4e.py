@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from tools import step3
-from tools.p4d import array_sha, FEATURE_SHA
+from tools.p4d import array_sha, FEATURE_SHA, rankgauss
 from research_lab.p4_colab import hashed
 from research_lab.p4_bundle import digest
 from research_lab.rolling_seq_scores import atomic_json
@@ -39,8 +39,10 @@ def contract():
         seeds=[17,29],years=list(step3.YEARS),fit_count=24,queue_sha256=hashed(queue()),recipe=RECIPE,
         features=dict(base=48,monthly=step3.FEATURES,width=53,base_feature_order_sha256=FEATURE_SHA,
             clock='strictly after publication date, first session close; first-month values',
-            missing='fit-only column median; center mean; population std; no clipping',
-            constant='STOP all columns, including inherited frozen zeros',fit_support='union of W60 timesteps of full eligible fit endpoints'),
+            base_transform='exact tools.p4d.rankgauss; daily first36 average rank-gauss; macro36:48 zero',
+            missing='monthly5 only: fit-only column median; center mean; population std; no clipping',
+            constant='monthly5 only: individual unobservable/constant column forced zero; STOP only if all five',
+            coordinator_decision='tasks/decision-p4e-freeze-20261130.md coordinator ruling 2026-11-30',fit_support='union of W60 timesteps of full eligible fit endpoints'),
         split=dict(outer='Step3 t < origin - 21; t+21 < origin; 2013 onward; original warmup',
             validation_sessions=126,inner='last 126 eligible sessions in outer train; fit t+21 < validation first',
             sampling='original Step3 sampled endpoint/target list (at most 500000 per seed), intersect fit and W60; never rerank a batch'),
@@ -92,18 +94,20 @@ class SupportStop(ValueError):
 
 
 def fit_scaler(values):
+    """Base48 is already P4d rankgauss. Fit only monthly5 on W60 fit support."""
     x=np.asarray(values,dtype=np.float64)
     if x.ndim!=2 or x.shape[1]!=53 or not len(x) or np.isinf(x).any():raise ValueError('STOP scaler shape/infinity')
     count=np.isfinite(x).sum(axis=0)
-    observed=count>0;variable=np.zeros(53,bool);median=np.zeros(53);center=np.zeros(53);scale=np.zeros(53)
-    # Do not let NaN warnings turn an unknown column into a default value.
-    for j in np.flatnonzero(observed):
-        col=x[:,j];finite=col[np.isfinite(col)];median[j]=np.median(finite)
-        variable[j]=finite.min()<finite.max()
+    median=np.zeros(53);center=np.zeros(53);scale=np.ones(53);bad=[]
+    for j in range(48,53):
+        col=x[:,j];finite=col[np.isfinite(col)]
+        if not len(finite) or finite.min()==finite.max():
+            bad.append(j);continue
+        median[j]=np.median(finite)
         imputed=np.where(np.isfinite(col),col,median[j]);center[j]=imputed.mean();scale[j]=imputed.std()
-    bad=np.flatnonzero(~observed | ~variable | ~np.isfinite(scale) | (scale<=0))
-    details=dict(finite=count.tolist(),rows=len(x),constant_columns=bad.tolist())
-    if len(bad):raise SupportStop(bad,details)
+        if not np.isfinite(scale[j]) or scale[j]<=0:raise ValueError('STOP invalid monthly scale')
+    details=dict(finite=count.tolist(),rows=len(x),constant_columns=bad)
+    if len(bad)==5:raise SupportStop(bad,details)
     return dict(median=median.tolist(),center=center.tolist(),scale=scale.tolist(),**details)
 
 
@@ -111,6 +115,7 @@ def apply_scaler(x,scaler):
     x=np.asarray(x,np.float64)
     if np.isinf(x).any():raise ValueError('STOP infinite feature')
     z=(np.where(np.isfinite(x),x,scaler['median'])-scaler['center'])/scaler['scale']
+    z[...,scaler['constant_columns']]=0
     if not np.isfinite(z).all():raise ValueError('STOP transformed feature')
     return z.astype(np.float32)
 
@@ -195,7 +200,8 @@ def build(output):
     events=pd.read_parquet(parent['files']['events']['path']);events.attrs={}
     monthly=replay_monthly(events,source['codes'],source['t'])
     if array_sha(monthly)!=array_sha(source['monthly']):raise ValueError('STOP Step3 revenue replay mismatch')
-    data=SequenceData(source['x'],monthly,source['t'],source['stock'])
+    base,base_manifest=rankgauss(source['x'],source['ends'],dict(parent_bundle_sha256=PARENT_SHA),feature_names=names)
+    data=SequenceData(base,monthly,source['t'],source['stock'])
     jobs={};folds={};support={}
     matrix_day=np.repeat(np.arange(len(source['ends'])),np.diff(source['ends'],prepend=0))
     for year in step3.YEARS:
@@ -213,7 +219,7 @@ def build(output):
         tr=tr[data.eligible[tr]];er=er[data.eligible[er]]
         fit,va=inner_split(tr,source['t'],source['labels'])
         transform_rows=data.transform_rows(fit)
-        try:scaler=fit_scaler(np.column_stack([source['x'][transform_rows],monthly[transform_rows]]))
+        try:scaler=fit_scaler(np.column_stack([base[transform_rows],monthly[transform_rows]]))
         except SupportStop as exc:
             atomic_json(out/'STOP.json',dict(status='STOP',year=year,reason=str(exc),
                 columns=[dict(index=j,name=(names+step3.FEATURES)[j]) for j in exc.columns],
@@ -239,12 +245,13 @@ def build(output):
             np.save(out/f'fit_{year}_{seed}.npy',rows);np.save(out/f'target_{year}_{seed}.npy',target)
             jobs[f'{year}-{seed}']=dict(year=year,seed=seed,fit_rows_sha256=array_sha(rows),target_sha256=array_sha(target),eval_keys_sha256=array_sha(key))
     # Portable self-contained matrix; source arrays are never modified.
-    arrays=dict(X=source['x'],monthly=monthly,date_idx=source['t'],stock_idx=source['stock'],
+    arrays=dict(X=base,monthly=monthly,date_idx=source['t'],stock_idx=source['stock'],
         labels=source['labels'],calendar=source['calendar'],dates=source['dates'],codes=source['codes'],ends=source['ends'])
     for name,a in arrays.items():np.save(out/(name+'.npy'),a)
     files={p.name:digest(p) for p in sorted(out.glob('*.npy'))}
     binding=dict(contract_sha256=contract()['contract_sha256'],parent_bundle_sha256=PARENT_SHA,
         feature_order=names+step3.FEATURES,files=files,folds=folds,jobs=jobs,
+        base_preprocessing=base_manifest,inference_support=support,
         source_identities=parent['source_identities'],implementation=digest(__file__),
         source_commit=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         environment=dict(numpy=np.__version__,pandas=pd.__version__,python=__import__('platform').python_version()),

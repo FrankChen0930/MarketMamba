@@ -127,6 +127,8 @@ def test_progress_h20_heartbeat_and_seed_reset(tmp_path):
     progress=tr.Progress(tmp_path,interval=.01)
     with progress:
         progress.start_fit(dict(year=2015,seed=17),1,24,p4e.RECIPE)
+        assert progress.snapshot()['window']==60 and progress.snapshot()['lr']==.0003
+        assert '驗證 IC5' not in progress.render(progress.snapshot())
         progress.update(val_ic20=.2)
         assert progress.snapshot()['val_ic20']==.2
         progress.start_fit(dict(year=2015,seed=29),2,24,p4e.RECIPE)

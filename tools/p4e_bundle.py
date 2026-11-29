@@ -63,9 +63,9 @@ def output_dir(path):
 
 
 def source_identity():
-    names=['tools/p4e.py','tools/p4e_train.py','tools/p4e_bundle.py','tools/p4d_train.py',
-        'V6/research_lab/seq_runner.py','V6/research_lab/seq_models.py','V6/research_lab/p4_colab.py']
-    return {n:pb.digest(p4e.ROOT/n) for n in names}
+    # Pin all shipped transitive Python sources, contracts and frozen decisions.
+    paths=set(pb.source_paths()) | {p4e.ROOT/n.removeprefix('source/') for n in EXTRA_SOURCE}
+    return {str(p.relative_to(p4e.ROOT)):pb.digest(p) for p in sorted(paths)}
 
 
 def rehearsal_binding(matrix,device):
@@ -74,14 +74,43 @@ def rehearsal_binding(matrix,device):
         source=source_identity(),device=device,torch=torch.__version__,numpy=np.__version__,mode='REHEARSAL')
 
 
+def rehearsal_inventory(root):
+    root=Path(root)
+    names={'timing.json'}
+    for attempt in ('baseline','resumed'):
+        names.update(attempt+'/'+n for n in ('scores.npy','evaluation.json','timing.json','published/completed.json','checkpoints/checkpoint-pointer.json'))
+        cp=root/attempt/'checkpoints'
+        pointer_path=cp/'checkpoint-pointer.json'
+        if pointer_path.resolve()!=pointer_path.absolute():raise ValueError('STOP rehearsal pointer symlink')
+        pointer=json.loads(pointer_path.read_text())
+        if set(pointer)!={'latest','previous','best'}:raise ValueError('STOP rehearsal pointer schema')
+        if [pointer[k]['epoch'] for k in ('latest','previous','best')]!=[2,1,1]:raise ValueError('STOP rehearsal epoch/selection')
+        for entry in pointer.values():
+            if Path(entry['file']).name!=entry['file']:raise ValueError('STOP rehearsal checkpoint path')
+            path=cp/entry['file']
+            if path.is_symlink() or pb.digest(path)!=entry['identity']:raise ValueError('STOP rehearsal checkpoint hash')
+            names.add(attempt+'/checkpoints/'+entry['file'])
+    return names
+
+
 def verify_rehearsal(root,binding):
-    root=Path(root);evidence=json.loads((root/'REHEARSAL.json').read_text())
-    if evidence['binding']!=binding or evidence['status']!='PASS' or not evidence['kill_restart_bitwise']:
+    from tools.p4e_train import validate_completed
+    root=Path(root);marker=root/'REHEARSAL.json'
+    if marker.resolve()!=marker.absolute():raise ValueError('STOP rehearsal marker symlink')
+    evidence=json.loads(marker.read_text())
+    if set(evidence)!={'binding','status','kill_restart_bitwise','files'} or evidence['binding']!=binding or evidence['status']!='PASS' or evidence['kill_restart_bitwise'] is not True:
         raise ValueError('STOP rehearsal binding/result')
-    if not {'baseline/scores.npy','resumed/scores.npy','timing.json'}<=set(evidence['files']):raise ValueError('STOP rehearsal required outputs')
+    names=rehearsal_inventory(root)
+    if set(evidence['files'])!=names:raise ValueError('STOP rehearsal required outputs')
     for name,ident in evidence['files'].items():
-        if name not in {'baseline/scores.npy','resumed/scores.npy','timing.json'} or (root/name).is_symlink() or pb.digest(root/name)!=ident:
+        path=root/name
+        if path.resolve()!=path.absolute() or path.is_symlink() or pb.digest(path)!=ident:
             raise ValueError('STOP rehearsal artifact hash')
+    for attempt in ('baseline','resumed'):
+        validate_completed(root/attempt/'published',binding)
+        evaluation=json.loads((root/attempt/'evaluation.json').read_text())
+        if evaluation.get('mode')!='REHEARSAL' or evaluation.get('status')!='PASS' or evaluation.get('research_metrics_computed') is not False:
+            raise ValueError('STOP rehearsal evaluation')
     return evidence
 
 
@@ -98,11 +127,26 @@ def rehearsal_child(matrix,output,device,kill):
     cfg=dict(p4e.RECIPE,epochs=2,steps_per_epoch=1)
     out=output_dir(output)
     def after(state):
-        if kill and state['epoch']==1:os._exit(86)
+        if kill and state['epoch']==1:
+            import signal
+            os.kill(os.getpid(),signal.SIGKILL)
     model,state=train.train(d,fit,va,target,cfg,seed,device,out/'checkpoints',rehearsal_binding(matrix,device),mode='REHEARSAL',after_epoch=after)
     scores=train.predict(model,d,ev,device)
     if scores.shape!=(len(ev),) or not np.isfinite(scores).all():raise ValueError('STOP rehearsal score shape')
     np.save(out/'scores.npy',scores)
+    from tools.p4e_evaluate import rehearsal_support
+    keys=np.column_stack([d.date_idx[ev],d.stock_idx[ev]])
+    evaluation=rehearsal_support(keys,d.labels[ev],scores,keys,d.labels[ev])
+    atomic_json(out/'evaluation.json',evaluation)
+    # Exercise the same immutable result publication and completed-fit verifier.
+    import io
+    payloads={}
+    for name,value in dict(scores=scores,keys=keys,labels=d.labels[ev]).items():
+        stream=io.BytesIO();np.save(stream,value,allow_pickle=False);payloads[name+'.npy']=stream.getvalue()
+    stream=io.BytesIO();torch.save(dict(weights=model.state_dict(),scaler=d.scaler),stream)
+    payloads['BEST.pt']=stream.getvalue()
+    payloads.update({n+'.json':json.dumps(v).encode() for n,v in dict(metrics=evaluation,telemetry=state['telemetry_this_attempt'],environment={'device':device}).items()})
+    train.publish_result(out/'published',rehearsal_binding(matrix,device),payloads)
     atomic_json(out/'timing.json',dict(mode='REHEARSAL',device=device,steps=len(state['step_seconds_this_attempt']),
         step_seconds=state['step_seconds_this_attempt'],score_rows=len(ev),research_metrics_computed=False))
 
@@ -125,7 +169,7 @@ def rehearse(matrix,output,device='cuda'):
             code=proc.wait()
         if code!=expected:raise ValueError(f'STOP rehearsal {name}: exit {code}, expected {expected}')
     if not (out/'baseline/scores.npy').exists():child('baseline')
-    if not (out/'resumed/checkpoints/checkpoint-pointer.json').exists():child('resumed',kill=True,expected=86)
+    if not (out/'resumed/checkpoints/checkpoint-pointer.json').exists():child('resumed',kill=True,expected=-9)
     child('resumed')
     if not np.array_equal(np.load(out/'baseline/scores.npy'),np.load(out/'resumed/scores.npy')):
         raise ValueError('STOP rehearsal restart scores differ')
@@ -151,7 +195,7 @@ def rehearse(matrix,output,device='cuda'):
         gpu_hours_estimate=mean*24*8*400/3600*1.25 if device=='cuda' else None,
         excludes='setup, validation, full inference, checkpoint/Drive and idle; CPU cannot identify GPU throughput',
         research_metrics_computed=False,score_rows=baseline['score_rows']))
-    files={name:pb.digest(out/name) for name in ('baseline/scores.npy','resumed/scores.npy','timing.json')}
+    files={name:pb.digest(out/name) for name in sorted(rehearsal_inventory(out))}
     atomic_json(out/'REHEARSAL.json',dict(binding=binding,status='PASS',kill_restart_bitwise=True,files=files))
     return verify_rehearsal(out,binding)
 
@@ -196,7 +240,7 @@ if missing:subprocess.run([sys.executable,'-m','pip','install','--only-binary=:a
 # Extracted matrix is already local SSD; formal checkpoints/progress are on Drive.
 # A fresh process uses the exact installed lock even if Colab pre-imported numpy.
 cmd=[sys.executable,'-u','-m','tools.p4e_bundle','launch','--matrix',str(root/'matrix'),'--output',str(Path(EXPERIMENT_DIR)/'formal')]
-proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,env=os.environ.copy())
+proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,env=os.environ.copy(),cwd=str(root/'source'))
 for line in proc.stdout:print(line,end='',flush=True)
 returncode=proc.wait()
 if returncode:raise RuntimeError(f'STOP P4e runner exit {returncode}; check progress and preserve Drive artifacts')
@@ -217,7 +261,7 @@ def delivery(matrix,output=DELIVERY):
     root=Path(matrix)
     if (root/'STOP.json').exists() or not (root/'manifest.json').exists():raise ValueError('STOP incomplete F-53 matrix; no delivery')
     mf=p4e.validate_matrix(root);p4e.verify_contract()
-    verify_rehearsal(p4e.OUTPUT/'REHEARSAL-cpu',rehearsal_binding(root,'cpu'))
+    verify_rehearsal(p4e.OUTPUT/'REHEARSAL-cpu-delivery-20261130',rehearsal_binding(root,'cpu'))
     disk_gate()
     output=Path(output)
     if output!=DELIVERY or output.resolve()!=output:raise ValueError('STOP exact P4e delivery destination required')
@@ -238,6 +282,7 @@ def delivery(matrix,output=DELIVERY):
             environment=versions,source_compatibility='first source baseline; same bytes resume; changed numeric/source/environment STOP; no migration declaration yet'))
     (output/'p4e-colab.ipynb').write_text(json.dumps(notebook(api.digest(archive)),indent=2,ensure_ascii=False)+'\n')
     (output/'README.txt').write_text('將 p4e-bundle.zip 與 p4e-colab.ipynb 上傳 MyDrive/MarketMamba/p4e/P4e-Colab-20261130。\n用 Colab 開啟 notebook，選 T4，從上到下執行；斷線後同樣重跑，不需貼 hash 或修改路徑。\n')
+    disk_gate()
     return output
 
 

@@ -1,10 +1,12 @@
-## P4e 凍結工程：F-53 真實准入 STOP — 2026-11-30
+## P4e F-53 完整矩陣與 Colab 工程候選 — 2026-11-30
 
-[P4e規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)與[Human凍結決定](../../tasks/decision-p4e-freeze-20261130.md)已核准 F-53、d256×2、17/29、12折共24 fits 的工程準備；[machine contract](../../tasks/p4e-contract-20261130.json)與[工程報告](../../reports/p4e_engineering_20261130.md)為本 worker 未提交候選。250份parent檔案核驗、逐日營收回放及12折4,294,004個W60 keys／h20 labels-mask一致，但2015 fit的473,024個timestep支援上六個基礎欄無變異，依凍結gate **STOP**。正式診斷在主checkout `.artifacts/p4e/matrix-admission-20261130/STOP.json`；沒有complete F-53 matrix、真實排練、新研究分數／IC／報酬或可上傳交付物。
+[協調者裁定](../../tasks/decision-p4e-freeze-20261130.md)解除先前把常數 gate 套至基礎48欄的誤用；[machine contract](../../tasks/p4e-contract-20261130.json) SHA `97a59fb0…`：基礎48完全重用 `tools/p4d.rankgauss`（前36逐session rank-gauss、macro36:48歸零）；僅營收5欄 fit-only median/mean/std，單欄常數設零並報告，五欄全常數才STOP。不改凍結spec或研究門檻。
 
-已新增P4e序列／單head訓練／checkpoint／評估器／交付閘門及合成CPU測試；合成SIGKILL續跑與評估公式通過不取代真資料／Colab驗收。Next：獨立審查與協調者裁定 frozen F-53 和常數gate的衝突；不自行刪欄、改尺度或放寬門檻。GPU估時UNKNOWN，Colab交付與真實CPU排練受STOP阻擋。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；builder完成不是Human acceptance。未讀blind／正式Data內容，未用GPU／網路／Colab／其他agent，未改production／排程／前瞻家族，未commit／push。沿用指派detached worker `builder_p4e_impl`、base `1f3cc33`；原P4d與來源／PIT／universe／execution限制保留，不刷新外部observed_at。
+[工程報告](../../reports/p4e_engineering_20261130.md)記12折complete matrix identity `73d2682d…`：81檔／2,904,135,040 bytes、4,294,004推論鍵及原h20 labels-mask一致，十二折無營收常數欄。主checkout `.artifacts/p4e/matrix-coordinator-20261130/manifest.json` 為GENERATED工程矩陣；先前STOP artifacts保留，不升格舊診斷。全frozen輸入未來擾動2,616,992個W60／33,288,138,240 bytes一致；另三股真實價格快照price-only重播1,656個W60一致。兩者都不認證完整來源PIT／universe／公司行動。
 
-本次新增CPU測試29 passed，相關Step3／P4d／progress regression 112 passed；notebook改為新子程序使用已安裝lock後，交付相關4 tests再驗通過。均為工程證據，未執行真實研究評估；詳工程報告及主checkout `.artifacts/p4e/tests-20261130.log`。
+真矩陣2015/seed17 CPU小子集已驗train→fsynced checkpoint→SIGKILL→新程序續跑→scores→無IC支援評估／發布；最終來源證據在 `.artifacts/p4e/REHEARSAL-cpu-delivery-20261130/`。交付候選指定 `/home/frank/projects/MarketMamba/deliveries/P4e-Colab-20261130/`（一zip含矩陣、一ipynb、兩行README）；notebook來源固定至解壓目錄，交付原格首次／續跑兩次本機CPU模擬通過（Drive／CUDA／formal dispatch為明確替身，未啟動formal）。14份P4d d256 T4非績效計時推估24 fits純訓練6.84–7.77小時，含餘裕規劃8.6–15.5小時，非上界。
+
+Next：獨立審查及Human現場Colab gate／acceptance；現場GPU、Drive持久性、完整推論與跨版來源相容仍UNVERIFIED／未認證。未執行正式24 fits／新研究IC／報酬，不讀blind，不改Data／V6/models／production／排程，不用GPU／網路／其他agent。`ENGINEERING_ONLY / EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。沿既有detached `builder_p4e_impl2@9396f64`；Human no-commit指示保留dirty patch，非Human acceptance，不刷新外部observed_at。
 
 ## P4d stage1 CPU評估完成、完整家族仍DEFERRED — 2026-11-30
 
