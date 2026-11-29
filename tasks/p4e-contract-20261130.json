@@ -1,0 +1,92 @@
+{
+  "version": "p4e-h20-f53-v1",
+  "spec_sha256": "6673e9cd5c6ff145c517f1967f283a8542f545c120f48af9c3093e85207ccf66",
+  "parent_bundle_sha256": "97a9d3e8f43bfde984455f2439b0ba9bb22561beb3a65088dfbde27a7ea14613",
+  "original_b190_seal_sha256": "1e491c8fdc4fec13ad709efdf97f23e1323c444cda8de8a3f6e6f95dc873860e",
+  "seeds": [
+    17,
+    29
+  ],
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "fit_count": 24,
+  "queue_sha256": "9c799463657b4d376a37dcea83e889568575245149569729bdb6330ce139a569",
+  "recipe": {
+    "window": 60,
+    "d_model": 256,
+    "n_layers": 2,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "epochs": 8,
+    "steps_per_epoch": 400,
+    "patience": 3,
+    "dates_per_batch": 8,
+    "stocks_per_date": 256,
+    "min_names": 64,
+    "warmup_fraction": 0.15,
+    "gradient_clip": 1.0,
+    "loss": "single-head-rank-MSE",
+    "listnet_w": 0.0
+  },
+  "features": {
+    "base": 48,
+    "monthly": [
+      "monthly_yoy",
+      "monthly_mom",
+      "monthly_cumulative_yoy",
+      "monthly_high12",
+      "monthly_surprise"
+    ],
+    "width": 53,
+    "base_feature_order_sha256": "7d75d4a74c7802e70e9ca88c13f7c2169a4b4fb974847d907c774e82a9da9696",
+    "clock": "strictly after publication date, first session close; first-month values",
+    "missing": "fit-only column median; center mean; population std; no clipping",
+    "constant": "STOP all columns, including inherited frozen zeros",
+    "fit_support": "union of W60 timesteps of full eligible fit endpoints"
+  },
+  "split": {
+    "outer": "Step3 t < origin - 21; t+21 < origin; 2013 onward; original warmup",
+    "validation_sessions": 126,
+    "inner": "last 126 eligible sessions in outer train; fit t+21 < validation first",
+    "sampling": "original Step3 sampled endpoint/target list (at most 500000 per seed), intersect fit and W60; never rerank a batch"
+  },
+  "selection": "highest validation IC20; earliest epoch on ties; BEST never LAST",
+  "label": "close(t+20)/open(t+1)-1; original Step3 maturity mask",
+  "evaluation": {
+    "periods": [
+      [
+        2015,
+        2020
+      ],
+      [
+        2021,
+        2026
+      ]
+    ],
+    "bootstrap": 1000,
+    "block": 20,
+    "seed": 17,
+    "p": "two-sided centered; +1 correction; tolerance 1e-15",
+    "holm_m": 2,
+    "min_increment": 0.005,
+    "ci_lower_gt": 0.0,
+    "min_names": 20
+  },
+  "thermal_stop_c": 85,
+  "progress_seconds": 60,
+  "no_time_limit": true,
+  "evidence_class": "EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED",
+  "contract_sha256": "1e3f854ace444b84d522afc5d0237f274b8e0cc24539e271ac9e5563000b983c"
+}

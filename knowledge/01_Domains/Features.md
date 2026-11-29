@@ -163,3 +163,6 @@ under equal raw-data conventions. Real diagnostics remain BLOCKED by F0 evidence
 [adapter](../../tools/live_reference_features.py)的 session-aware `source_gate`先用原 `_merge_macro`，再用原 lagus primitive取前 observed session，保留美國假日／NaN的原helper數值行為；其餘台灣daily payload規則保留。週頻集保直接驗原 `_merge_holdings` fillna(0)之前的availability，僅在當前連續有效價格segment前填；月頻沿用原TEJ event生效與ffill，不要求每日公告。沒有calendar的舊source_reasons只供raw inventory，不能作推論准入。
 
 [F3報告](../../reports/live_reference_f3_20261129.md)記錄完整7,423,927×48 byte oracle重跑相同；原helper預設值不認證receipt或PIT。新資料B190最近20日一致性與模型驗收以私有complete artifacts為準，候選 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不取代原研究欄序或spec。
+## P4e derived F-53 序列與常數欄 STOP — 2026-11-30
+
+[凍結規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)、[machine contract](../../tasks/p4e-contract-20261130.json)、[工程報告](../../reports/p4e_engineering_20261130.md)：48個frozen原值加Step3五欄營收，每個W60 timestep用當日as-of值，嚴格晚於發布日首session收盤才可用，不把終點值回填。fit終點W60聯集擬合median／mean／population std，不套P4d macro歸零；整欄無觀測變異STOP。250份parent檔與12折keys／labels-mask、營收回放已核驗，2015聯集473,024列六個基礎欄無變異，沒有complete F-53 identity。合成未來價格／營收擾動的prefix bitwise不替代既有F2／F3完整shared lagus byte oracle，也不認證strict PIT；不以較舊規格文字推翻實際已lagus補證。舊零值、publication／receipt、市值、universe與execution限制保留；只新增未提交研究工程候選，不改既有來源或production authority。

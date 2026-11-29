@@ -1,8 +1,10 @@
-## P4e GRU h20／整合排名草稿 — 2026-11-30
+## P4e 凍結工程：F-53 真實准入 STOP — 2026-11-30
 
-[P4e規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)為 **DRAFT，待Human決定**：回答神經網路h20未知表現，以及不同類型模型是否改善B190參考線整合排名。建議F-53、d256×2、17/29、第三步十二折凍結資料；H-E1單模型差與H-E2等權排名整合差分列，H-E2為關鍵。F-48、d512、四seeds、歷史門檻／Holm與現行版另訓均列利弊及待決選項，不是已凍結或已批准的新fits。
+[P4e規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)與[Human凍結決定](../../tasks/decision-p4e-freeze-20261130.md)已核准 F-53、d256×2、17/29、12折共24 fits 的工程準備；[machine contract](../../tasks/p4e-contract-20261130.json)與[工程報告](../../reports/p4e_engineering_20261130.md)為本 worker 未提交候選。250份parent檔案核驗、逐日營收回放及12折4,294,004個W60 keys／h20 labels-mask一致，但2015 fit的473,024個timestep支援上六個基礎欄無變異，依凍結gate **STOP**。正式診斷在主checkout `.artifacts/p4e/matrix-admission-20261130/STOP.json`；沒有complete F-53 matrix、真實排練、新研究分數／IC／報酬或可上傳交付物。
 
-本輪僅文件／導航，未產生新IC、報酬或分數，未讀blind／正式Data、未用GPU／網路／Colab，未改production／排程或前瞻家族m，未commit／push。`EXPOSED_DESCRIPTIVE_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；builder完成不是Human acceptance。Next：Human決定規格選項與獨立審查，之後另案machine contract、資源核准及工程驗收；原P4d與來源／PIT／universe／execution限制保留。沿用指派detached worker `builder_p4e_spec`、base `7b37c6b`，不刷新外部observed_at。
+已新增P4e序列／單head訓練／checkpoint／評估器／交付閘門及合成CPU測試；合成SIGKILL續跑與評估公式通過不取代真資料／Colab驗收。Next：獨立審查與協調者裁定 frozen F-53 和常數gate的衝突；不自行刪欄、改尺度或放寬門檻。GPU估時UNKNOWN，Colab交付與真實CPU排練受STOP阻擋。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；builder完成不是Human acceptance。未讀blind／正式Data內容，未用GPU／網路／Colab／其他agent，未改production／排程／前瞻家族，未commit／push。沿用指派detached worker `builder_p4e_impl`、base `1f3cc33`；原P4d與來源／PIT／universe／execution限制保留，不刷新外部observed_at。
+
+本次新增CPU測試29 passed，相關Step3／P4d／progress regression 112 passed；notebook改為新子程序使用已安裝lock後，交付相關4 tests再驗通過。均為工程證據，未執行真實研究評估；詳工程報告及主checkout `.artifacts/p4e/tests-20261130.log`。
 
 ## P4d stage1 CPU評估完成、完整家族仍DEFERRED — 2026-11-30
 

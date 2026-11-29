@@ -1,6 +1,8 @@
-## P4e草稿導航與非授權邊界 — 2026-11-30
+## P4e凍結工程與常數欄 STOP 邊界 — 2026-11-30
 
-[P4e規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)只承載 **DRAFT／待Human決定** 的GRU h20及B190整合研究提案，不是machine contract、結果authority或執行／參考線第二階段授權；不repin `authority-map.json`，不取代P4d stage1、第三步frozen bundle／契約、參考線既有決定或前瞻家族。歷史資料已曝光；H-E1／H-E2、Holm m=2、容量／seed／特徵選項及資源估時均待凍結，不宣稱確認性。現行版另訓與筆電GPU推論須另案驗收；code／model／production authority與runtime observation均未改。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，無新分數、IC或報酬；完成草稿不等於Human acceptance。
+[凍結規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md) SHA `6673e9cd…` 與[Human決定](../../tasks/decision-p4e-freeze-20261130.md)承載本次工程授權；[P4e machine contract](../../tasks/p4e-contract-20261130.json)、`tools/p4e*.py`、[工程報告](../../reports/p4e_engineering_20261130.md)為detached worker `builder_p4e_impl@1f3cc33` 未提交工程候選。24-fit queue、F-53、單head h20、inner126＋purge、BEST、兩期間H-E1／H-E2與Holm m=2已依decision固定；不是仍待選的草稿。250份parent檔案與12折支援核驗不解除第一折六個常數欄的凍結STOP；主checkout `.artifacts/p4e/matrix-admission-20261130/STOP.json`僅為GENERATED診斷，無complete matrix或研究結果authority。不得以合成測試、source存在或notebook產生器升格交付／Colab／production acceptance。
+
+原第三步bundle SHA `97a9d3e8…`與原72-fit completion seal SHA `1e491c8f…`為parent／B190識別，不重寫原bundle或原結果；新F-53仍須另立complete identity。只更新導航，不repin `authority-map.json`、不取代P4d／第三步來源限制／參考線決定或前瞻家族。現行版另訓與接線需另案；歷史已曝光，不宣稱確認性。Next：獨立審查、裁定F-53／常數gate衝突；不靜默放寬。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，無新研究分數／IC／報酬，無外部runtime observation更新；builder完成不等於Human acceptance。
 
 ## P4d stage1 sidecar價格identity與描述評估邊界 — 2026-11-30
 
