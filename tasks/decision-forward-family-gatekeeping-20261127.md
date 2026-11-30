@@ -23,3 +23,7 @@
 ## 補充登記（2026-11-28）
 
 第二層新增第六步 B6−A，Holm 的 m 由 4 改為 5，第六步排在最後，同 p 時依此順序。文字見 `tasks/spec-step6-customer-momentum-h20-20261128.md` §6，凍結紀錄見 `tasks/decision-step6-freeze-20261128.md`。登記時前瞻收集尚未開始。
+
+## 補充登記（2026-11-30）
+
+第二層新增 P4e 整合排名 H-E2F（整合−B190），排在最後（第六步之後）；Holm 的 m 由 5 改為 6，同 p 值時依此順序。定義與代價見 `tasks/decision-p4e-closure-forward-20261130.md`。登記時前瞻收集尚未開始，T0 也尚未訂定。
