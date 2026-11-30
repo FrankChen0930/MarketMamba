@@ -1,3 +1,7 @@
+## DataFetch 部分日修補候選 — 2026-12-01
+
+[工程報告](../../reports/fetcher_partial_day_20261201.md)：以 Windows 正式 clone `main@8b82a68` 的 Human dirty working-tree bytes 建立 patch，交付在主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/`。最近5個已有日／前20日中位數80%偵測與補抓、TWSE／TPEx失敗warning、新鮮度部分日／既有一次重試；69項離線測試通過，正式 `git apply --check` exit=0。未實際apply、回填Data、啟動DataFetch／GPU、改排程或提交；正式三個Human修改保留。原11/30事故與人工補抓來自任務描述，未重新驗證資料。下一步為獨立review／Human acceptance及另案授權套用；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，無新runtime observation，現行production權威不變。
+
 ## P4e 決定 — 2026-11-30
 
 Human 選「1＋3」，見 [決定](../../tasks/decision-p4e-closure-forward-20261130.md)：

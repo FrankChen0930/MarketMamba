@@ -350,3 +350,7 @@ See [report](../../reports/v7_window25_robustness_audit.md) and solebacklog. 0da
 依[工程政策](../../tasks/decision-live-reference-20261128.md)，[每日參考入口](../../tools/live_reference.py)只以每必要來源全體當日列數對前20交易日中位數80% admission；週／月頻按原helper最新期，macro內嵌欄位優先於standalone fallback。個股缺列不刪股、不增加新補值，仍由既有訓練helper／materializer處理；private保留缺來源、public `data_gaps` 計數。舊F2 strict診斷函式保留供歷史證據，不再用作本參考線admission。
 
 [日曆](../../tools/live_reference_calendar.py)的未來 session 採2026 known_closures＋官方年度快取、2027 TWSE roc116快取（SHA `df6e0f8fac14030c1cd2d7fd49ee915f9365d49b9d833c588d121567d49c0281`）；開始／最後交易日不是休市，適用年度外STOP。價格×量僅代理成交金額。20日來源診斷全PASS不等於成功排名：可得模型pointer仍BLOCKED、F3b產物缺失，實跑STOP；見[F3c](../../reports/live_reference_f3c_20261129.md)。不改正式Data、來源PIT或production權威，`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
+## DataFetch 部分日修補候選 — 2026-12-01
+
+[工程報告](../../reports/fetcher_partial_day_20261201.md)記錄11/30部分市場事故（Human提供、未重新驗資料）與12/1離線修補：正式dirty working-tree來源隔離至主checkout `.artifacts/fetcher-fix-20261201/`，最近5個已有日對前20日中位數80%補抓、逐市場warning、摘要與既有一次重試；69測試通過，正式apply --check exit=0。沒有apply、正式Data讀寫、DataFetch實跑、排程或部署；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。列數是啟發式，未滿20日baseline未知，超過最近5日不自動修復；不升格PIT／tradability／production evidence，也不刷新runtime observed_at。下一步為獨立審查／Human acceptance，正式採用另行授權。

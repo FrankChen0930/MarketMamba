@@ -1,3 +1,7 @@
+## DataFetch 部分日候選的證據邊界 — 2026-12-01
+
+[報告](../../reports/fetcher_partial_day_20261201.md)與主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的 `baseline-identity.json`／`production.patch`／`manifest.json` 綁正式 clone dirty working-tree 來源與隔離候選；HEAD本身不能代表來源bytes。69項合成離線測試與apply --check只證明工程修補可套用，不能證明正式執行、完整股票集合、source PIT或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未改正式檔／Data／排程／machine authority，未刷新observed_at。runtime與production authority仍依既有記錄及freshness rule；本候選不supersede歷史artifact或正式程式。
+
 ## P4e 已曝光歷史評估證據邊界 — 2026-11-30
 
 [凍結spec](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)、[裁定](../../tasks/decision-p4e-freeze-20261130.md)、[contract](../../tasks/p4e-contract-20261130.json)仍決定語義與門檻，未修改；[結果報告](../../reports/p4e_results_20261130.md)導航至主checkout `/home/frank/projects/MarketMamba/.artifacts/p4e/results-20261130/`：intake-audit.json綁兩ZIP／完整24-fit／source／matrix／bundle身份，checkpoint-lineage-audit.json驗BEST權重及resume lineage，evaluation/manifest.json綁36份原B190及24份GRU完成marker／評估器／輸出hash，independent-audit.json由raw scores／labels獨立重算，results-manifest.json為本輪GENERATED輸出索引。逐檔hash、完整keys與成熟mask證據優先於marker存在性。

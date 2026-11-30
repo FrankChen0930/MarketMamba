@@ -177,3 +177,7 @@ research contracts, formal data, production and StrictSTOP boundaries are unchan
 ## Ruflo development collaboration — 2026-11-19
 
 Human-approved development-only integration reuses official Claude/Codex CLI workers and DualModeOrchestrator. The [project adapter](../../tools/project_agents/runtime.mjs), [contract](../../tools/project_agents/integration-contract.json) and [operator guide](../../docs/operations/ruflo.md) cover bounded explicit background jobs, process-group cancellation, retained isolated worktrees and durable non-authoritative memory. This is separate from Phase A operational ledger and production schedulers; no trading/research readiness or source authority changes. UNMERGED / NOT_DEPLOYED; no automatic retry or periodic tasks.
+
+## DataFetch 部分日修補候選 — 2026-12-01
+
+[工程報告](../../reports/fetcher_partial_day_20261201.md)記錄11/30部分市場事故（Human提供、未重新驗資料）與12/1離線修補：正式dirty working-tree來源隔離至主checkout `.artifacts/fetcher-fix-20261201/`，最近5個已有日對前20日中位數80%補抓、逐市場warning、摘要與既有一次重試；69測試通過，正式apply --check exit=0。沒有apply、正式Data讀寫、DataFetch實跑、排程或部署；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。列數是啟發式，未滿20日baseline未知，超過最近5日不自動修復；不升格PIT／tradability／production evidence，也不刷新runtime observed_at。下一步為獨立審查／Human acceptance，正式採用另行授權。
