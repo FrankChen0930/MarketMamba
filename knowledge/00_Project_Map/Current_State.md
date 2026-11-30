@@ -1,3 +1,11 @@
+## P4e 決定 — 2026-11-30
+
+Human 選「1＋3」，見 [決定](../../tasks/decision-p4e-closure-forward-20261130.md)：
+- **歷史研究結案**：參考線維持 B190 單模型。
+- **整合排名 H-E2F 補登前瞻第二層**：排在最後，Holm m 由 5 改為 6。
+
+尚待後續授權：GRU 前瞻 origin 的 2 個 fit（需 GPU），以及每晚 GPU 推論與封存的接線。下次 Colab 交付須補上自動打包並下載結果 zip。
+
 ## P4e 24-fit 歷史評估完成候選 — 2026-11-30
 
 [結果報告](../../reports/p4e_results_20261130.md)：Human下載的兩包formal ZIP安全合併，398檔／2,631,493,280 bytes；24 fits、全部objects、contract `97a59fb0…`、matrix `73d2682d…`、queue、交付bundle `59665605…`及source bytes驗證通過。CPU驗24組latest/previous/best lineage，published BEST權重與best checkpoint相同。私有來源及評估／獨立audit全在主checkout `/home/frank/projects/MarketMamba/.artifacts/p4e/results-20261130/`，未讀blind、未重訓。
