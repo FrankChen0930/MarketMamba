@@ -1,4 +1,12 @@
 {
   "schema_version": 2,
-  "rows": []
+  "rows": [
+    {
+      "date": "2026-11-30",
+      "nav": 1035083.3733885149,
+      "benchmark_nav": 1016607.9214347277,
+      "return_since_inception": 0.03508337338851475,
+      "benchmark_return_since_inception": 0.016607921434727668
+    }
+  ]
 }
