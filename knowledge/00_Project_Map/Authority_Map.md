@@ -1,4 +1,10 @@
-## P4e 協調者裁定與 F-53 工程交付邊界 — 2026-11-30
+## P4e 已曝光歷史評估證據邊界 — 2026-11-30
+
+[凍結spec](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md)、[裁定](../../tasks/decision-p4e-freeze-20261130.md)、[contract](../../tasks/p4e-contract-20261130.json)仍決定語義與門檻，未修改；[結果報告](../../reports/p4e_results_20261130.md)導航至主checkout `/home/frank/projects/MarketMamba/.artifacts/p4e/results-20261130/`：intake-audit.json綁兩ZIP／完整24-fit／source／matrix／bundle身份，checkpoint-lineage-audit.json驗BEST權重及resume lineage，evaluation/manifest.json綁36份原B190及24份GRU完成marker／評估器／輸出hash，independent-audit.json由raw scores／labels獨立重算，results-manifest.json為本輪GENERATED輸出索引。逐檔hash、完整keys與成熟mask證據優先於marker存在性。
+
+H-E2兩期間均未達門檻，候選false；本輪建議依規格結案、不進第二階段，獨立顯示另案，仍待獨立審查／Human acceptance。新增結果只supersede工程條目「24-fit正式執行／研究IC待辦」的目前狀態，不改歷史artifact、來源PIT／universe／tradability／production pin或authority-map.json，不刷新外部observed_at。Colab遙測是封存觀察，不證明現行GPU／Drive狀態；自動zip/download交付缺口仍開放。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；code／結果存在不等於上線authority。
+
+## P4e 協調者裁定與 F-53 工程交付邊界 — 2026-11-30（工程歷史）
 
 [凍結規格](../../tasks/spec-p4e-gru-h20-ensemble-20261130.md) SHA `6673e9cd…`不變；[Human凍結決定末段協調者裁定](../../tasks/decision-p4e-freeze-20261130.md)是本次前處理修訂依據。候選[machine contract](../../tasks/p4e-contract-20261130.json) SHA `97a59fb0…`與 `tools/p4e*.py` 明確實作base48＝原P4d rankgauss、monthly5＝fit-only補值／尺度、單欄常數設零、五欄全常數STOP；不再引用原base48常數STOP為目前blocker，也不改其他frozen門檻。
 

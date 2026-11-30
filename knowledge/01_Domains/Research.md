@@ -1,3 +1,9 @@
+## P4e h20 GRU／B190整合歷史結果 — 2026-11-30
+
+[結果報告](../../reports/p4e_results_20261130.md)：凍結F53 d256×2 seeds17/29共24 fits完整，B190原三seed封存比較；H-E1平均IC20差為早期−0.027448268、後期−0.008919902。H-E2為+0.001638468 [−0.004685162,0.007478356]、+0.008083281 [−0.000143214,0.015558741]，Holm m=2 adjusted p 0.590409590／0.091908092；兩段均未達固定門檻，整合候選false，建議依規格結案、不進參考線第二階段，獨立顯示另案。每日模型排名相關均值0.597461／0.659541；GRU單seed、兩seed、逐年／BEST／遙測皆為描述，不用於選新配方。
+
+私有原始下載、admission／lineage、evaluation及獨立scores→labels重算在主checkout `.artifacts/p4e/results-20261130/`；最大期間平均差誤差3.13e−17、每日值完全一致。35項P4e測試通過，未修評估器或改凍結規格。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；獨立審查／Human acceptance待辦，不升格為確認、PIT／universe／execution或交易證據，不讀blind、不重訓。Human交付的自動結果zip/download缺口保留，未刪大檔、未改production authority。
+
 ## 第六步客戶營收動能 — H-0／E-PM工程候選（2026-11-28）
 
 [凍結規格](../../tasks/spec-step6-customer-momentum-h20-20261128.md)與[決定](../../tasks/decision-step6-freeze-20261128.md)採H-0、E-PM、等權三欄（190→193），只準備特徵與無標籤來源／支援盤點；歷史0 fits、2015–2026各折NOT_RUN。第二層Holm補充登記m=5、第六步最後，登記時前瞻未啟動，不等於T0成立或授權fits。

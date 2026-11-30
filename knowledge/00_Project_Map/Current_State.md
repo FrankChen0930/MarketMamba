@@ -1,4 +1,12 @@
-## P4e F-53 完整矩陣與 Colab 工程候選 — 2026-11-30
+## P4e 24-fit 歷史評估完成候選 — 2026-11-30
+
+[結果報告](../../reports/p4e_results_20261130.md)：Human下載的兩包formal ZIP安全合併，398檔／2,631,493,280 bytes；24 fits、全部objects、contract `97a59fb0…`、matrix `73d2682d…`、queue、交付bundle `59665605…`及source bytes驗證通過。CPU驗24組latest/previous/best lineage，published BEST權重與best checkpoint相同。私有來源及評估／獨立audit全在主checkout `/home/frank/projects/MarketMamba/.artifacts/p4e/results-20261130/`，未讀blind、未重訓。
+
+GRU兩seed IC20為0.135467764／0.143061128，低於B190的0.162916031／0.151981030。H-E1差−0.027448268／−0.008919902；H-E2差+0.001638468／+0.008083281，CI分別[−0.004685162,0.007478356]／[−0.000143214,0.015558741]，Holm p 0.590409590／0.091908092；兩期間均未達凍結門檻，整合候選false。獨立從scores／labels重算兩差值，最大期間平均誤差3.13e−17、每日完全一致。模型排名相關均值0.597461／0.659541；封存T4遙測跨度9.277小時、最高80°C，非本輪外部runtime觀測。
+
+Next：獨立審查／Human acceptance後依凍結規格建議結案，不進參考線第二階段；GRU獨立顯示另案。notebook未自動zip＋download違反Human交付契約，報告提出修正建議但本輪不實作。列出114份舊epoch checkpoint共1,470,093,960 bytes僅供後續清理審查，未刪任何檔案；latest/previous/best與正式證據保留。35項P4e測試通過，不改評估器、門檻、凍結規格或production authority。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；本節supersede下方「24 fits／新研究IC尚未執行」的目前狀態，工程歷史證據不改。沿用指派detached `builder_p4e_eval@1b4de5c`，Human no-commit／push／merge，保留文件dirty patch，不刷新observed_at。
+
+## P4e F-53 完整矩陣與 Colab 工程候選 — 2026-11-30（工程歷史）
 
 [協調者裁定](../../tasks/decision-p4e-freeze-20261130.md)解除先前把常數 gate 套至基礎48欄的誤用；[machine contract](../../tasks/p4e-contract-20261130.json) SHA `97a59fb0…`：基礎48完全重用 `tools/p4d.rankgauss`（前36逐session rank-gauss、macro36:48歸零）；僅營收5欄 fit-only median/mean/std，單欄常數設零並報告，五欄全常數才STOP。不改凍結spec或研究門檻。
 

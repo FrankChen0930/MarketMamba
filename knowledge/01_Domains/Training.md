@@ -1,4 +1,10 @@
-## P4e h20 GRU 工程候選 — 2026-11-30
+## P4e 24-fit 封存訓練結果 — 2026-11-30
+
+[結果報告](../../reports/p4e_results_20261130.md)：24/24 fits由Human下載ZIP驗證完整，run environment／source與核准bundle一致；CPU驗latest/previous/best contract／matrix／run／seed／fit／validation／target／scaler與published BEST權重。訓練loss／validation IC20／BEST epoch逐fit列報，未記錄train IC20，不新增推論補造。封存T4 71,200 steps，step耗時8.380小時，觀察跨度9.277小時，最高80°C；不是本輪啟動GPU、計費時長或現行runtime觀測。全部objects／checkpoint audit在主checkout `.artifacts/p4e/results-20261130/`，未刪檔。
+
+本節更新下方「Colab現場／24 fits待驗」的目前狀態；不追認CUDA跨環境bitwise resume或Drive故障驗收。notebook缺自動結果zip/download為未完成Human交付要求，僅提修正建議。CPU歷史評估H-E2未達兩期間門檻，建議結案；獨立審查與Human acceptance待辦。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，既有來源PIT及production邊界不變。
+
+## P4e h20 GRU 工程候選 — 2026-11-30（工程歷史）
 
 [工程報告](../../reports/p4e_engineering_20261130.md)：依既定12折×17/29、d256×2、F53單head h20；採原Step3 sampled endpoints／rank targets、inner126＋t+21 purge與BEST。基礎／營收前處理依[裁定](../../tasks/decision-p4e-freeze-20261130.md)，不改其他frozen門檻。完整矩陣及真2015/17小子集CPU train／SIGKILL／續跑／scores／無IC支援評估通過；REHEARSAL縮小epochs／steps不產生可選研究結果。交付三檔在主checkout `deliveries/P4e-Colab-20261130/`，來源固定解壓cwd，checkpoint latest/previous/best／fsync/hash／atomic pointer與60秒Drive progress；Colab現場、24 fits、跨版相容認證及獨立審查仍待驗。P4d T4計時規劃8.6–15.5小時非上界；CPU吞吐不直接換算GPU。`ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，無GPU或新研究IC／報酬。
 
