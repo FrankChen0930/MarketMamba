@@ -286,3 +286,163 @@ def test_empty_source_fails_closed(modules, tmp_path, monkeypatch):
     monkeypatch.setattr(daily, 'DAILY_SOURCES', ['margin_raw'])
     complete, missing = daily.check_freshness()
     assert not complete['margin_raw'] and len(missing) == 1
+
+
+# Schema-only access to production: no formal rows are ever loaded.
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+
+def schema_case(modules, tmp_path, monkeypatch, kind, schema):
+    f, _ = modules
+    col = 'date' if kind == 'foreign_shareholding_raw' else 'Date'
+    days = pd.bdate_range('2026-10-20', periods=26)
+    today = days[-1].strftime('%Y-%m-%d')
+    rows = [(d, str(i)) for d in days for i in range(20)
+            if d != days[-1] or i < 8]
+    arrays = []
+    for field in schema:
+        if field.name == col:
+            vals = [d.strftime('%Y-%m-%d') if pa.types.is_string(field.type)
+                    or pa.types.is_large_string(field.type) else d for d, _ in rows]
+        elif field.name == 'stock_id':
+            vals = [i for _, i in rows]
+        elif pa.types.is_string(field.type) or pa.types.is_large_string(field.type):
+            vals = ['unchanged' for _ in rows]
+        else:
+            vals = [None if i % 7 == 0 else (2**53 + 1 if pa.types.is_integer(field.type)
+                    else -0.0 if i % 3 == 0 else 1) for i in range(len(rows))]
+        arrays.append(pa.array(vals, type=field.type))
+    before = pa.Table.from_arrays(arrays, schema=schema)
+    path = tmp_path / f'{kind}.parquet'
+    pq.write_table(before, path)
+    original_schema = pq.read_schema(path)
+    def fetch(day):
+        data = {}
+        for field in schema:
+            if field.name == col:
+                data[field.name] = [pd.Timestamp(day)] * 20
+            elif field.name == 'stock_id':
+                data[field.name] = [str(i) for i in range(20)]
+            elif pa.types.is_string(field.type) or pa.types.is_large_string(field.type):
+                data[field.name] = ['replacement'] * 20
+            else:
+                data[field.name] = [0.25 if field.name == 'Day_Trade_Volume' else 2] * 20
+        return pd.DataFrame(data)
+    assert call(f, monkeypatch, kind, today, fetch) == (20, [today])
+    after = pq.read_table(path)
+    assert after.schema.equals(original_schema, check_metadata=True)
+    # Compare retained rows value-for-value AND serialized logical bytes; parquet
+    # container bytes necessarily change when replacing a day.
+    old = before.slice(0, 25 * 20).combine_chunks()
+    mask = pa.compute.not_equal(after[col], pa.scalar(
+        today if pa.types.is_large_string(schema.field(col).type)
+        or pa.types.is_string(schema.field(col).type) else days[-1],
+        type=schema.field(col).type))
+    retained = after.filter(mask).sort_by([('stock_id', 'ascending'), (col, 'ascending')]).combine_chunks()
+    old = old.sort_by([('stock_id', 'ascending'), (col, 'ascending')]).combine_chunks()
+    assert retained.equals(old, check_metadata=True)
+    def logical_bytes(table):
+        sink = pa.BufferOutputStream()
+        with pa.ipc.new_stream(sink, table.schema) as writer:
+            writer.write_table(table)
+        return sink.getvalue().to_pybytes()
+    assert logical_bytes(retained) == logical_bytes(old)
+    frame = after.to_pandas()
+    assert not frame.duplicated([col, 'stock_id']).any()
+    latest = frame[pd.to_datetime(frame[col]) == pd.Timestamp(today)]
+    assert len(latest) == 20
+    metric = next(x.name for x in schema if x.name not in (col, 'stock_id')
+                  and pa.types.is_floating(x.type))
+    assert set(latest[metric]) == ({0.25} if metric == 'Day_Trade_Volume' else {2})
+
+
+@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('date_type', [pa.large_string(), pa.timestamp('ns')])
+def test_exact_schema_and_retained_bytes(modules, tmp_path, monkeypatch, kind, date_type):
+    col = 'date' if kind == 'foreign_shareholding_raw' else 'Date'
+    schema = pa.schema([(col, date_type), ('stock_id', pa.large_string()),
+                        ('Day_Trade_Volume', pa.float64()), ('Foreign_Buy', pa.int64())],
+                       metadata={b'identity': b'preserve-me'})
+    schema_case(modules, tmp_path, monkeypatch, kind, schema)
+
+
+@pytest.mark.parametrize('kind', KINDS)
+def test_formal_schema_template_read_only(modules, tmp_path, monkeypatch, kind):
+    formal = Path('/mnt/d/Desktop/work/ProjectForMe/MarketMamba/Data/processed_v6')
+    schema = pq.read_schema(formal / f'{kind}.parquet')
+    schema_case(modules, tmp_path, monkeypatch, kind, schema)
+
+
+@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('bad', ['fraction', 'overflow', 'intraday', 'missing'])
+def test_lossy_day_skipped_unchanged_file(modules, tmp_path, monkeypatch, caplog, kind, bad):
+    f, _ = modules
+    col = 'date' if kind == 'foreign_shareholding_raw' else 'Date'
+    df, today = history(date_col=col)
+    df = df[~((df[col] == pd.Timestamp(today)) & (df.stock_id.astype(int) >= 8))]
+    df[col] = df[col].dt.strftime('%Y-%m-%d')
+    df['Foreign_Buy'] = 1
+    path = tmp_path / f'{kind}.parquet'
+    df.to_parquet(path, index=False)
+    before = path.read_bytes()
+    def fetch(day):
+        new = fetch_frame(day, col=col)
+        new['Foreign_Buy'] = .5 if bad == 'fraction' else 2**64 if bad == 'overflow' else 2
+        if bad == 'intraday':
+            new[col] += pd.Timedelta(hours=1)
+        if bad == 'missing':
+            new = new.drop(columns='Foreign_Buy')
+        return new
+    with caplog.at_level(logging.WARNING):
+        assert call(f, monkeypatch, kind, today, fetch) == (0, [])
+    assert path.read_bytes() == before
+    assert any('schema' in r.message.lower() and r.levelno >= logging.WARNING for r in caplog.records)
+
+
+@pytest.mark.parametrize('kind', KINDS)
+@pytest.mark.parametrize('date_type', [pa.large_string(), pa.timestamp('ns')])
+def test_invalid_day_does_not_block_next_day(modules, tmp_path, monkeypatch, caplog, kind, date_type):
+    f, _ = modules
+    col = 'date' if kind == 'foreign_shareholding_raw' else 'Date'
+    df, partial_day = history(date_col=col)
+    df = df[~((df[col] == pd.Timestamp(partial_day)) & (df.stock_id.astype(int) >= 8))]
+    df['Foreign_Buy'] = 1
+    if pa.types.is_large_string(date_type):
+        df[col] = df[col].dt.strftime('%Y-%m-%d')
+    path = tmp_path / f'{kind}.parquet'
+    schema = pa.schema([(col, date_type), ('stock_id', pa.large_string()),
+                        ('Day_Trade_Volume', pa.float64()), ('Foreign_Buy', pa.int64())])
+    pq.write_table(pa.Table.from_pandas(df, schema=schema, preserve_index=False), path)
+    original_schema = pq.read_schema(path)
+    before = pq.read_table(path)
+    today = (pd.Timestamp(partial_day) + pd.offsets.BDay(1)).strftime('%Y-%m-%d')
+    def fetch(day):
+        new = fetch_frame(day, col=col)
+        # Mixing these before casting could round the good integer to 2**53.
+        new['Foreign_Buy'] = .5 if day == partial_day else 2**53 + 1
+        return new
+    with caplog.at_level(logging.WARNING):
+        assert call(f, monkeypatch, kind, today, fetch) == (20, [today])
+    after = pq.read_table(path)
+    assert after.schema.equals(original_schema, check_metadata=True)
+    assert after.slice(0, len(before)).equals(before, check_metadata=True)
+    latest = after.to_pandas().iloc[-20:]
+    assert set(latest.Foreign_Buy) == {2**53 + 1}
+    assert not after.to_pandas().duplicated([col, 'stock_id']).any()
+    assert any('schema' in r.message.lower() for r in caplog.records)
+
+
+def test_float_narrowing_skips_day(modules, tmp_path, monkeypatch, caplog):
+    f, _ = modules
+    df, today = history()
+    df = df[~((df.Date == pd.Timestamp(today)) & (df.stock_id.astype(int) >= 8))]
+    schema = pa.schema([('Date', pa.timestamp('ns')), ('stock_id', pa.large_string()),
+                        ('Day_Trade_Volume', pa.float32())])
+    path = tmp_path / 'per_raw.parquet'
+    pq.write_table(pa.Table.from_pandas(df, schema=schema, preserve_index=False), path)
+    before = path.read_bytes()
+    with caplog.at_level(logging.WARNING):
+        assert call(f, monkeypatch, 'per_raw', today, fetch_frame) == (0, [])
+    assert before == path.read_bytes()
+    assert any('lossy conversion' in r.message for r in caplog.records)

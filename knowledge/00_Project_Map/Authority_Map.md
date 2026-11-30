@@ -1,6 +1,6 @@
 ## DataFetch 部分日候選的證據邊界 — 2026-12-01
 
-[報告](../../reports/fetcher_partial_day_20261201.md)與主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的 `baseline-identity.json`／`production.patch`／`manifest.json` 綁正式 clone dirty working-tree 來源與隔離候選；HEAD本身不能代表來源bytes。69項合成離線測試與apply --check只證明工程修補可套用，不能證明正式執行、完整股票集合、source PIT或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未改正式檔／Data／排程／machine authority，未刷新observed_at。runtime與production authority仍依既有記錄及freshness rule；本候選不supersede歷史artifact或正式程式。
+[報告](../../reports/fetcher_partial_day_20261201.md)與主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的 baseline-identity.json／production.patch／manifest.json 綁正式 dirty working-tree bytes 與隔離候選；schema-templates.json 只綁六個 parquet 的唯讀 schema metadata，不含正式資料列。schema-tests-final.log／schema-validation.json 記錄124項工程測試與apply --check；margin／daytrade／generic 六來源寫回須保持既有 Arrow schema，無損轉換失敗跳過該日。本次證據取代候選初輪69測試的目前驗證狀態，原測試log保留為歷史；不能證明正式執行、資料內容正確、完整 universe、source PIT 或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未修改正式程式／Data／排程／machine authority，schema observation 不刷新 scheduler／deployment observed_at，未 supersede production 或歷史 artifact authority。
 
 ## P4e 已曝光歷史評估證據邊界 — 2026-11-30
 
