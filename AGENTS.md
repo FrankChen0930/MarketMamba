@@ -12,6 +12,8 @@
 3. 任務相關的 machine contract、manifest、artifact 與 executable tests
 4. [`knowledge/01_Domains/`](knowledge/01_Domains/) 中的任務相關 domain note
 
+資料／特徵／標籤／切分／評估／回測與 Colab 交付的專案檢查清單 canonical 出處分別為 [ml-leakage-audit](.claude/skills/ml-leakage-audit/SKILL.md) 與 [colab-preflight](.claude/skills/colab-preflight/SKILL.md)；Codex 亦依觸發範圍讀取，兩者不覆蓋 AGENTS.md、Human 最新指示或 machine authority。
+
 先確認 repository root、branch/HEAD、`git status --short --branch`、worktrees、實際 runtime 與資料 realpath。`AGENTS.md` 是操作契約，Current State 是目前狀態，Authority Map 決定衝突時誰有權威；README、檔名、未追蹤檔與聊天記憶不能單獨升格成 authority。
 
 ## Reconnaissance before creation
@@ -96,6 +98,8 @@ Project map 是 current-state／navigation authority。實作語義仍以 versio
 - 完成前執行 syntax/schema、tests、artifact/hash、link/reference、`git diff --check` 與 clean-worktree 驗證；不要只相信先前輸出。
 
 ## 訓練與 Colab 穩定契約
+
+- Human 的 Colab 交付操作偏好與驗收條件（一個 zip＋一個 ipynb、Drive 結構、不貼 hash、斷點接續、不設時間上限、即時進度顯示等）集中於 [docs/operations/colab-human-requirements.md](docs/operations/colab-human-requirements.md)；任何 Colab 交付只需參考該檔。
 
 - Bundle 必須 self-contained、safe-extract、逐檔 size/SHA-256 驗證，並保留 source commit、environment、contract 與 matrix identity。
 - Matrix 採 build-once/reuse：identity 不變時持久化重用；partial 不得視為 complete。

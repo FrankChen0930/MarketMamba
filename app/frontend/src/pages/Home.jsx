@@ -1,10 +1,10 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import './Reference.css';
 import { Globe, Target, History, ChartLine, Bot, Microscope, ArrowRight } from 'lucide-react';
 import { useApi } from '../hooks/useApi';
 import { fetchV62Portfolio, fetchV62Performance } from '../api/v62';
 import VersionBadge from '../components/VersionBadge';
-import { versionOf } from '../versions';
 
 const ICON = { size: 20, strokeWidth: 1.75 };
 
@@ -27,10 +27,10 @@ const WHAT = [
 // ── 三條線。狀態直接標出來，不要讓人點進去才發現是空的 ─────────────────
 const LINES = [
   {
-    to: '/breadth', icon: <Globe {...ICON} />, state: 'live',
+    to: '/breadth', icon: <Globe {...ICON} />, state: 'legacy',
     label: '廣度量化模型', color: 'var(--accent-blue)',
     one: '同時買 50 檔，每 20 個交易日換一次。',
-    desc: '目前每天實際在跑的就是這一套。它不押單一檔，靠的是「平均排得比較準」慢慢累積優勢。',
+    desc: '已停更（最後資料 2026-08-24），保留歷史數據；最新研究與模擬結果請見參考線。',
   },
   {
     to: '/conviction', icon: <Target {...ICON} />, state: 'planned',
@@ -49,9 +49,9 @@ const LINES = [
 // ── 依照「你想拿它做什麼」分流，不是依照功能分類 ─────────────────────
 const START_HERE = [
   {
-    icon: <Globe {...ICON} />, title: '我只想看今天的結果',
-    desc: '直接看模型目前持有哪 50 檔，還有多久會換股。',
-    action: '看持股組合', route: '/breadth/portfolio',
+    icon: <Globe {...ICON} />, title: '我只想看最新參考結果',
+    desc: '查看參考線最新成功訊號、資料狀態與模擬投組。',
+    action: '看參考線', route: '/reference',
     accent: 'rgba(0,212,255,0.3)', bg: 'rgba(0,212,255,0.04)',
   },
   {
@@ -102,7 +102,7 @@ export default function Home() {
     { label: '目前持有',   value: holdCount, color: 'var(--text-primary)' },
     { label: '距下次換股', value: nextReb,   color: 'var(--accent-amber)' },
     {
-      label: perf?.n_days ? `上線後累積（${perf.n_days} 天）` : '上線後累積',
+      label: perf?.n_days ? `歷史累積（${perf.n_days} 天）` : '歷史累積',
       value: cumText, color: cumColor,
     },
   ];
@@ -110,6 +110,11 @@ export default function Home() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-7)', paddingBottom: 'var(--space-7)' }}>
 
+      <Link to="/reference" className="reference-entry">
+        <strong>查看參考線 →</strong>
+        B190 LightGBM 最新成功日排名與模擬投組。僅供研究與模擬參考，非投資建議。
+        <br />下方 V6.2／V6.1／Conviction 已停更（最後資料 2026-08-24），保留作歷史對照。
+      </Link>
       {/* ── Hero ── */}
       <div style={{
         borderRadius: 'var(--radius-lg)',
@@ -122,8 +127,8 @@ export default function Home() {
 
         <div style={{ position: 'relative' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-2)' }}>
-            <VersionBadge state="live" />
-            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>每個交易日晚上自動更新</span>
+            <VersionBadge state="legacy" />
+            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>歷史展示 · 最後資料 2026-08-24</span>
           </div>
 
           <h1 style={{
@@ -265,8 +270,8 @@ export default function Home() {
           <b style={{ color: 'var(--text-primary)' }}>這是個人專案，不是投資建議。</b>
           {' '}模型在歷史資料上表現好，不代表接下來也會好——市場的規則會變，
           而模型只學過去發生過的事。這裡的每個數字都附了它的前提和限制，
-          看數字之前請先看那些說明。{versionOf('live')} 的實戰紀錄從 2026 年 8 月開始累積，
-          目前樣本還太小，不足以下任何結論。
+          看數字之前請先看那些說明。舊版資料已停更，參考線是非 PIT 認證的研究與模擬結果，
+          不代表真實可成交或經驗證交易績效。
         </p>
       </div>
     </div>

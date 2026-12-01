@@ -1,5 +1,5 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Link, Outlet } from 'react-router-dom';
 import { Compass, ChartLine, Package, History } from 'lucide-react';
 import SectionSubNav from '../components/SectionSubNav';
 import VersionBadge from '../components/VersionBadge';
@@ -26,13 +26,14 @@ export default function BreadthLayout() {
         <div>
           <div className="page-title" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
             廣度量化模型
-            <VersionBadge state="live" />
+            <VersionBadge state="legacy" />
           </div>
           <div className="page-subtitle">
             讓模型替全台股每一檔打分數，買進分數最高的 50 檔，每 20 個交易日換一次。
           </div>
         </div>
       </div>
+      <p role="note" style={{ padding: 'var(--space-4)', marginBottom: 'var(--space-4)', borderLeft: '3px solid var(--accent-amber)', background: 'var(--bg-panel)' }}>已停更（最後資料 2026-08-24），請見 <Link to="/reference">參考線</Link>。本區為歷史資料。</p>
       <SectionSubNav items={SUB_TABS} />
       <Outlet />
     </div>

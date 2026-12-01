@@ -1,0 +1,127 @@
+import { useEffect, useState } from 'react';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { RefreshCw, TriangleAlert } from 'lucide-react';
+import { fetchReference, REFERENCE_URL } from '../api/reference';
+import { freshness } from '../api/referenceContract.mjs';
+import calendar from '../api/referenceCalendar.json';
+import './Reference.css';
+
+const number = value => typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('zh-TW', { maximumFractionDigits: 2 }) : '—';
+const percent = value => typeof value === 'number' && Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : '—';
+const bookName = value => value === 'strategy' ? '策略' : '等權基準';
+const timestamp = value => value ? new Date(value).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }) + '（台北）' : '—';
+
+function DataTable({ caption, columns, rows }) {
+  if (!rows?.length) return <p className="reference-empty">尚無{caption}，不推定已建倉或有成交。</p>;
+  return <div className="reference-scroll" tabIndex={0} role="region" aria-label={`${caption}，可水平捲動`}>
+    <table className="reference-table"><caption>{caption}（{rows.length} 筆）</caption>
+      <thead><tr>{columns.map(([key, label]) => <th scope="col" key={key}>{label}</th>)}</tr></thead>
+      <tbody>{rows.map((row, index) => <tr key={`${row.book || ''}-${row.stock_id || ''}-${index}`}>
+        {columns.map(([key, , format]) => <td key={key}>{format ? format(row[key]) : row[key] || '—'}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
+function ReadError({ error }) { return error ? <p className="reference-warning" role="alert">讀取失敗：{error}。請重新載入。</p> : null; }
+
+export default function Reference() {
+  const [request, setRequest] = useState(0);
+  const [state, setState] = useState({ loading: true });
+  const [allRanks, setAllRanks] = useState(false);
+  const [book, setBook] = useState('strategy');
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchReference(controller.signal).then(data => {
+      if (!controller.signal.aborted) setState({ data, checkedAt: new Date(), loading: false });
+    }).catch(error => {
+      if (!controller.signal.aborted) setState({ error: error.message || '公開資料無法讀取', loading: false });
+    });
+    return () => controller.abort();
+  }, [request]);
+  const reload = () => { setState({ loading: true }); setRequest(n => n + 1); };
+  const { data, loading, error, checkedAt } = state;
+  const status = data?.status;
+  const latest = data?.latest;
+  const age = freshness(latest, calendar, checkedAt);
+  const nav = data?.nav;
+  const lastNav = nav?.at(-1);
+  const policy = status?.policy;
+  const ranking = latest?.rows || [];
+  const blocked = status?.reference_status === 'BLOCKED';
+  return <div className="reference-page">
+    <header className="reference-header">
+      <div><h1>參考線</h1><p>B190 LightGBM · 每日排名與模擬投組</p></div>
+      <button type="button" className="reference-button" onClick={reload} disabled={loading}><RefreshCw size={16} aria-hidden="true" />{loading ? '載入中…' : '重新載入'}</button>
+    </header>
+    <aside className="reference-warning" role="note"><TriangleAlert size={18} aria-hidden="true" /><div><strong>僅供研究與模擬參考，非投資建議。</strong><br />參考線非 PIT 認證；模擬投組非可執行，不代表真實可成交或經驗證交易績效。不得用於調整前瞻家族。</div></aside>
+    {loading && <p role="status" className="reference-empty">正在讀取公開狀態、排名及模擬帳本…</p>}
+    <ReadError error={error} />
+    {data && <>
+      <section className="panel reference-section" aria-labelledby="reference-status">
+        <h2 id="reference-status">資料狀態</h2>
+        <dl className="reference-facts">
+          <div><dt>reference_status</dt><dd>{status.reference_status}{blocked ? ' · 本次受阻' : ''}</dd></div>
+          <div><dt>最新成功訊號日</dt><dd>{status.latest_signal_date || '尚無訊號'}</dd></div>
+          <div><dt>generated_at</dt><dd>{timestamp(latest?.generated_at)}</dd></div>
+          <div><dt>late · 最新訊號是否遲到</dt><dd>{latest ? latest.late === null ? '尚無訊號' : latest.late ? '是（遲到）' : '否（準時）' : '無法判定'}</dd></div>
+          <div><dt>過期判定</dt><dd className={age.state !== 'fresh' ? 'reference-caution' : ''}>{age.state === 'stale' ? '資料過期' : age.state === 'fresh' ? '未超過 3 個交易日' : '無法判定（不視為最新）'}{age.sessions !== null && ` · 已過 ${age.sessions} 個交易日`}</dd></div>
+          <div><dt>本次讀取時間</dt><dd>{timestamp(checkedAt)}</dd></div>
+        </dl>
+        {blocked && <p role="alert" className="reference-warning">BLOCKED 原因：{status.reasons.join('、') || '未提供原因'}。下方若有排名，僅為最新成功日的舊訊號，不代表本次成功。</p>}
+        <p className="reference-note">過期以台北時間已收盤（13:30）的交易日計，超過 3 日標示資料過期。日曆覆蓋 2026／2027，採契約三份日曆身份；公開包未提供臨時休市與補班實際價格日，遇此情況可能有誤差。身份變更或超出年份即無法判定。頁面不自動更新，請用「重新載入」重算。</p>
+      </section>
+      <section className="panel reference-section" aria-labelledby="reference-ranks">
+        <h2 id="reference-ranks">{blocked || age.state !== 'fresh' ? '最近成功日排名' : '今日排名'} <span>{latest?.date || '尚無日期'}</span></h2>
+        <ReadError error={data.errors.latest} />
+        <p className="reference-note">共 {ranking.length} 檔；percentile 是秩百分位，並非原始預測分數。可交易旗標僅為流動性篩選，不保證成交；缺來源種類數不代表品質保證。</p>
+        {!data.errors.latest && <DataTable caption="參考排名" rows={allRanks ? ranking : ranking.slice(0, 50)} columns={[
+          ['rank', '排名', number], ['stock_id', '代號'], ['name', '名稱'], ['percentile', '秩百分位', percent],
+          ['tradable', '可交易旗標', v => v ? '符合篩選' : '不符合'], ['data_gaps', '缺來源種類數', number],
+        ]} />}
+        {ranking.length > 50 && <button className="reference-button" type="button" aria-expanded={allRanks} onClick={() => setAllRanks(v => !v)}>{allRanks ? '收合為前 50 名' : `展開全部 ${ranking.length} 檔`}</button>}
+      </section>
+      <section className="panel reference-section" aria-labelledby="reference-paper">
+        <h2 id="reference-paper">模擬投組 <span>{status.paper_status}</span></h2>
+        <p>模擬估值截至 {status.paper_as_of || '—'} · 開始日 {status.paper_start_date || '尚未建倉'} · 待成交日 {status.pending_open || '無'}</p>
+        <ReadError error={data.errors.nav} />
+        {lastNav ? <>
+          <dl className="reference-facts">
+            <div><dt>策略 NAV · {lastNav.date}</dt><dd>{number(lastNav.nav)} 元</dd></div><div><dt>策略累積報酬</dt><dd>{percent(lastNav.return_since_inception)}</dd></div>
+            <div><dt>等權基準 NAV</dt><dd>{number(lastNav.benchmark_nav)} 元</dd></div><div><dt>等權基準累積報酬</dt><dd>{percent(lastNav.benchmark_return_since_inception)}</dd></div>
+          </dl>
+          <div className="reference-chart" role="img" aria-label={`模擬 NAV 與等權基準，共 ${nav.length} 個收盤估值點；完整數值見下方表格`}>
+            <ResponsiveContainer width="100%" height="100%"><LineChart data={nav} margin={{ top: 12, right: 16, left: 8, bottom: 8 }}>
+              <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" /><XAxis dataKey="date" stroke="var(--text-secondary)" tick={{ fontSize: 11 }} /><YAxis width={78} stroke="var(--text-secondary)" tickFormatter={v => `${number(v / 10000)}萬`} />
+              <Tooltip formatter={number} contentStyle={{ background: 'var(--bg-panel)', borderColor: 'var(--border)' }} /><Legend />
+              <Line dataKey="nav" name="策略 NAV" stroke="var(--accent-blue)" dot={{ r: 3 }} isAnimationActive={false} connectNulls={false} />
+              <Line dataKey="benchmark_nav" name="同可交易宇宙等權基準" stroke="var(--accent-amber)" strokeDasharray="5 4" dot={{ r: 3 }} isAnimationActive={false} connectNulls={false} />
+            </LineChart></ResponsiveContainer>
+          </div>
+          {nav.length === 1 && <p className="reference-note">目前只有 1 個收盤估值點，尚無可連接的曲線。</p>}
+          <details><summary>NAV 逐日數值</summary><DataTable caption="每日收盤估值" rows={nav} columns={[
+            ['date', '日期'], ['nav', '策略 NAV', number], ['benchmark_nav', '基準 NAV', number], ['return_since_inception', '策略累積報酬', percent], ['benchmark_return_since_inception', '基準累積報酬', percent],
+          ]} /></details>
+        </> : !data.errors.nav && <p className="reference-empty">尚無 NAV，不推定已建倉或績效為零。</p>}
+        <label className="reference-filter">查看帳本 <select value={book} onChange={e => setBook(e.target.value)}><option value="strategy">策略</option><option value="benchmark">等權基準</option></select></label>
+        <h3>持股表</h3><ReadError error={data.errors.holdings} />
+        {!data.errors.holdings && <DataTable caption={`${bookName(book)}持股`} rows={data.holdings?.filter(r => r.book === book)} columns={[
+          ['stock_id', '代號'], ['shares', '股數（含零股）', number], ['market_value', '最後收盤估值（元）', number],
+        ]} />}
+        <h3>交易紀錄</h3><ReadError error={data.errors.trades} />
+        {!data.errors.trades && <DataTable caption={`${bookName(book)}模擬交易`} rows={data.trades?.filter(r => r.book === book)} columns={[
+          ['date', '成交日'], ['signal_date', '訊號日'], ['stock_id', '代號'], ['side', '方向', v => v === 'BUY' ? '買入' : '賣出'], ['shares', '股數', number], ['price', '模擬價', number], ['notional', '金額', number], ['commission', '佣金', number], ['tax', '稅', number], ['reason', '原因'],
+        ]} />}
+        <p className="reference-note">公開檔未提供現金餘額，持股估值合計不一定等於 NAV。各檔非交易式發布；已檢查狀態／最新日／每日檔一致性，仍無法完全排除跨檔更新期間差異。</p>
+      </section>
+      <section className="panel reference-section" aria-labelledby="reference-model">
+        <h2 id="reference-model">模型與模擬假設</h2>
+        <p>B190 LightGBM（190 欄），h20 預測 20 日相對強弱；使用 fold2026、seed 17／29／43 秩平均，並非以最新資料重新訓練。模型識別：<span className="reference-id">{latest?.model_id || '尚無資料'}</span></p>
+        <p>依公開 policy：本金 {number(policy.initial_capital)} 元，前 {number(policy.top_n)} 檔等權，每 {number(policy.rebalance_sessions)} 個交易日換股，{policy.fractional_shares ? '允許零股' : '不允許零股'}。佣金每邊 {(policy.commission * 100).toFixed(4)}%、賣方稅 {percent(policy.sell_tax)}、滑價每邊 {percent(policy.slippage)}。</p>
+        <p>準時訊號於下一交易日開盤模擬成交；遲到／補跑只能於產生後第一個尚未開盤的交易日成交，不回填歷史。缺開盤價不虛構成交；缺收盤價依政策 {policy.missing_price_policy}，以最後收盤模擬退出並計成本，不保證真實可成交。</p>
+        <p className="reference-note">成交金額代理：{status.amount_proxy}（還原收盤 × 股數，除息股可能低估）。證據類別：{status.evidence_class}；投組：{policy.evidence_class}。來源修訂、還原價與存續偏差仍存在。</p>
+        <a href={`${REFERENCE_URL}status.json`} target="_blank" rel="noreferrer">查看公開資料來源（status.json）</a>
+      </section>
+    </>}
+  </div>;
+}

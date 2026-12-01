@@ -1,4 +1,300 @@
+## P4e 裁定實作與 CPU／Colab 工程 builder — 2026-11-30
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mx28w16l-157cd9/builder_p4e_impl2`；只修F-53裁定、12折矩陣、CPU排練、Colab候選與報告／knowledge。
+- Path／branch／base：既有 `.worktrees/ruflo-workers/run-mx28w16l-157cd9/builder_p4e_impl2`，detached HEAD/base `9396f64b79f992b84e19b879d3c26d1a75eb7328`；created UNKNOWN、接手2026-11-30、retired N/A；起始clean，Human no-commit／push／merge，交接保留dirty patch；未新增／移除worktree。
+- State／authority：[工程報告](../../reports/p4e_engineering_20261130.md)、[裁定](../../tasks/decision-p4e-freeze-20261130.md)及候選machine contract界定範圍；`ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；無formal 24 fits／新IC／GPU／production authority。
+- Artifact／merge dependencies：主checkout `.artifacts/p4e/`（complete matrix identity `73d2682d…`、CPU排練、擾動、STOP與preflight）；`deliveries/P4e-Colab-20261130/` 三檔候選。新增namespace因原常數STOP／不同來源identity不能覆寫沿用，原bundle不改。唯一source patch須連同contract／tests／knowledge保存後才能另案整合。
+- Safe removal：先保存no-commit patch及全部必要artifacts／hash references，確認history與重建路徑／依賴不遺失，另案退休並確認clean；本輪不移除。
+- Runtime：WSL CPU，既有 `/home/frank/.venvs/marketmamba-gpu/bin/python`，`CUDA_VISIBLE_DEVICES=''`；`MARKETMAMBA_DATA_ROOT`未設定，worker Data 是獨立實體目錄，實際矩陣唯讀parent pin `/home/frank/projects/p4-bundles/prepared/shared/X.npy`；不宣稱Windows／Colab等價，不更新外部observed_at。
+
+## F3 每日參考線 builder — 2026-11-29
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mx0lwri3-da514e/builder_live_f3`；只修lagus／週頻gate、現行B190 CPU重建與固定六fits、每日CLI與tests／報告／導航。
+- Path／branch／base：既有 `.worktrees/ruflo-workers/run-mx0lwri3-da514e/builder_live_f3`，detached HEAD/base `51ddaa5f8237b210ca60d1da6b42bc9bf4ffa354`；created UNKNOWN、接手2026-11-29、retired N/A，起始clean。Human禁止commit／push／merge，交接保留指定dirty patch，不新增／移除worktree。
+- State／authority：[F3報告](../../reports/live_reference_f3_20261129.md)及[決定](../../tasks/decision-live-reference-20261128.md)界定範圍；`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。61批／7,519,992×190／六fits完成，bitwise0、OOT差+0.005277；9/20稀疏session令最新W60=0，真CLI exit2／BLOCKED、無成功state，F3(c)未通過。需新identity修復驗收，無production authority。
+- Artifact／merge dependencies：GENERATED私有產物在主checkout `.artifacts/live-reference/f3-20261129-builder/` 及指定 models／daily／public；需保存唯一source patch、原始來源／完整批次／模型hash與報告。沒有改frozen bundle、Data或V6/models。
+- Safe removal：先保存no-commit patch與唯一artifacts、確認manifest references與可重建性；另案退休並確認history保留／clean前不可移除。
+- Runtime：WSL本機CPU，pilot09既有venv；helper初始化root `/tmp/marketmamba-live-reference-runtime`，實際Data來源顯式唯讀。無網路／GPU／新agents／排程／wakeup；不更新外部runtime observed_at。
+
+## 年報具名率 builder — 2026-11-28
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwz6kjr0-686acf/builder_ar_gate`；固定20份年報具名率盤點、私有CSV／公開彙總及knowledge，不含獨立審查。
+- Path／branch／base：既有 `.worktrees/ruflo-workers/run-mwz6kjr0-686acf/builder_ar_gate`，detached HEAD/base `e52f937fa215278561e1dc16d9277611d5746ccb`；created UNKNOWN、接手2026-11-28、retired N/A，起始clean。本輪Human禁止commit／push／merge，交接保留dirty；不新增／移除worktree。
+- State／authority：目前可核實具名3／20＝15%，STOP；[報告](../../reports/annual_report_named_rate_gate_20261128.md)與[規劃§C](../../tasks/plan-fundamentals-supplychain-integration-20261126.md)控制本輪口徑，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；無production authority。
+- Artifact／merge dependencies：GENERATED私有 `edges.csv` 在本worktree `.artifacts/annual-reports/sample-20261128/`，來源主checkout同名目錄唯讀PDF／文字／manifest／sample，完整身份及SHA見報告；需保存唯一CSV與未提交patch供交接。
+- Safe removal：先保存no-commit patch與唯一CSV、確認input realpath／manifest references與重建方式、另案退役且clean前不可移除。
+- Runtime：WSL system Python3.12.3本機CPU；MARKETMAMBA_DATA_ROOT unset，Data realpath為本worktree普通目錄，未開啟正式Data。無網路／GPU／新增agent／production／scheduler／wakeup，未更新外部observed_at。
+
+## 第四步 4a builder — 2026-11-27
+
+終局：300檔、108jobs／48partitions的19.19GB bundle及admission留本worktree；ADMIT僅限定歷史工程，0fits／0IC，67＋24 tests passed。獨立審查待辦；5份tracked unstaged＋5份untracked source/doc patch、staged=0，Human no-commit，故未clean，不可移除。
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwxtq8vx-c1a06e/builder_step4a`；僅凍結契約、prepare、無標籤audit、tests、報告與knowledge。
+- Path／branch／base：既有 `.worktrees/ruflo-workers/run-mwxtq8vx-c1a06e/builder_step4a`，detached HEAD/base `7a2231e183b02e516be133483fec9de8c26e072e`；created UNKNOWN、接手2026-11-27、retired N/A。起始clean，Human禁止commit／push／merge，不新增／刪除worktree。
+- State／authority：RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；[凍結紀錄](../../tasks/decision-step4-freeze-20261127.md)與[工程報告](../../reports/step4_engineering_20261127.md)控制本案範圍，private admission只授限定歷史工程，不升格strict PIT或production。
+- Artifact／merge dependencies：GENERATED私有bundle／admission／logs在本worktree `.artifacts/step4/`；來源是主checkout的唯讀peer-v3與第三步bundle，保留其manifest／hash及source commit；不讀第三步fits／分數，不改來源。具體build／test終局見報告。
+- Safe removal：先保存no-commit patch與唯一private artifacts／manifest，核references及重建方式；未交接保留、未另案退役且確認clean前不可移除。
+- Runtime：WSL CPU／pilot09 venv Python3.12.3、CUDA空、BLAS1；MARKETMAMBA_DATA_ROOT unset，Data realpath為本worktree普通目錄。無正式Data／V6/models改動、網路／GPU／blind／agents／production／scheduler／wakeup或外部observed_at更新。
+
+## 前瞻第三輪 F1–F4 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwxhve2s-34eacf/builder_fwd_fix_r3`；僅修指定F1–F4及測試負載診斷、WP2／WP5報告與knowledge。
+- Path／branch／base：既有`.worktrees/ruflo-workers/run-mwxhve2s-34eacf/builder_fwd_fix_r3`，detached `5b9f352dd81875261d67bc3a7283b10c1560c140`；created UNKNOWN、接手2026-11-26、retired N/A；起始clean，no-commit，不新增／移除worktree。
+- State／authority：SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；完整forward428 passed／172 warnings／386.13秒，整包NO_GO與外部STOP保留，next為獨立複審與Human acceptance。
+- Artifact／merge dependencies：GENERATED logs／source與review hashes／contract／environment見本worktree`.artifacts/forward/fix-r3-20261126-5b9f352/manifest.json`；沿用forward namespace，獨立子目錄避免覆寫。TEMPORARY合成models／sessions由既有fixture清理；無formal Data／模型／歷史artifact變更，沒有commit／push／merge授權。
+- Safe removal：先保存本輪no-commit patch及unique evidence／manifest，核references與可重建性，Human另案退役且確認clean前不得移除。
+- Runtime：WSL CPU／pilot09 venv Python3.12.3，CUDA空、OMP4／BLAS1；MARKETMAMBA_DATA_ROOT unset，Data為本worktree普通目錄realpath，僅核metadata；無GPU／網路／agents／blind／production／scheduler／wakeup或外部observed_at更新。
+
+## 前瞻 WP5 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwxe944p-5885dc/builder_fwd_wp5`，有界WP5非績效acceptance／靜態清單／合成事故與重試演練。
+- Path／branch／base：既有`.worktrees/ruflo-workers/run-mwxe944p-5885dc/builder_fwd_wp5`，detached `e60001207346573e26f03154cd502cada7ca2bd7`；created UNKNOWN、接手2026-11-26、retired N/A；起始clean，no-commit，未新增／移除worktree。
+- State／authority：SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，完整前瞻STOP；[報告](../../reports/forward_wp5_20261126.md)是作者工程證據，不取代獨立review／Human acceptance。
+- Artifact／merge dependencies：僅合成inputs與既有程式／規格；GENERATED source pin／三seedmodels／完整reference／私有events／chain／logs／reports只在本worktree`.artifacts/forward/wp5-20261126/`；test fixture TEMPORARY位於同層`pytest-tmp`，由既有fixture清理自己的synthetic scratch。既有WP1～WP4 source／P1研究authority不變，沒有push／merge／deployment授權。
+- Safe removal：先保留no-commit patch、完整private artifact inventory／hash／logs與唯一副本，核references及可重建性；Human另案退役且確認clean前不移除。
+- Runtime：WSL CPU／pilot09 venv Python3.12.3，CUDA空、OMP4／BLAS1，MARKETMAMBA_DATA_ROOT unset，Data realpath本worktree普通目錄僅核metadata；無網路／GPU／agents／blind／正式Data／V6/models／P4d／第三步／production／scheduler／wakeup或外部observed_at更新。
+
+## 前瞻 WP3 mask 重建 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwxdbyz7-28c523/builder_fwd_mask`；同版本X／mask唯讀來源重建、完整byte gate、真實immutable reference與資源量測。
+- Path／branch／base：既有`.worktrees/ruflo-workers/run-mwxdbyz7-28c523/builder_fwd_mask`，detached `3f94ae28a0dc73defe14d0b256d1c758cbf5a7a5`；created UNKNOWN、接手2026-11-26、retired N/A，起始clean，no-commit；未新增／移除worktree。
+- State／authority：CPU_ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；[報告](../../reports/forward_wp3_mask_20261126.md)記錄exact X／重建mask候選、完整reference identity e50d9db9…、198＋3 tests／完整snapshot重驗。原lagus腳本缺失，其他WP／每日append／scores語義與Human acceptance仍待辦，不授production authority。
+- Artifact／merge dependencies：唯讀main prepared cache／歷史universe、pilot09 E5／lagus／fold_2026與P1 scores。GENERATED候選與完整sources／hashes／logs／程式在本worktree`.artifacts/forward/mask-rebuild-20261126/`；`C185.npy`為中止PARTIAL／TEMPORARY，首輪誤判manifest保留，最終結論依validation.json與reference-result.json；不因ignored清理。無push／merge／deployment授權。
+- Safe removal：先保存no-commit patch、本輪unique mask／完整reference／source inventory／private scripts及SHA，核所有references與可重建性；獨立review、Human另案退役且確認clean前不移除。
+- Runtime：WSL CPU／pilot09 Python3.12.3／NumPy2.5.4，CUDA空、OMP／BLAS1，MARKETMAMBA_DATA_ROOT unset，Data realpath本工作樹普通目錄；main Data與pilot09來源僅讀。無網路／GPU／agents／blind／正式Data或V6/models寫入／P4d／第三步／production／scheduler／wakeup或外部observed_at更新。
+
+## 前瞻 F1／F4 修補 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex，`job-run-mwxcypdo-30712f/builder_fwd_fix12`；只修獨立審查F1 mutation oracle及F4 inclusive文字／tests，不處理其餘STOP。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwxcypdo-30712f/builder_fwd_fix12`，既有detached `d8d76c7cd4f1c8533c3c7c16fc661efb03d76c88`；created UNKNOWN、接手2026-11-26、retired N/A，起始clean，no-commit；未新增／移除worktree。
+- State／authority：CPU_ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；WP1–WP4整包NO_GO、所有來源／seed17／mask／環境lock STOP保留，修補待獨立複審及Human acceptance。見[回應報告](../../reports/forward_wp2_20261126.md#f1f4-獨立審查回應--2026-11-26)。
+- Artifact／merge dependencies：主checkout審查檔唯讀；logs、36筆hash比較證據、合成逐列與manifest在本worktree`.artifacts/forward/fix12-20261126/`，GENERATED／pytest中間檔TEMPORARY，非正式prediction；不改歷史artifacts、machine contracts或production authority。無push／merge／deployment授權。
+- Safe removal：先保存no-commit patch、必要合成evidence與inventory／SHA，核references及重建方法，Human另案退役且確認clean；本輪不清理。
+- Runtime：WSL CPU／pilot09 venv Python3.12.3／LightGBM4.7.0、CUDA空，MARKETMAMBA_DATA_ROOT unset，Data realpath為此worktree普通目錄未讀寫；無外部observed_at更新，無網路／GPU／agents／blind／正式Data／V6/models／P4d／第三步／production／scheduler操作。
+
+## P2 WP4 模型存檔與合成隔離介面 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwxb97t0-5e7fef/builder_fwd_wp4`；只做WP4三seeddurable存檔、環境、atomic pointer、合成runner／F2摘要、focused／mutation與knowledge。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwxb97t0-5e7fef/builder_fwd_wp4`，既有detached `561392a95c9232c946097630ac51d9e87724b5d6`；created UNKNOWN，本輪接手2026-11-26，retired N/A；起始clean，no-commit，不新增／移除worktree。
+- State／authority：SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；[報告](../../reports/forward_wp4_20261126.md)記83 focused／114 related／2 mutations／6類SIGKILL，獨立review及Human acceptance未完成，strict forward依賴STOP保留。
+- Artifact／merge dependencies：所有逐列合成模型／probe／environment／logs／nonce／public summary／manifests／partial／orphans及驗證在本worktree`.artifacts/forward/wp4-20261126/`；封存evidence為GENERATED，test／partial為TEMPORARY但仍保留，不能因ignored任意刪。無真資料／blind／P4d／第三步bundle依賴寫入；不授merge／push／deployment。
+- Safe removal：先保存no-commit patch、必要合成evidence及完整inventory／SHA／references，核重建方法與無唯一必要證據；獨立review／Human另案退役後確認clean。本輪保留所有中斷／失敗證據，不清理。
+- Runtime：WSL CPU／pilot09 Python3.12.3／LightGBM4.7.0／NumPy2.5.4，n_jobs4，CUDA空，MARKETMAMBA_DATA_ROOT unset；Data是此worktree普通目錄，只核metadata未讀內容；無外部runtime observed_at更新。
+
+## P2 WP3 矩陣延伸 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwxakzhz-f1f879/builder_fwd_wp3`，只做WP3 feature-only immutable候選、合成mutation、一次真實reference hash／資源量測，不評估。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwxakzhz-f1f879/builder_fwd_wp3`，既有detached `2df4504c9aa6e7a3cb1c43f13fa71621c2da6923`；created UNKNOWN，本輪接手2026-11-26，retired N/A；起始clean，no-commit，不新增／移除worktree。
+- State／authority：CPU_ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；完整真實reference缺mask，WP3驗收STOP。152 tests／2 mutations為作者工程自查，詳[報告](../../reports/forward_wp3_20261126.md)，不改spec／source／production authority。
+- Artifact／merge dependencies：prepared/shared與外層P4 dataset manifest唯讀；私有GENERATED reference inventory、合成矩陣／labels／scores、audit-source、logs／hashes在本worktree`.artifacts/forward/wp3-20261126/`，不得因ignored刪。未改TEJ原SHA256SUMS。沒有push／merge／deployment授權。
+- Safe removal：先保存no-commit patch與唯一必要私有artifact、核完整inventory／SHA／references與重建方法，獨立review與Human另案退役後確認clean；本輪不清理。
+- Runtime：WSL CPU／pilot09 Python3.12.3／NumPy2.5.4，CUDA空；MARKETMAMBA_DATA_ROOT unset，Data realpath本worktree普通目錄未讀寫。無blind／網路／資料取得／GPU／agents／正式Data／V6/models／P4d／第三步／production／scheduler寫入，無commit／push／merge／deploy或外部observed_at更新。
+
+## 同業代理工作包3 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwx9y2gu-4a162b/builder_peer_proxies`，僅同業分類與1a／1b資料層，不作研究評估。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwx9y2gu-4a162b/builder_peer_proxies`，既有detached `d8362c055e68609aa4f5cf327cc5888f9d08699a`；created UNKNOWN，本輪接手2026-11-26；retired N/A；起始clean，no-commit，不新增或移除worktree。
+- State／authority：PARTIAL_RESEARCH_REPLAY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；完整歷史分類／strict PIT STOP，非production authority；[報告](../../reports/peer_proxies_data_20261126.md)記錄限制與驗證。
+- Artifact／merge dependencies：唯讀主checkout TEJ原始ZIP／兩份既有checksum與frozen raw價格；GENERATED私有逐列、manifest、失敗／完成logs、mutation證據在本worktree `.artifacts/peer/`，不得因ignored而刪。無merge／deployment授權。
+- Safe removal：先保留patch、manifest引用與必要私有唯一副本，驗來源身分／可重建性及完整inventory，獨立review與Human另案退役後才可清理；本輪不退役。
+- Runtime：WSL CPU，pilot09 venv Python3.12.3，CUDA空、MARKETMAMBA_DATA_ROOT unset；Data realpath本worktree普通目錄，未讀寫。無網路／GPU／agents／正式Data或protected weights／帳本／P4d／第三步／production／scheduler寫入；無commit／push／merge／deploy，不刷新外部observed_at。
+
+## P2 WP2 任意日期重現 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`run-mwx8ka1a-f6fcaa/builder_fwd_wp2`，只做WP2薄adapter、合成mutation與舊fold_2026三seed重現。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwx8ka1a-f6fcaa/builder_fwd_wp2`，既有detached `850ea71c441b0a7288fbabf2cfafed04899125b7`；created UNKNOWN，本輪接手2026-11-26，retired N/A；起始clean，Human禁止commit，不新增／移除worktree。
+- State／authority：no-commit patch，CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；bitwise不符STOP，最終證據見[報告](../../reports/forward_wp2_20261126.md)，不改原spec／machine authority。
+- Artifact／merge dependencies：P1 ace2eef reference及其指定矩陣唯讀；所有逐列、模型、keys／replay及logs只在本worktree `.artifacts/forward/wp2-20261126/`，屬GENERATED／私有research evidence，需保留。沒有push／merge／deployment授權。
+- Safe removal：先保留patch與完整private inventory／SHA，核references／唯一副本／重建方法，獨立審查及Human另案退役後確認clean；本輪不清理。
+- Runtime：WSL CPU／pilot09 Python3.12.3，CUDA空、fit n_jobs4；MARKETMAMBA_DATA_ROOT unset，本worktreeData普通目錄未讀寫；無blind／網路／GPU／正式Data寫入／V6/models／P4d／第三步bundle修改／production／scheduler／agents／commit／push／merge／deploy。外部observed_at未更新。
+
+## 共用前瞻 WP1 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，P2與Step3共用WP1離線日期／lifecycle／source as-of前置工程；`job-run-mwx7iuz6-61038d/builder_fwd_wp1`，無額外agents。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwx7iuz6-61038d/builder_fwd_wp1`，detached HEAD `08e69fe24486e3e42cce033b04c289e62984c668`；created date UNKNOWN，本輪接手2026-11-26，retired N/A；既有worktree、起始clean，不增減。
+- State／authority：依Human no-commit保留patch，CPU_ENGINEERING_ONLY／UNMERGED／NOT_DEPLOYED／NOT_ACCEPTED；strict前瞻STOP。[報告](../../reports/forward_wp1_20261126.md)記focused79 passed、來源／產物身分及缺件。
+- Artifact／merge dependencies：主checkout W34／TEJ raw／pit-ledger-v2與外部prepared shared唯讀；本worktree `.artifacts/forward/` 含私有GENERATED授權逐列產物與manifest，採EXTERNAL_LARGE_DATA保留方式；不因ignored可刪。無merge／deployment授權。
+- Safe removal：先保存patch及唯一必要私有產物，核SHA／引用／重建來源，獨立review／Human接受及clean／retirement確認後另案處理；本輪不清理。
+- Runtime：WSL CPU／pilot09 venv Python3.12.3、CUDA關閉、MARKETMAMBA_DATA_ROOT unset；Data為此worktree普通目錄未讀寫。無網路／blind／production／scheduler／P4d／GPU／commit／push／merge／deploy，不刷新外部observed_at。
+
+## Step3c 審查修補 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex，`job-run-mwwgd60e-d894d4/builder_step3c`；只修獨立審查完整性及補跨來源彙總，不決定來源接受、不計IC／績效、不fits。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwwgd60e-d894d4/builder_step3c`，既有detached `31f89ed95feb182ccdc4669cc4c09f5766e1cd08`；created UNKNOWN，本輪接手2026-11-26；retired N/A，起始clean，不新增移除worktree。
+- State／authority：no-commit patch；HUMAN_DECISION_REQUIRED / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；凍結spec不改；[本輪報告](../../reports/step3_engineering_20261126.md)列實際驗證、限制及Human決定選項。
+- Artifact／merge dependencies：canonical TEJ raw/PIT／price snapshot／p4-bundles shared與FinMind revenue_raw唯讀，逐列只寫本worktree `.artifacts/step3/`；GENERATED私有bundle、配對、標籤、特徵、job矩陣與logs需保留，partial不得當complete。無merge／部署授權。
+- Safe removal：先保留patch及私有完整inventory／SHA、確認references／唯一副本與重建方式，獨立review及Human另案retirement後確認clean；本輪不清理。
+- Runtime：WSL CPU／pilot09 Python3.12.3，CUDA_VISIBLE_DEVICES空，MARKETMAMBA_DATA_ROOT unset；Data realpath本worktree普通目錄，無寫正式Data／V6/models／blind／網路／GPU／P4d／P2／排程／agents／commit／push／merge／deploy；不更新外部observed_at。
+
+## Step3b 准入與資源量測 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex，`job-run-mwwebldn-201d27/builder_step3b`；協調者A–D裁定下的歷史准入與最大2026折A/B seed17 CPU量測，不讀IC／績效。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwwebldn-201d27/builder_step3b`，既有detached HEAD `b8c4c8f574ea280057bb87a0a852f8ca0b830ef4`；created date UNKNOWN（本輪接手2026-11-26），retired N/A；起始clean，保留no-commit patch，不增減worktree。
+- State／authority：CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；協調者裁定待獨立審查，strict前瞻STOP，凍結spec不動；結果見[報告Step3b](../../reports/step3_engineering_20261126.md)。
+- Artifact／merge dependencies：canonical checkout TEJ raw/PIT及既有price snapshot、p4-bundles shared／fold2026 splits唯讀。本worktree `.artifacts/step3/` 是唯一逐列輸出namespace，含GENERATED授權私有h20／特徵／抽樣／矩陣／模型／預測／完整bundle與logs；不能因gitignored刪除。無merge／deployment授權。
+- Safe removal：先保存patch及完整私有bundle／產物，驗SHA、references、唯一副本與可重建性，另案獨立review／Human acceptance／clean及retirement；本輪不移除或清理。
+- Runtime：WSL CPU，pilot09 Python3.12.3，CUDA_VISIBLE_DEVICES空，MARKETMAMBA_DATA_ROOT unset，本worktreeData普通目錄未讀寫；9.5GiB virtual memory上限。全套以bwrap遮蔽外部真實研究fold／正式Data與主artifacts，無網路／GPU／blind／P4d／P2／正式資料／排程／agents／commit／push／merge／deploy；無外部observed_at更新。
+
+## Step3 歷史嵌套檢驗 builder — 2026-11-26
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwwctc1a-f7f0c1/builder_step3a`；只做凍結月營收 h20 歷史工程，無額外 agents。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwwctc1a-f7f0c1/builder_step3a`；既有 detached HEAD `224a81439838fb3b569291baaa4f50399249b71a`；created date UNKNOWN（本輪接手2026-11-26），retired N/A，起始 clean，不新增／移除 worktree。
+- State／authority：no-commit patch，CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；准入 STOP，fits=0，評估未執行；[工程報告](../../reports/step3_engineering_20261126.md)列實測及限制。
+- Artifact／merge dependencies：canonical checkout `.artifacts/tej/raw/`、`.artifacts/tej/pit/`、凍結 raw-price snapshot 與 p4-bundles shared 身分陣列唯讀；本 worktree `.artifacts/step3/` 含 GENERATED 私有授權逐列／原文／稽核 evidence，依 EXTERNAL_LARGE_DATA 保護，不能因 ignored 清理。無 merge 或 deployment 授權。
+- Safe removal：先保留 no-commit patch、私有 evidence 與 manifest，驗來源／輸出 hashes、唯一副本及 references，再獨立審查及 Human 另案批准退役；本輪不移除。
+- Runtime：WSL CPU／pilot09 venv Python3.12.3，MARKETMAMBA_DATA_ROOT unset，Data 為本 worktree 普通目錄；無 formal Data 寫入、GPU、網路、blind、P4d、P2、scheduler、commit／push／merge／deploy。無外部 observed_at 更新。
+
+## TEJ 第二步 2b builder — 2026-11-25
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwwag5jb-fb775c/builder_tej_2b`；月營收主、季報附帶的有界描述性報酬診斷，不派 agents。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mwwag5jb-fb775c/builder_tej_2b`；既有 detached HEAD `099e17c6ee67ad5dfedc42a2b3045fa91557e26c`，created date UNKNOWN（本輪接手 2026-11-25），retired N/A；起始 clean，不增減 worktree。
+- State／authority：no-commit patch，DESCRIPTIVE_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；20 日主標籤事前鎖定，不訓練研究模型、不把結果升格確認／交易證據；四控制 PIT IC 缺合格市值而 STOP。完整驗證、描述性判斷與限制見[報告](../../reports/tej_diag_20261125.md)。
+- Artifact／merge dependencies：主 checkout `.artifacts/tej/pit/`、`.artifacts/p4b/snapshot-prices-20261125/`、`.artifacts/p1/full-scores-ace2eef/` 與 `/home/frank/projects/p4-bundles/prepared/shared` 唯讀；本 worktree `.artifacts/tej/diag/` 含 GENERATED 授權逐列產物／manifest，屬私有 EXTERNAL_LARGE_DATA handling，全部 ignored，不能因無 Git 追蹤而刪除。無 merge／deployment dependency 授權。
+- Safe removal：先保留 patch、完整私有產物與 manifest／輸入位置、驗 SHA／references／唯一副本及重建授權，獨立 review／Human acceptance 後另案確認 clean／retirement；本輪不移除或清理。
+- Runtime：WSL CPU／pilot09 既有 venv Python 3.12.3；CUDA_VISIBLE_DEVICES 空，MARKETMAMBA_DATA_ROOT unset，Data 是本 worktree 普通目錄，未讀寫；無網路／GPU／blind／正式 Data／models／帳本／production／scheduler／P4d／commit／push／merge／deploy，無外部 observed_at 更新。全套測試以 bwrap 遮蔽真實 folds／主 artifacts／正式 Data，工程 synthetic CPU 測試不等同研究擬合。
+
+## TEJ 第二步 2a builder — 2026-11-25
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mww8tui1-604e40/builder_tej_2a`；有界TEJ轉換及資料稽核，不派agents。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mww8tui1-604e40/builder_tej_2a`；detached HEAD `aafd0d9c41ac2a42a7277936353a101f93aab95c`，created date UNKNOWN（本輪接手2026-11-25），retired N/A；沿用既有worktree，起始clean，不增減worktree。
+- State／authority：no-commit patch，RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。合成focused14 passed（0.94秒）、兩項in-memory mutation killed；P4a source-compat位置回歸1 passed（11.35秒）。隔離後全套因本輪30分鐘時間界線中止（exit130），collection1351項但無終局總計，NOT_COMPLETED／不宣稱全套通過；須續段完整重跑報告所列隔離命令；早期直接全套測試的真實fold存取偏差與最終bwrap資料隔離詳[報告](../../reports/tej_pit_audit_20261125.md)，不宣稱全程未讀標籤／未曝光。
+- Artifact／merge dependencies：主checkout `.artifacts/tej/raw/`為授權EXTERNAL_LARGE_DATA來源；本worktree `.artifacts/tej/pit/`及`runs/<manifest SHA>/`含授權GENERATED逐列資料，全部ignored且需保留。最終manifest SHA `f3532527b51ed05ad2b0360aad0c14de0531d18f230cf00c7ef456d79fa254f1`。尚待獨立review／Human acceptance，不存在已授權merge／部署或排程dependency。
+- Safe removal：先保留patch與完整私有產物／manifest／relocation記錄，驗SHA及所有引用、唯一副本／可重建輸入與授權，再另案review retirement與clean；本輪不移除或清理。
+- Runtime：WSL／pilot09既有CPU venv Python3.12.3，CUDA_VISIBLE_DEVICES空，MARKETMAMBA_DATA_ROOT unset，Data為此worktree普通目錄未讀寫。資料層唯讀指定Windows revenue_raw／financials_raw與TEJ原檔、C0+身分日期陣列；無GPU／網路／blind／實際ledger寫入／production／scheduler／P4d／commit／push／merge，無外部observed_at更新。
+
+## PIT 第一步容量修補接續 builder — 2026-11-25
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mww5b81x-8af923/builder_pit_step1b`；從前輪指定9檔接續 REQUIRED 容量／重播／測試修補，不派agents。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mww5b81x-8af923/builder_pit_step1b`；detached HEAD `fb32e4c1a99fafb05abf80fd7b041b08859f5f24`，created date UNKNOWN、本輪接手2026-11-25，retired N/A；起始clean，保留no-commit patch。
+- State／authority：RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；本地CPU工程與cache觀測，無正式Data／blind／GPU／網路／抓取／P4d／production／scheduler／commit／push／merge。
+- Artifact／merge dependencies：新帳本 `/home/frank/projects/MarketMamba/.artifacts/pit-ledger-v2/` 不隨worktree刪除，EXTERNAL_LARGE_DATA；舊worktree v1約9.8GB未寫刪、由Claude處理。base/index／diff DB要完整保存，summary可重建；[報告](../../reports/pit_arrival_audit_20261125.md)記身分。排程只文件，未註冊；若未來 action 引用本worktree，須先解除引用再退役。
+- Safe removal：先保存patch／source與完整帳本manifest、驗references和是否有action引用、獨立審查／Human接受及clean後另案retire；本輪不移除任何worktree。
+- Runtime：WSL CPU，pilot09 venv Python3.12.3；MARKETMAMBA_DATA_ROOT unset，Data普通目錄未用；唯讀Windows processed_v6 realpath。不更新外部observed_at。
+
+## PIT 第一步 builder — 2026-11-25
+
+- Purpose／owner／task：最小四表快照＋到檔時間稽核；Human／Codex builder，`job-run-mww46oz9-6edacd/builder_pit_step1`。
+- Path／branch／base：`.worktrees/ruflo-workers/run-mww46oz9-6edacd/builder_pit_step1`；detached HEAD `fb32e4c1a99fafb05abf80fd7b041b08859f5f24`；created date UNKNOWN（本輪接手2026-11-25），retired N/A。既有worktree，起始clean，未增減worktree。
+- State／authority：核准[計畫§J](../../tasks/plan-fundamentals-supplychain-20261125.md)第一步，本輪no-commit patch，RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；無網路／GPU／blind／formal Data寫入／抓取或成功條件變更／scheduler／P4d／其他agents／commit／push／merge。
+- Artifact／merge dependencies：`.artifacts/pit-ledger/ledger.sqlite3`是唯一此次INITIAL_STOCK與後續觀測副本，EXTERNAL_LARGE_DATA，summary JSON為GENERATED；不因ignored就當temporary。[報告](../../reports/pit_arrival_audit_20261125.md)含identity；前輪未啟用schedule提案已由本輪新worktree／主checkout持久輸出路徑取代，未曾註冊。需Claude獨立審查、Human接受及另案運維批准。Safe removal：先保存patch與完整ledger、驗SHA／references／是否已有排程引用，再review retirement及clean；本輪不移除。
+- Runtime：WSL CPU，pilot09既有venv Python3.12.3；MARKETMAMBA_DATA_ROOT unset，本地Data普通目錄未用；唯讀Windows processed_v6 realpath。Windowsinterop失敗不更新observed_at。
+
+## P4d 第一段 stage1b 接續 — 2026-11-25
+
+- Purpose／owner／task：Human／Codex builder，`job-run-mwvoxf7h-970cae/builder_p4d_stage1b`；有界CPU回歸、排練／notebook驗證、marker修補及knowledge同步，不派agents。
+- Path：`.worktrees/ruflo-workers/run-mwvoxf7h-970cae/builder_p4d_stage1b`；detached HEAD／base `b1871a99890f2bfd8c6f2201a770cbbac73eb341`（前輪WIP），created date UNKNOWN，本輪接手2026-11-25，retired N/A；既有worktree，起始clean，不新增或移除。
+- Current state／authority：no-commit patch，UNMERGED／NOT_DEPLOYED／NOT_ACCEPTED／CPU_ENGINEERING_ONLY；第一段STAGE1_FROZEN不變，未改P4a／production authority。
+- Dependencies：獨立review與Human另案現場排練／交付；CUDA最大格、全列C0+RAM、Drive與長排練progress未驗。工程temporary輸出在`/tmp/p4d-stage1b-*`，實際身分／數值見[工程報告](../../reports/v7_p4d_engineering.md#第一段接續-stage1b--2026-11-25)。Safe removal：先保留patch與唯一必要證據、核references／retirement review及clean；本輪不清理。
+- Runtime：WSL／pilot09既有venv Python3.12.3／CUDA_VISIBLE_DEVICES空；MARKETMAMBA_DATA_ROOT unset，Data為本worktree普通目錄且未讀內容；只讀Human指定prepared，未更新外部observed_at。無commit／push／merge／Windows正式交付。
+
 # Worktree Register
+
+## P4d stage1 builder — 2026-11-25
+
+- Purpose/task/owner：Human／Codex builder，job-run-mwvnttp4-a9ebe0/builder_p4d_stage1；baseline、GRU B與A六格的CPU工程、測試、交付產生器。既有path `.worktrees/ruflo-workers/run-mwvnttp4-a9ebe0/builder_p4d_stage1`，detached HEAD/base `35cd9b88ddec3bce3849ba0363c0514393d16d47`；created date UNKNOWN（本輪接手2026-11-25），retired N/A，初始clean，未新增worktree。
+- State/authority：EXECUTE_APPROVED bounded CPU；STAGE1_FROZEN，但實作UNMERGED／NOT_DEPLOYED／NOT_ACCEPTED。依no-commit保留指定patch，沒有push／merge／GPU／Drive／Colab／正式Data／V6/models／blind／production／scheduler／agents。
+- Dependencies：獨立審查及Human後續交付，最大格T4／全量validation／C0+RAM與price snapshot未驗。本機 `.artifacts/p4d/` 或 `/tmp`為GENERATED／TEMPORARY工程證據；durable split metadata見[盤點](../../tasks/p4d-stage1-prepared-splits-20261125.json)。safe removal：先保存未提交patch與唯一證據、核對引用及retirement review並確認clean；本輪不移除。
+- Runtime：WSL，Python3.12.3，既有venv＋CUDA_VISIBLE_DEVICES空，MARKETMAMBA_DATA_ROOT unset，Data為本worktree普通目錄，未讀其內容。無外部runtime observation更新。
+
+
+## P4b bundle 來源邊界 builder — 2026-11-24
+
+- Purpose/task／owner：Human／Codex builder，`job-run-mwuv96vj-55da06/builder_bundle_exclude`；精確排除本機專用評估來源、重產 P4a 宣告、CPU 負向／hash 隔離回歸及文件。沿用 `.worktrees/ruflo-workers/run-mwuv96vj-55da06/builder_bundle_exclude`，detached HEAD/base `8dc5cc961f520272cd94281b8e104347cdecd034`；created date UNKNOWN（本輪接手2026-11-24），retired N/A；起始 clean，未新增 worktree。
+- State/authority：EXECUTE_APPROVED bounded CPU，未提交 patch／UNMERGED／NOT_DEPLOYED／NOT_ACCEPTED。Human 明令 no-commit／push／merge，故最後應保留指定 unstaged、不能宣稱 clean。無 GPU、資料取得、正式 Data／V6/models／Drive／Colab／production／scheduler／額外agents。
+- Dependencies：獨立複審與 Human acceptance；[GENERATED 宣告](../../tasks/p4a-source-compat-20e6b54.json) 綁 working bytes，真正 deliver 需重算。本 worktree `.artifacts/p4b/engineering/bundle-exclude-*` 為隔離合成 CPU logs／identity；主 checkout 舊 full-suite.log 唯讀，原 artifact 不覆寫。Safe removal：先保存未提交 patch／唯一必要證據、處理引用、確認 clean 與 retirement review，本輪不清理 worktree。
+- Runtime：WSL-native，`/home/frank/.venvs/marketmamba-gpu/bin/python` 3.12.3／torch2.10.0+cu128，但 CUDA_VISIBLE_DEVICES 空且所有執行限 CPU；MARKETMAMBA_DATA_ROOT unset，Data 為此 worktree 普通目錄，未讀改正式資料。沒有更新外部 runtime observed_at。
+
+
+## P4b CPU builder — 2026-11-24 對話授權
+
+- Purpose/task：固定36-fit准入、P4b混合／描述性評估adapter、合成測試及2021本機排練；owner Human/Codex，job-run-mwuunk1u-38d24c/builder_p4b。沿用 `.worktrees/ruflo-workers/run-mwuunk1u-38d24c/builder_p4b`，detached HEAD/base `bc549b80703e97028602afb6e3186db5012764c6`，實際created date UNKNOWN（環境日期2026-11-24；Human決定日期2026-11-24），retired N/A；起始clean，未新增worktree。
+- Current state/authority：Human EXECUTE_APPROVED bounded CPU；P4b原SHA預設FROZEN，implementation為未提交candidate / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。依no-commit保留指定patch、不stage/push/merge，不能稱clean。無GPU／訓練實驗／資料取得／Colab/Drive／blind／正式Data或V6/models修改／production／scheduler／額外agents。
+- Artifact dependencies：唯讀主checkout指定P4a解壓及P1分數；本worktree `.artifacts/p4b/engineering/` tests/logs 與 `rehearsal-2021-final/` GENERATED CPU_ENGINEERING_ONLY manifest／混合parquet。merge dependency為獨立複審與Human決定，沒有retained新commit。Safe removal：先保存未提交patch及唯一工程產物、核對引用／dependencies並完成retirement review／clean檢查；本輪不移除。
+- Runtime：WSL-native，`/home/frank/.venvs/marketmamba-gpu/bin/python` 3.12.3、CUDA_VISIBLE_DEVICES空、CPU；MARKETMAMBA_DATA_ROOT unset，Data realpath是本worktree普通Data。名稱含gpu的venv不代表使用GPU；外部runtime observed_at未更新。
+
+
+## 三份DRAFT複審文件修補 spec_fixer2 — 2026-11-24
+
+- Path `.worktrees/ruflo-workers/run-mwuu88xi-da927f/spec_fixer2`；branch detached HEAD，base `abc12f50a8246bbece3f187636f697c9a536a235`；owner Codex builder，task 五項文件修訂；created date UNKNOWN（指派日2026-11-24），retired N/A。既有worktree，起始clean，未新增worktree。
+- State：DRAFT / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；僅三規格及必要knowledge的未stage patch，Human明令no-commit／push／merge。無研究程式、訓練或外部操作，未攜新資料artifact；凍結彙整沿用Current State，不新增檔案樹。
+- Dependencies：獨立複審與Human凍結／後續執行授權；patch未提交即尚無retained commit。Safe removal須patch已由Human保留／整合且確認無唯一產物、clean及明確授權；本輪不清理worktree。
+
+## 專案清單 skill_writer — 2026-11-24
+
+- Purpose/task／owner：Human／Codex builder，`job-run-mwuchypx-211f4f/skill_writer`，洩漏稽核與 Colab preflight 兩份 skill、共用指標及 knowledge 導航；沿用 `.worktrees/ruflo-workers/run-mwuchypx-211f4f/skill_writer`，detached branch、base/HEAD `8eff9fef3386d5b852b79f5c66d09a0893891122`。本輪接手2026-11-24，實際建立時間 UNKNOWN，retired N/A。起始 clean，僅文件 patch，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；不 commit／push／merge。
+- Authority／dependency：Human EXECUTE_APPROVED bounded task；清單連回既有 contracts／reports／tests／Human 單一需求檔，沒有新研究或 production authority，沒有 runtime observation。無外部 artifact 產生或執行中 Colab／Drive 依賴變更；候選須後續獨立 session／Human 驗收，不改既有研究 NO_GO。新增 skill 被既有 ignore 規則涵蓋，僅兩個指定檔案使用 intent-to-add 供 patch 檢閱，未暫存內容。
+- Safe-removal preconditions：先保存未提交六檔 patch、核對引用與完成 retirement review；目前 dirty 不可移除，既有其他 worktrees 不動。Runtime：WSL-native、`/usr/bin/python3` 3.12.3；文件 pytest 借既有 pilot09 venv 但不借其研究 evidence，CPU／CUDA_VISIBLE_DEVICES=''。MARKETMAMBA_DATA_ROOT unset；Data 為本 worktree 一般目錄、realpath 為同 worktree/Data，不代表 canonical formal data；未讀改其中資料。
+
+## P4a 第 13 次複審 schema／metadata builder — 2026-11-24
+
+- Purpose/task：Q5 完整巢狀 schema、marker 溢位／解析失敗重排練與 metadata symlink 防護；owner Human/Codex builder，job-run-mwtn0pir-48e95f。沿用 `.worktrees/ruflo-workers/run-mwtn0pir-48e95f/builder_p4a_gate3`，detached HEAD/base `40d621cc9ac586e45fff1e095f59465b388094a1`；created 2026-11-24（本輪接手，非宣稱新建），retired N/A。起始 clean；依 no-commit 指示保留本任務 dirty patch，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：Human EXECUTE_APPROVED bounded task；沿用既有 runner／tests／source-compat／requirements／工程報告與 knowledge，未建立新實作樹或 worktree。不改 frozen research／environment／budget、36-fit 採用與64-fit SHA；未動 rolling_seq_scores／portfolio_eval／Data／V6/models。無 GPU／網路／Colab／production／scheduler／additional agents／wakeup／recurring jobs／commit／push／merge／deploy。
+- Merge/artifact dependency：獨立複審與 Human 現場排練／acceptance 待完成；GENERATED 宣告綁定 working bytes，後續 deliver 重算；CPU logs／合成資料／in-memory mutations 在 `/tmp/p4-gate3-*`／pytest 獨立暫存目錄，完整輸出收入[工程報告](../../reports/v7_p4a_colab_engineering.md)。Safe-removal preconditions：先保存未提交 patch／必要證據、處理引用並完成 retirement review；目前 dirty 不可移除，其他 worktrees 不動。
+
+## P4a 正式前自動排練閘門 builder — 2026-11-24
+
+- Purpose/task：notebook 正式前 Q3 W120／W250 mamba2＋Q5 自動排練閘門、W≠60 前置檢查與來源相容證據；owner Human/Codex builder，job-run-mwtk8k4r-a80ee8。沿用 `.worktrees/ruflo-workers/run-mwtk8k4r-a80ee8/builder_p4a_gate`，detached HEAD/base `bf0114dad9dc2d9bef7502c21d6fd36737eb0458`，created 2026-11-24、retired N/A。起始 clean；依 no-commit 指示保留 dirty patch，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：Human EXECUTE_APPROVED bounded task；不改 frozen research／environment／budget、36 完成採用條件與64-fit queue。不改 rolling_seq_scores／portfolio_eval／正式 Data／V6/models；無 GPU／網路／Colab／production／scheduler／additional agents／wakeup／commit／push／merge／deploy。沿用既有 source／tests／docs／report／knowledge 容器，沒有新 worktree 或平行 artifact tree。
+- Merge/artifact dependency：獨立複審、Human 真實 CUDA／官方 mixer 排練及 acceptance 未完成；GENERATED 相容宣告由既有工具重產於原候選路徑。TEMPORARY CPU logs／合成 notebook／mutations 在 `/tmp/p4-gate-*`，完整輸出見[工程報告](../../reports/v7_p4a_colab_engineering.md)。Safe-removal preconditions：先保存未提交 patch／必要證據、處理引用並完成 retirement review；目前 dirty 不可移除，其他既有 worktrees 不動。
+
+## P4a Q3 事故 fixer／排練 builder — 2026-11-23
+
+- Purpose/task：尾端 NaN 列身分修補、真實資料 single-fit 排練入口、36 完成接續與來源相容宣告；owner Human/Codex builder，job-run-mwt8u5js-7f212c。沿用 `.worktrees/ruflo-workers/run-mwt8u5js-7f212c/fixer_p4a_q3`，detached HEAD/base `685f6ece1faa7ed39ff7ebff7056b2c4ad7eb4b2`，created 2026-11-23、retired N/A。起始 clean；依 no-commit 指示保留 dirty patch，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：Human EXECUTE_APPROVED bounded task；研究／queue／matrix／環境／預算契約與正式 completed gate 維持，新增本事故 36 完成採用檢查及 TEMPORARY 排練。不寫正式 Data／V6/models；無 GPU／網路／Colab／production／scheduler／additional agents／wakeup／commit／push／merge／deploy。沿用既有 implementation／tests／report／knowledge 容器，無新 worktree／artifact tree。
+- Merge/artifact dependency：獨立審查、Human 真實 CUDA 排練與 acceptance 未完成；GENERATED 宣告維持既有 `tasks/p4a-source-compat-20e6b54.json` 路徑，由工具重產綁定工作 bytes。CPU logs `/tmp/p4-q3-*`、合成資料與 rehearsal 目錄為 TEMPORARY，不是研究 evidence。詳見[工程報告](../../reports/v7_p4a_colab_engineering.md)。Safe-removal preconditions：先保存未提交 patch／必要證據、處理引用、完成 retirement review；目前 dirty 不可移除，既有其他 worktrees 不動。
+
+## P4a 來源相容升級 builder — 2026-11-22
+
+- Purpose/task：4e56e9d → HEAD 來源相容宣告、舊 lineage 接續與 CPU RED/GREEN；owner Human/Codex builder，job-run-mwrxutx3-d28fa4。沿用 `.worktrees/ruflo-workers/run-mwrxutx3-d28fa4/builder_p4a_upgrade`，detached HEAD/base `20e6b5408d9f9b13d56290a72a2dc313c35d1b94`，created 2026-11-22、retired N/A。起始 clean，依 no-commit 保留 dirty patch；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：Human 明確核准本次 bounded task；FROZEN P4a／OBSERVED runtime bytes 與原 ledger／checkpoint／completed-fit gate 不變。既有容器新增來源證據 helper 與 GENERATED 宣告，訓練與評估不複製；無 GPU／網路／Colab／additional agents／資料取得／正式 Data／V6/models／production／scheduler 操作；不 commit／push／merge／deploy。
+- Merge/artifact dependency：獨立審查及 Human acceptance；原 02_formal ZIP 與 budget 供 runtime lineage 驗證，實際 Drive 現況 UNVERIFIED。`tasks/p4a-source-compat-20e6b54.json` 為本輪產生的候選來源證據；TEMPORARY logs／合成 bundles 在 `/tmp/p4-upgrade-*` 與 pytest 暫存目錄，實際輸出見 [工程報告](../../reports/v7_p4a_colab_engineering.md)。Safe-removal preconditions：保存未提交 patch／必要證據、處理引用並完成 retirement review；目前 dirty 不可移除。
+
+## P4a 進度 builder — 2026-11-22
+
+- Purpose/task：後續 Colab 交付串流／時間進度快照／speed-test 獨立帳本及 CPU RED/GREEN；owner Human/Codex builder，job-run-mwrof3ay-8d0c43。沿用 `.worktrees/ruflo-workers/run-mwrof3ay-8d0c43/builder_p4a_progress`，detached HEAD/base `f6a173eab03332bc3c50d78885a1d865366d2518`；created2026-11-22、retired N/A，起始clean，依 no-commit 保留dirty patch。UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：Human 持續需求及既有 FROZEN P4a／OBSERVED runtime 契約；只新增觀測與模式帳本路由，研究／production authority、runtime observed_at 不變。沿用既有 implementation／tests／docs／reports／knowledge 容器，不新建平行流程或 worktree；無GPU／網路／Colab／additional agents／commit／push／merge／deploy／正式Data／模型／scheduler。
+- Merge/artifact dependency：獨立審查與 Human acceptance；後續交付重新綁 source identity，正在跑的原始02_formal不可換版。CPU logs `/tmp/p4-progress-*.log`、合成pytest artifacts與 `/tmp/p4-progress-notebook.ipynb` 是 TEMPORARY／ENGINEERING_ONLY，詳見[工程報告](../../reports/v7_p4a_colab_engineering.md)。Safe-removal preconditions：先保存未提交patch與必要證據、處理引用並完成retirement review；目前dirty不可移除。
+
+## P4a 三項 REQUIRED fixer — 2026-11-22
+
+- Purpose/task：獨立複審三項 REQUIRED：A/B 列支援、C 交集後排名、completed-fit 終止／配方／history驗證；owner Human/Codex builder，job-run-mwric0jj-32d745。沿用 `.worktrees/ruflo-workers/run-mwric0jj-32d745/fixer_p4a_full`，detached HEAD/base `d82d0209cba6686c10fc1a01c78172446a6796fa`；created2026-11-22、retired N/A，起始clean，依 no-commit 保留dirty patch。UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：既有 FROZEN P4a contract、OBSERVED runtime與CPU合成tests；研究契約、P3 adapter、portfolio engine、正式Data、V6/models、production、scheduler不改。無GPU／網路／Colab／additional agents／commit／push／merge／deploy。
+- Merge/artifact dependency：獨立複審與Human acceptance，後續交付須重新綁定source identity；TEMPORARY證據在 `/tmp/p4-required-*` 與pytest隔離目錄，不是研究artifact。Runtime與實際輸出見[工程報告](../../reports/v7_p4a_colab_engineering.md)。Safe-removal preconditions：保存未提交patch及必要證據、處理引用並完成retirement review；目前dirty不可移除。
+
+## P4a 完整固定佇列 builder — 2026-11-22
+
+- Purpose/task：Human核准一次完成Drive資料外置、epoch接續、固定64fits/Q5、P4 evaluator與兩檔交付；owner Human/Codex builder，job-run-mwrgy396-cf1213。沿用 `.worktrees/ruflo-workers/run-mwrgy396-cf1213/builder_p4a_full`；detached branch/HEAD/base `f333421fafdcb02f716b16376ff65717021edfa4`，created2026-11-22、retired N/A。起始clean，依no-commit指示保留dirty patch，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：研究語義為 [FROZEN P4a contract](../../tasks/p4a-colab-contract-20261121.json) 與既有OBSERVED環境契約；不改P3/protected Data/V6 models/production/scheduler authority。無GPU/網路/Colab、無額外agents、無commit/push/merge/deploy。
+- Merge/artifact dependency：獨立審查、Human真實資料上傳／deliver與Colab現場驗證仍待；TEMPORARY logs `/tmp/p4-*.log`，合成artifacts在pytest隔離目錄；CPU環境與實際測試見[工程報告](../../reports/v7_p4a_colab_engineering.md)。Safe-removal preconditions：先保存未提交patch與必要evidence，處理引用並完成retirement review；目前dirty不可移除。
+
+## P4a Drive 分次交付 builder — 2026-11-22
+
+- Purpose/task：既有deliver／notebook的Drive路徑、共用budget、wheel回退、ZIP大小／identity預檢及CPU RED/GREEN；owner Human/Codex builder，job-run-mwqscvk1-a3db0f。沿用 `.worktrees/ruflo-workers/run-mwqscvk1-a3db0f/builder_p4a_drive`，detached base/HEAD `df78d6cb3bb706f6f4d58b94310c3d352aab8385`；created2026-11-22，retired N/A，起始clean；依no-commit指示保留dirty patch。UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：P4 DRAFT機器契約、既有Human OBSERVED runtime契約與本輪CPU合成tests；無新GPU／Colab／研究／production authority。沿用research_lab、docs、reports及knowledge容器；不新建implementation／artifact tree或worktree。無protected source、formal Data、V6/models、scheduler變更。
+- Merge/artifact dependency：獨立審查、Human預算／正式契約凍結及另行授權現場Colab；TEMPORARY logs為 `/tmp/p4-drive-*`、合成zip／notebook／README在pytest隔離目錄，依賴既有離線 `/tmp/p4-notebook-deps`，無網路／未改venv。Safe-removal preconditions：先保存未提交patch與必要證據、處理引用並完成retirement review，目前dirty不可移除；不commit/push/merge/deploy。
+
+## P4a 兩檔交付 builder — 2026-11-22
+
+- Purpose/task：擴充既有bundle產生器為ZIP＋notebook、X.npy去重、安全bootstrap／cp313自檢與CPU反證；owner Human/Codex builder。沿用 `.worktrees/ruflo-workers/run-mwqr9yiu-8c464e/builder_p4a_delivery`，detached HEAD/base `74795a4a56f25585000d26d281e305381de6230a`；created2026-11-22，retired N/A，起始clean，依明確no-commit指示保留dirty patch。UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：DRAFT P4研究machine contract、既有Human OBSERVED Colab runtime契約與本輪CPU合成tests；無新GPU／Colab／production authority。沿用research_lab、docs、reports與knowledge容器，既有pack可擴充，未建立平行implementation／artifact tree／worktree；沒有改動protected source、V6/models或formal Data。
+- Merge/artifact dependency：獨立審查、Human研究凍結及另行授權Colab ZIP／編譯／Drive現場驗證；本輪TEMPORARY logs、synthetic ZIP／notebook在 `/tmp/p4-delivery-*` 與pytest隔離目錄。nbformat及相依套件從本機既有Anaconda／pip cache複製到 `/tmp/p4-notebook-deps`，無網路／未改任何venv。Safe-removal preconditions：先保存未提交patch與必要證據、處理引用並完成retirement review，目前dirty不可移除。不commit/push/merge/deploy。
+
+## P4a Colab 操作修訂 builder — 2026-11-21
+
+- Purpose/task：可選外部 SHA、Drive wheel-dir、獨立 TBD Colab runtime 契約與 speed mismatch 記錄；owner Human/Codex builder。沿用既有 `.worktrees/ruflo-workers/run-mwqi30jf-aa0d7f/builder_p4a_colab_fix`，detached HEAD/base `36aa27da6e26c1877332c9cdea927e6409c3d105`；created2026-11-21，retired N/A，起始 clean，現在依明確 no-commit 指示保留 dirty patch。UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。
+- Authority：DRAFT P4 machine contract／candidate runtime contract（TBD）／CPU tests；沒有 GPU／Colab／production authority。未新建 worktree、未修改 P3 gate、正式 Data 或 V6/models。
+- Merge/artifact dependency：獨立審查、Human pip list／runtime 自檢、研究凍結與另行授權現場驗證；本輪 TEMPORARY logs／合成 artifacts 在 `/tmp/p4-colab-fix-*`。Safe-removal preconditions：先保存未提交 patch／必要證據、處理引用並完成 retirement review，目前 dirty 不可移除。不 commit/push/merge/deploy。
+
+## P4a Colab builder — 2026-11-21
+
+- Existing path `.worktrees/ruflo-workers/run-mwqd0vuy-7d9826/builder_p4a`；detached HEAD/base `e4f21c3747124f4c6cc46a873eae891697910067`；owner Human/Codex builder；task P4 bundle／Colab executor／GRU／CPU tests／DRAFT規格；created2026-11-21，retired N/A。UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；原候選已提交於 `8cb61c4`；本輪不 commit/push/merge/GPU/Colab/network/agents。
+- Reuse既有research_lab、tasks、docs/operations、environments與knowledge結構；新增P4模組原因在[草案](../../tasks/spec-p4a-colab-20261121.md)。沒有新增worktree／top-level artifact tree；驗證logs及合成bundle在`/tmp`，不修改P3既有結果。Authority：DRAFT候選machine contract／CPU tests，無研究結果。
+- Merge/artifact dependency：獨立審查、Human／Claude凍結與GPU／wheel／Drive現場驗證；safe removal須先保存未提交patch及必要證據、處理引用並明確retirement review，候選 `8cb61c4` 與第一輪修補 `05cb840` 已保存；第二輪修補已提交為 `a76e98d`，仍不可直接移除。
+
+
+- Review fixer：既有 `.worktrees/ruflo-workers/run-mwqe7o12-d33ef8/fixer_p4a`，created2026-11-21，detached base/HEAD `8cb61c48b2b302338600a91b3ad59dc350d09a6c`，owner Human/Codex，task 審查 REQUIRED／MINOR 修補。起始 clean，第一輪 patch 已保存為 `05cb840`；retired N/A；authority 仍 DRAFT / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。Merge/artifact dependency 為獨立審查、CPU RED/GREEN／mutation logs 及後續 Human 決策；safe removal 需保存 patch／證據、確認引用與 retirement review。沒有新建 worktree。
+
+- Second review fixer：沿用 `.worktrees/ruflo-workers/run-mwqew35j-886363/fixer2_p4a`；detached base/HEAD `05cb840b5f4309844794d30bd4762abbcde49a13`；owner Human/Codex builder，created2026-11-21，retired N/A。Task：第二輪 REQUIRED／MINOR bounded 修補；起始 clean，依 no-commit 保留第二輪 dirty patch，後續獨立 commit 尚無 hash。UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。Authority：DRAFT candidate／CPU tests；merge/artifact dependency：獨立複審、RED/GREEN／mutation logs、Human 研究與現場環境決策。Safe removal：先保存 patch／必要證據、處理引用及 retirement review；不得直接移除。未新建 worktree。
 
 ## P3 修訂3 fixer — 2026-11-20
 
@@ -688,3 +984,10 @@ Prior19trees preserved fixed purposes; no equivalent current window exists.
 Dependencies: Git pinned metadata, existing recovery venv read-only, original
 matrix unavailable. No data mount. Safe removal requires preserved clean commits,
 no unique consumers/artifacts, resolved dependencies and separate retirement approval.
+## F3c bounded reference builder — 2026-11-29
+
+- Purpose/owner/task：Human `EXECUTE_APPROVED`／Codex builder／每日參考線來源政策、paper、公開資料契約；不開其他agent。
+- Path：`.worktrees/ruflo-workers/run-mx0ulspf-5054f4/builder_live_f3c`；branch detached HEAD；base `8788f83701606ed158e3f50921356f13ef52110a`；created 2026-11-29；retired N/A。
+- State/authority：初始clean，交接保留未提交變更；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，只carry參考工程候選，無production或strict執行authority。
+- Dependencies：本worktree `.artifacts/live-reference/f3c-20261129-builder/` 私有GENERATED診斷／帳本；主checkout `.artifacts/live-reference/publish/` 白名單資料包；目前缺F3b可驗證模型／矩陣／acceptance identities，真CLI STOP。
+- Merge/artifact dependency：由協調者保留patch與manifest、獨立審查後另行處理；本工作包禁止commit／push／merge。安全移除前需保存全部變更與唯一產物、解決路徑依賴並確認無遺失；此次不移除任何worktree。

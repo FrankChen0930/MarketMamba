@@ -177,3 +177,7 @@ research contracts, formal data, production and StrictSTOP boundaries are unchan
 ## Ruflo development collaboration — 2026-11-19
 
 Human-approved development-only integration reuses official Claude/Codex CLI workers and DualModeOrchestrator. The [project adapter](../../tools/project_agents/runtime.mjs), [contract](../../tools/project_agents/integration-contract.json) and [operator guide](../../docs/operations/ruflo.md) cover bounded explicit background jobs, process-group cancellation, retained isolated worktrees and durable non-authoritative memory. This is separate from Phase A operational ledger and production schedulers; no trading/research readiness or source authority changes. UNMERGED / NOT_DEPLOYED; no automatic retry or periodic tasks.
+
+## DataFetch 部分日修補候選 — 2026-12-01
+
+[工程報告](../../reports/fetcher_partial_day_20261201.md)：主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的部分日候選經 schema 修訂，margin／daytrade／generic 六來源依既有 Arrow schema（含欄位順序、型別、Date/date、metadata）驗新日後寫回，舊列不經 pandas round-trip；字串日用 YYYY-MM-DD，無損轉換失敗 WARNING 跳過該日，成功日整日替換。124 項相關測試通過，含兩種日期型別、保留列逐值／IPC bytes、跨日隔離及六份正式 schema 模板；正式 parquet 僅讀 schema、不讀資料列。patch 仍基於正式 main@8b82a68 的 Human dirty working-tree bytes；正式 apply --check 與隔離重建通過。未 apply、回填 Data、取得資料、啟動 DataFetch／GPU、改排程或提交；三個正式 Human 修改保留。最近5個已有日／前20日中位數80%仍是啟發式，未驗證 source PIT、完整 universe 或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；下一步為獨立審查／Human acceptance，production authority 與外部 runtime observation 不變。

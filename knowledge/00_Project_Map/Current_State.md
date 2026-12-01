@@ -1,8 +1,640 @@
+## 參考線前端頁候選 — 2026-12-01
+
+[工程報告](../../reports/frontend_reference_page_20261201.md)：指派 `builder_frontend_reference` detached worktree（base `b640b2f`）新增 `/reference`，首頁主要入口／主導覽連入，V6.2／V6.1／Conviction 保留並明示最後資料 2026-08-24。僅讀公開 `live-results/data/reference` schema v2，狀態先行、欄式排名前50／展開全部、NAV／基準／持股／交易與 policy；BLOCKED 與最新成功日分開，日曆身份匹配才判定 >3 已收盤交易日過期。參考線非 PIT 認證、模擬非可執行，不推定公開網站已更新。16 組離線檢查與4個既有前端測試檔通過，build 通過，lint 與 HEAD 同為58 errors／3 warnings、無新增；本機預覽 `/reference` HTTP 200，未完成瀏覽器互動驗證（Chromium缺系統函式庫）。日曆2026／2027僅有官方休市，公開資料未含臨時休市／observed補班日；跨檔無原子版本身份。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未commit／push／merge／部署／改後端／Data／排程／模型／GPU，production authority與runtime observation不變。Next：獨立審查與Human acceptance後另行決定整合／部署。
+
+## DataFetch 部分日修補候選 — 2026-12-01
+
+[工程報告](../../reports/fetcher_partial_day_20261201.md)：主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的部分日候選經 schema 修訂，margin／daytrade／generic 六來源依既有 Arrow schema（含欄位順序、型別、Date/date、metadata）驗新日後寫回，舊列不經 pandas round-trip；字串日用 YYYY-MM-DD，無損轉換失敗 WARNING 跳過該日，成功日整日替換。124 項相關測試通過，含兩種日期型別、保留列逐值／IPC bytes、跨日隔離及六份正式 schema 模板；正式 parquet 僅讀 schema、不讀資料列。patch 仍基於正式 main@8b82a68 的 Human dirty working-tree bytes；正式 apply --check 與隔離重建通過。未 apply、回填 Data、取得資料、啟動 DataFetch／GPU、改排程或提交；三個正式 Human 修改保留。最近5個已有日／前20日中位數80%仍是啟發式，未驗證 source PIT、完整 universe 或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；下一步為獨立審查／Human acceptance，production authority 與外部 runtime observation 不變。
+## 參考線增量重建候選 — 2026-12-01
+
+[工程報告](../../reports/live_reference_incremental_20261201.md)與[nightly 補充](../../docs/operations/live-reference-nightly.md)記 bounded CPU patch：逐股舊來源列精確比較；價格／市值等歷史修訂整股失效，全域歷史修訂全量。COMPLETE prefix 重用保留完整相交價格區段；原 quarantine／PIT／B190 數值口徑不變，來源競態在 axes／seal 前 STOP，plan／partition／payload／matrix seal 綁身份。凍結 cohort／模型／threshold 不變。
+
+100 項相關 tests 通過。指定 `inference-data-83fe04ed92d690621611` 於 2026-12-01 01:10:29+08:00 首次觀測 COMPLETE 後才讀；4 股 20,780 列全 48／190 欄位元差異 0，native plan／resume 通過；真實 F3d→新 vintage 的 holdings／macro 歷史修訂 full 4、差異 0。指定基底 32 股 150,274 列 raw48 差異 0，batch 23.564 秒；4 股實際 matrix seal 18 檔／20,780×190 差異 0，714 個 label NaN 保留，拒絕 incomplete replay，重驗 seal 不變。主 checkout證據 `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-dev-20261201/` 以 final_checks／audits／hashes 優先。
+
+raw replay 單批推估約 359 秒不含其他 stage，也不是全市場 ≤15 分鐘實測；4 股 B190 是共同抽樣 universe，不能宣稱 full-cohort aggregates／strict PIT／trading 已驗。Next：獨立審查與 Human acceptance，完整 nightly timing 另行授權觀測。
+
+沿用 detached `builder_live_incremental@8175b1e`；Human no-commit／push／merge／GPU／資料取得／production／排程／deploy／agents，保留九檔 dirty patch及主 checkout handoff.patch。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；沒有操作既有 current 流程或刷新 Scheduler observation。此段只補 branch-local 工程狀態，model／production authority 不變。
+
+## P4e 決定 — 2026-11-30
+
+Human 選「1＋3」，見 [決定](../../tasks/decision-p4e-closure-forward-20261130.md)：
+- **歷史研究結案**：參考線維持 B190 單模型。
+- **整合排名 H-E2F 補登前瞻第二層**：排在最後，Holm m 由 5 改為 6。
+
+尚待後續授權：GRU 前瞻 origin 的 2 個 fit（需 GPU），以及每晚 GPU 推論與封存的接線。下次 Colab 交付須補上自動打包並下載結果 zip。
+
+## P4e 24-fit 歷史評估完成候選 — 2026-11-30
+
+[結果報告](../../reports/p4e_results_20261130.md)：Human下載的兩包formal ZIP安全合併，398檔／2,631,493,280 bytes；24 fits、全部objects、contract `97a59fb0…`、matrix `73d2682d…`、queue、交付bundle `59665605…`及source bytes驗證通過。CPU驗24組latest/previous/best lineage，published BEST權重與best checkpoint相同。私有來源及評估／獨立audit全在主checkout `/home/frank/projects/MarketMamba/.artifacts/p4e/results-20261130/`，未讀blind、未重訓。
+
+GRU兩seed IC20為0.135467764／0.143061128，低於B190的0.162916031／0.151981030。H-E1差−0.027448268／−0.008919902；H-E2差+0.001638468／+0.008083281，CI分別[−0.004685162,0.007478356]／[−0.000143214,0.015558741]，Holm p 0.590409590／0.091908092；兩期間均未達凍結門檻，整合候選false。獨立從scores／labels重算兩差值，最大期間平均誤差3.13e−17、每日完全一致。模型排名相關均值0.597461／0.659541；封存T4遙測跨度9.277小時、最高80°C，非本輪外部runtime觀測。
+
+Next：獨立審查／Human acceptance後依凍結規格建議結案，不進參考線第二階段；GRU獨立顯示另案。notebook未自動zip＋download違反Human交付契約，報告提出修正建議但本輪不實作。列出114份舊epoch checkpoint共1,470,093,960 bytes僅供後續清理審查，未刪任何檔案；latest/previous/best與正式證據保留。35項P4e測試通過，不改評估器、門檻、凍結規格或production authority。`EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；本節supersede下方「24 fits／新研究IC尚未執行」的目前狀態，工程歷史證據不改。沿用指派detached `builder_p4e_eval@1b4de5c`，Human no-commit／push／merge，保留文件dirty patch，不刷新observed_at。
+
+## P4e F-53 完整矩陣與 Colab 工程候選 — 2026-11-30（工程歷史）
+
+[協調者裁定](../../tasks/decision-p4e-freeze-20261130.md)解除先前把常數 gate 套至基礎48欄的誤用；[machine contract](../../tasks/p4e-contract-20261130.json) SHA `97a59fb0…`：基礎48完全重用 `tools/p4d.rankgauss`（前36逐session rank-gauss、macro36:48歸零）；僅營收5欄 fit-only median/mean/std，單欄常數設零並報告，五欄全常數才STOP。不改凍結spec或研究門檻。
+
+[工程報告](../../reports/p4e_engineering_20261130.md)記12折complete matrix identity `73d2682d…`：81檔／2,904,135,040 bytes、4,294,004推論鍵及原h20 labels-mask一致，十二折無營收常數欄。主checkout `.artifacts/p4e/matrix-coordinator-20261130/manifest.json` 為GENERATED工程矩陣；先前STOP artifacts保留，不升格舊診斷。全frozen輸入未來擾動2,616,992個W60／33,288,138,240 bytes一致；另三股真實價格快照price-only重播1,656個W60一致。兩者都不認證完整來源PIT／universe／公司行動。
+
+真矩陣2015/seed17 CPU小子集已驗train→fsynced checkpoint→SIGKILL→新程序續跑→scores→無IC支援評估／發布；最終來源證據在 `.artifacts/p4e/REHEARSAL-cpu-delivery-20261130/`。交付候選指定 `/home/frank/projects/MarketMamba/deliveries/P4e-Colab-20261130/`（一zip含矩陣、一ipynb、兩行README）；notebook來源固定至解壓目錄，交付原格首次／續跑兩次本機CPU模擬通過（Drive／CUDA／formal dispatch為明確替身，未啟動formal）。14份P4d d256 T4非績效計時推估24 fits純訓練6.84–7.77小時，含餘裕規劃8.6–15.5小時，非上界。
+
+Next：獨立審查及Human現場Colab gate／acceptance；現場GPU、Drive持久性、完整推論與跨版來源相容仍UNVERIFIED／未認證。未執行正式24 fits／新研究IC／報酬，不讀blind，不改Data／V6/models／production／排程，不用GPU／網路／其他agent。`ENGINEERING_ONLY / EXPOSED_DESCRIPTIVE_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。沿既有detached `builder_p4e_impl2@9396f64`；Human no-commit指示保留dirty patch，非Human acceptance，不刷新外部observed_at。
+
+## P4d stage1 CPU評估完成、完整家族仍DEFERRED — 2026-11-30
+
+[CPU評估報告](../../reports/p4d_stage1_results_20261130.md)：原140 fits完整性重驗通過；核准sidecar與原manifest除新增source_provenance外完全一致，兩價格檔size/SHA通過。sidecar為協調者2026-11-30事後補登，非原凍結時已有來源證據；不改原manifest。固定GRU K2在2021–2023池日淨報酬差 -2.3090 bp/day（CI [-5.5387, 0.2560]、raw p 0.118881119）；CI下界未>0。GRU加寬改善IC但六容量集成格舊池與六折池仍低於C0+，B種子曲線非單調；D／Mamba2／N12 deferred，完整Holm m=2不判定，不把固定配方冒充tuning勝者。IC逐日／池平均及主要組合格NAV重算誤差≤1e-9，詳報告與私有machine artifacts。2026僅部分年度；已曝光歷史／E2 RESEARCH_ONLY／UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；builder完成非Human acceptance。所有私有輸出在 `/home/frank/projects/MarketMamba/.artifacts/p4d/results-20261130/`；不公開逐日IC／scores。
+
+先前來源欄位缺失造成的本次評估STOP已由Human指定sidecar解除；還原價被標raw、金額代理、survivor bias、publication／strict PIT／universe／execution限制保留，不能提升trading readiness。不建議以GRU勝出為由直接前瞻或啟動參考線第二階段；Next：獨立審查與Human決定是否另案，未授新增訓練／資料取得。832份.pt僅可重建副本候選，本輪不刪。沒有正式Data／V6/models／production／scheduler／machine authority變更，沒有外部observed_at刷新；無commit／push／merge／deploy。
+
+## F4 公開 v2 與夜間編排 — 2026-11-29
+
+[F4報告](../../reports/live_reference_f4_20261129.md)新增[夜間操作](../../docs/operations/live-reference-nightly.md)及[公開schema v2](../../docs/operations/live-reference-data-contract.md)：每日檔頭＋六欄等長陣列，percentile四位小數精度，latest另含可交易top30；公開v1不相容，私有daily與v1投影介面保留。每日超過150,000 bytes即STOP，不截斷股票池。BLOCKED保留空每日欄式陣列、status帶受限原因碼，latest仍指最後成功日，不能代替當日成功。
+
+bash採全流程flock、run auto補算→paper→staging生成／驗證→release；專用live-results orphan分支僅允公開包歷史，無變更不commit，push失敗留commit且下次無變更仍重試。dry-run不建正式worktree、不commit／push；no-push只作本機commit。Windows包裝參考PIT ledger，要求DataFetch最近6小時成功，否則SKIP；事件／08:00／登入與失敗重試僅為文件建議，**未註冊、未啟用、未觀測Windows實機**，不刷新scheduler observed_at。僅這次本機CPU實跑獲准，未來push／排程仍由協調者另行處理。
+
+實跑沿用F3d私有root及模型suffix dc7a22309c90；20日訊號皆late、auto補算count0，paper仍PENDING_OPEN／11-30。隔離包位於 `/home/frank/projects/MarketMamba/.artifacts/live-reference/f4-20261129-builder/publish/`，25 JSON；每日61,479～61,839 bytes，11/27 rows1,687、tradable1,000、top30=30。log位於 `/home/frank/projects/MarketMamba/.artifacts/live-reference/nightly.log`。沒有改共用publish或模型pointer、正式Data、凍結研究、前瞻與production authority。`REFERENCE_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；builder完成不等於Human acceptance，下一步是協調者獨立審查、整合後Windows dry-run與另行核准發布。
+
+## F3d 參考線重建與每日鏈實跑完成 — 2026-11-29
+
+[F3d實跑](../../reports/live_reference_f3c_20261129.md)以既有程式重建缺失F3b產物，沒有改程式／配方。新GENERATED root固定為主checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/f3d-20261129-builder/`，矩陣在`rebuild/`、六模型在`models/`、root pointer僅供本次參考線；不覆寫舊F3共用pointer或凍結bundle。工作樹`builder_live_f3d` detached `3b9e696b101705cb8d14f0893fea3d77cb9d0b1f`，依禁令不commit／push，交接保留4個文件dirty；產物不在worktree `.artifacts`，不可隨worktree刪除。
+
+凍結日曆7,922曆日／5,334 sessions差異0；B190 **7,519,990×190**；六模型各500,000 samples／200 trees，新suffix **dc7a22309c90**。驗收(a)38,439×190 bitwise0、獨立raw21日差0；(b)共同153日OOT IC差 **+0.005276950561247245**，與F3b一致；(c)最新11/27 W60 **1,687**、三seed finite、native roundtrip0。469個檔案identity驗證PASS，相關測試111 passed／80個既有warnings。
+
+**每日鏈20日全OK**：11/2～11/27全部late，第二次CLI count0，除執行log外新增／改寫0。11/27 raw1,941、同cohort有效matrix1,910、W60排名1,687、其中代理可交易**1,000**，不同於F3c全來源母體1,037。paper截至11/29為`PENDING_OPEN`、待11/30首次開盤，start_date=null，NAV／持股／成交皆0筆；不可回填歷史成交。指定主checkout`publish/`公開包25 JSON驗schema／私有欄位路徑通過，沒有發布。
+
+本段取代下方F3c「依賴缺失而STOP」的當前狀態，舊觀察保留歷史。`REFERENCE_ONLY_CURRENT_VINTAGE_NOT_PIT_CERTIFIED / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；工程完成不是Human acceptance。strict PIT／publication／lifecycle／逐列還原價與execution限制不變；未啟動GPU、網路、資料取得、排程、production或未來工作。下一步為協調者核對新root、獨立審查及Human驗收；11/30實際開盤與建倉仍待觀測。核心及每日等階段合計55分35.31秒，磁碟127→119GB，未觸發60GB停止門檻。
+
+## F3c 參考線工程政策已接線；實跑依賴 STOP — 2026-11-29（歷史，已由F3d補證）
+
+[決定檔最後的參考線工程政策](../../tasks/decision-live-reference-20261128.md)取代以下 F3b 過嚴的逐股來源 gate／未知下一 session 處置，**只限參考線**。本輪 [F3c 報告](../../reports/live_reference_f3c_20261129.md)、[每日入口](../../tools/live_reference.py)、[paper](../../tools/live_reference_paper.py)、[公開包](../../tools/live_reference_publish.py)及[資料契約](../../docs/operations/live-reference-data-contract.md)實作來源全體 80%／20 日中位數、原 helper 缺列、公開 data_gaps、官方 2026／2027 休市、還原價×量代理與不可回填的開盤模擬；不修改前瞻 strict gate、正式 Data 或 production。
+
+**工程與實跑分開：20 日來源診斷全 PASS，但成功訊號仍為 0。** 實際可得模型 pointer 為舊 F3 `engineering_validation=BLOCKED`，F3b 報告所列工作樹／`911af063f990` 模型產物不在可得檔案系統；不得憑 prose 升格。真 CLI 兩次均 exit2、停 11/2，第二次新增與改寫檔案均 0；paper 為 `BLOCKED_NO_SIGNALS`、無 NAV／持股／成交，不能聲稱已有 11/30 pending order。11/27 來源全集有價1,941檔、代理可交易1,037檔，並非 W60 排名池股數。週末後第一個預期開盤為11/30，合成測試已驗遲到不回填。
+
+本輪 worktree `builder_live_f3c`，detached `8788f83701606ed158e3f50921356f13ef52110a`；初始 clean，依明示禁令不 commit／push，保留 dirty patch。私有 GENERATED 產物位於本 worktree `.artifacts/live-reference/f3c-20261129-builder/`；公開包只寫主 checkout `.artifacts/live-reference/publish/`，沒有發布。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。下一步由協調者恢復並逐檔驗證 F3b pointer／matrix／weights／acceptance identities 後重跑，不放寬工程模型 COMPLETE gate，不在此重訓。
+
+F3c最終79項新增／相關測試通過（80個既有pandas警告）；6個公開JSON通過schema／欄位與路徑檢查，14/14必要來源snapshot hash符合既有manifest。Knowledge health exit0／WARNING，無structural FAIL；不將警告或工程完成升格為每日成功驗收。
+
+## F3b 日曆／模型通過、每日鏈STOP — 2026-11-29
+
+Human 已核准以當日價格股票數 ≥ 前20個 accepted sessions 中位數50%決定參考線日曆；TWII有值另記，不以weekday或單日特例排除。[F3b](../../reports/live_reference_f3_20261129.md)與[日曆實作](../../tools/live_reference_calendar.py)已驗凍結2005-01-03～2026-09-11的7,922曆日／5,334 sessions **0差異**，全史只隔離9/20的5276／5878兩列，保留23個週末交易日。來源不刪列、不改正式Data／凍結bundle。新矩陣 **7,519,990×190**、六模型各500,000 samples／200 trees完成；(a)38,439×190 bitwise0、(b)共同153日IC差+0.0052769506、(c)最新11/27 **1,687 W60合格**三seed finite、native round-trip差0。
+
+**每日鏈仍STOP**：真CLI兩次均在最早11/2因四類來源缺股票鍵而exit2；第二次新增BLOCKED封存，未通過無新產出驗收。獨立namespace實跑11/27亦缺inst29／margin24／securities90／daytrade122檔（聯集147）及NEXT_EXCHANGE_SESSION_UNKNOWN。兩namespace皆無state／latest，沒有成功排名／虛擬交易；20日診斷四來源均有缺列，金額缺證故交易篩選通過0，late=null／未執行不能說成成功遲到補跑。下一步需正向來源／absence語義與qualified下一session證據；本輪不縮universe、不補零、不放寬gate。
+
+本輪工作樹 `builder_live_f3b`、detached `95ae673`，產物在該工作樹 `.artifacts/live-reference/f3b-20261129-builder/` 與獨立models／daily／public；`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不commit／push。舊F3六identity在新supersession紀錄標SUPERSEDED、原產物保留；只取代參考候選lineage，不取代第三步或production authority。53項相關測試通過，不等於每日OK或Human acceptance；需保存dirty patch／私有產物，不直接移除工作樹。
+
+## F3 現行資料參考線候選 — 2026-11-29（SUPERSEDED候選／歷史）
+
+[F3 報告](../../reports/live_reference_f3_20261129.md)、[CPU 重建／固定訓練工具](../../tools/live_reference_train.py)、[每日 CLI](../../tools/live_reference.py)與[測試](../../tests/test_live_reference.py)屬本次有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。依[11/29 Human 補充決定](../../tasks/decision-live-reference-20261128.md)，參考模型改用現行資料重訓，推論目標為 DataFetch 後每晚；本輪沒有啟用或更動排程、production 或前瞻 origin 模型。
+
+gate已改為原macro helper後取lagus前一observed session；週頻驗原ffill。完整byte oracle 7,423,927×48 SHA相同；61批重播得到 **7,519,992×190**，六固定模型各500,000樣本／200trees。獨立近21日raw與近20日 **38,439×190 bitwise差異0**；OOT共同153日IC新0.1044329865、原B0.0991560359，差+0.0052769506，未超過0.02。
+
+**整體BLOCKED，F3(c)及每日OK驗收未通過**：原價格9/20（週日）只有5276／5878兩列，法人與融資融券0列；該observed session使最新11/27的1,910有效cohort列全部W60不合格。未刪日、放寬60日或改正式Data。私有1,910列finite分數只作不合格診斷，未公開；真CLI exit2、無成功state／latest。需合格正向日曆與來源修復後，以新identity重建。模型／報告完成不是Human acceptance。
+
+來源的逐列還原價、receipt／PIT／交易所 lifecycle／下一交易日資格未因此獲證；目前 processed 價格不含實際金額，tradable 缺證據為 false。新 vintage 需完整 CPU 特徵刷新，partial 不可推論。每日 atomics、補跑、公開 allowlist 與 late 使用獨立 tests；builder 完成不是 Human acceptance。私有產物沿用主 checkout `.artifacts/live-reference/f3-20261129-builder/` 及指定 models／daily／public，無 commit／push；交接須保存 dirty patch。
+
+## F2 每日參考特徵接線候選 — 2026-11-28
+
+[報告](../../reports/live_reference_f2_20261128.md)、[adapter](../../tools/live_reference_features.py)、[CPU 驗證 driver](../../tools/live_reference_f2_audit.py)及[新增測試](../../tests/test_live_reference_features.py)為指派 `builder_live_f2`、detached `4eb2f9f` 的有界候選，`RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不 commit／push。私有產物在主 checkout `.artifacts/live-reference/f2-20261128-builder/`，不讀 blind、不訓練／使用 GPU、不改 Data／排程／正式權重。
+
+數值接線補證：原 prepared 的指定 30 日 56,203×48 與 unlagged E5 逐值 0 差異；七欄 `SPX_Return/VIX/TNX/Gold_Return/Oil_Return/USD_TWD/Fear_Greed` 前 observed session 的既有 lagus 轉換重建 7,423,927×48 後，完整檔案 SHA 精確等於第三步 shared X。前次 T1/T2 的 raw／prepared 同日解讀不能直接套到實際已 lagus 的 shared；舊稽核報告保留，原 lagus 程式 provenance 未恢復、strict PIT／execution STOP 不變。
+
+現行 DataFetch raw 全欄重播在 120 分鐘上限內僅完成 49/61 區塊；固定前 1,408/1,952 檔的 30 日 190 欄／三 seed 比較為 PARTIAL，全部股票的市場價格聚合支援另已從 raw 重算。沒有全宇宙 complete pointer，不能宣稱服務一致。最新存量 2026-11-27 有 1,941 檔價格，macro 六欄當日缺值，adapter BLOCKED／0 列；合格 calendar／universe／receipt／TEJ 日更仍未知。磁碟觀測不刷新 scheduler observation；production authority／前瞻家族不變。Next：由協調者依 manifest 接續剩餘全宇宙重播與固定 0.99 Spearman gate，再由協調者獨立複核與 Human acceptance。
+
+F2 固定子集合 30 日 41,450×190：168 欄相同、22 欄不同；同 fold2026 三 seed 每日 Spearman 最低 0.910294／平均 0.963798，未達固定 0.99。原 shared 重建 B190 對 eval 0 差異、原 2026 分數重現差 0；現行來源漂移仍待完整 universe／vintage 追查，NOT_ACCEPTED。
+
+## 第三步已曝光歷史洩漏稽核 — 2026-11-28
+
+36/36 CPU fits：audit A190→scalefree191 的平均IC早期0.162916→0.155880（下降0.007036，MINOR），後期0.151981→0.154725（下降−0.002744，NOT_MATERIAL）；未達任一期間下降0.02的material門檻，不能把高IC主要歸因這15個價格量綱欄。T2現存來源子建構15/15、0差異，但14/20 raw source及helper hash與舊prepared不同，原shared完整重播仍未證實。T5十次洗牌均接近0。T6主情境淨年化14.36%／21.65%、同宇宙超額9.65%／10.59%，只覆蓋至2026-05-22；−100%敏感度淨年化9.73%／18.91%。這些數字仍受T1來源與T4存活者偏差限制，不能解除strict PIT／execution STOP或更動前瞻家族。
+
+[稽核報告](../../reports/leak_audit_20261128.md)、[執行工具](../../tools/leak_audit_run.py)、[純函式](../../tools/leak_audit.py)與[新增測試](../../tests/test_leak_audit.py)屬 Human 有界核准的 CPU 歷史稽核（含新增擬合），`EXPOSED_HISTORICAL_AUDIT_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。原第三步 A=185、B=190，本案將原 B190 明稱 audit A190，避免名稱混用。來源追蹤確認 shared X 保留還原價格水準，不能只依 manifest 的 scaling 文字認定無價格水準；同曆日美國數據與台股 t 收盤時鐘有衝突，集保公布日／盤後 receipt 仍 UNKNOWN。TEJ 逐年比較顯示下市群遺漏，股票池判 SURVIVOR_BIAS。量化結果、配對 CI、擾動範圍與缺價退出敏感度以報告及主 checkout `.artifacts/leak-audit/run-20261128-builder/` 為準。
+
+本案修正 `tradability_diagnostic.py` 的研究投組缺價政策：最後收盤退出／−100%敏感度、變現後不重入，不再以未來缺價排除完整週期；不是可執行退出證據。不改 frozen contract、決定、前瞻家族、正式 Data 或 production authority；舊 tradability artifact 保留為舊缺價政策的歷史結果。指派 detached worktree `builder_leak_audit`、base `b447ca5`，不 commit／push。Next：協調者獨立複核完整報告與 artifact，決定第三步及前瞻來源修復；不得由完成推得 Human acceptance。
+
+## 可交易性診斷 — 2026-11-28
+
+[診斷程式](../../tools/tradability_diagnostic.py)、[合成測試](../../tests/test_tradability_diagnostic.py)與[彙總報告](../../reports/tradability_diagnostic_20261128.md)僅處理第三步已曝光歷史：`EXPOSED_HISTORICAL_DIAGNOSTIC_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。沿用第三步鍵、三seed共同成熟支援平均秩與每日Spearman；A/B兩時段原IC四格皆精確重現（誤差0）。B臂市值Q1／Q5 IC於2015–2020為0.188830／0.097097，2021–2026為0.176836／0.110558；這是描述性分層，不是可交易超額報酬。
+
+第二輪唯讀既有FinMind成交金額／spread日檔（來源存量2005-01-03～2026-04-24，本輪讀2014起3,001檔），完成前20 sessions均額、實際成交均價≥10元及t+1開盤／量的歷史代理宇宙。B臂≥1,000萬／≥5,000萬IC：2015–2020為0.147427／0.133246；2021–2026為0.140411／0.135673，報告另列同有效日原IC及A臂。來源尾端98個signal日全日UNKNOWN排除。四檔2024除息日與既有組裝程式確認兩價格來源皆為還原價，第三步標籤已反映股利調整；凍結規格措辭不精確但未改規格或標籤數值。完整日曆重建4,211,900個成熟標籤，誤差0。
+
+20偏移的前10%／前30／多空／同宇宙等權及三種滑價均已算出條件片段，**完整歷史投組STOP／PARTIAL**：兩門檻分別因名單／基準缺未來價格排除2,158／1,819日，另117日horizon跨來源終點；僅575／914個完整週期，不能量化整段真實可賺部分。部分逐年只有4–19個有效偏移，不補零。最終私有彙總位於主checkout `.artifacts/tradability/run-20261128-finmind-verified/`；第一輪builder-checked仍保留，第二輪builder試跑及checked驗證失敗run皆非最終authority。指派worktree `builder_tradability2`、base／detached HEAD `cde5c07`，不commit／push；未新增擬合、不改前瞻家族、正式Data或production。Next：協調者獨立複核來源事實、條件投組及缺價支援；缺證據不推定可交易，完成不等於Human acceptance。
+
+## 第六步客戶營收動能 — 凍結／無標籤工程候選（2026-11-28）
+
+[凍結紀錄](../../tasks/decision-step6-freeze-20261128.md)控制[規格](../../tasks/spec-step6-customer-momentum-h20-20261128.md)：H-0（歷史0 fits／各折NOT_RUN）、E-PM、等權三欄、190→193、50家／1,000鍵與7日觀測健康規則。新增[特徵純函式](../../tools/step6_features.py)、[盤點工具](../../tools/step6_audit.py)與[彙總報告](../../reports/step6_support_audit_20261128.md)，重用第三步首次單月營收YoY／surprise。狀態為 `RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，完成不等於Human acceptance。
+
+19個上游變更commit＋HEAD共20筆描述性盤點；最新版本機械篩選594條候選邊、288家供應商，121家有≥2有效客戶，僅121個單一橫斷面公司×session鍵，**STOP**。這不是歷史客戶特徵或strict PIT准入；證券身分、集團／transaction實體、營收首次版及驗證完成時間／觀測健康鏈尚未合格。逐列資料只存主checkout `.artifacts/step6/`，不進git；年報STOP不變。Next：獨立審查與補齊strict來源／有效前瞻支援，不能以本盤點啟動前瞻或擬合。
+
+凍結紀錄亦批准第二層Holm m=5、第六步置最後，補充登記時前瞻尚未啟動；T0仍待交易日曆及來源驗收。未改[既有決定檔](../../tasks/decision-forward-family-gatekeeping-20261127.md)、production、排程或runtime authority。本指派worktree僅負責第六步特徵／無標籤盤點，不commit／push／merge。
+
+## 年報具名率盤點 — 2026-11-28
+
+本輪Human僅授固定20份盤點；[報告](../../reports/annual_report_named_rate_gate_20261128.md)及指派worktree私有 `edges.csv` 記錄目前可核實具名3／20＝15%，**STOP（<20%）**。電子2／10、其他1／10；完整年度具名14／97條目（含低於10%註解補充），距50條仍差36；含2025Q1為18／117，期間去重18筆、不同公司／對手／方向7組。缺件2、字型映射錯碼3、同型段落未定位1，未知不等於匿名；15%僅目前可核實率，不證明真實率必低於20%。無獨立抽查、證券身分映射驗收或Human acceptance，維持 `PUBLIC_DOCUMENT_DISCLOSURE_AUDIT_UNVERIFIED / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
+此項只更新2026-11-27「盤點尚暫停」的本輪任務狀態，不重啟供應鏈實作或資料取得；未達50，不建資料契約／不發布獨立邊資料集。Next：維持STOP，若另案獲准則先人工複核錯碼、未命中、具名及STC縮寫。原年度揭露不延長為目前交易有效期，publication／known_at與strict PIT未驗；不supersede正式Data、machine authority、歷史研究或production，不刷新外部runtime observed_at。詳見報告的來源／輸出SHA及限制。
+
+## 第五步 5a audit 修正／5b 工程候選 — 2026-11-27
+
+**第五步歷史結果（2026-11-27，commit `2ed6091`，COMPLETE_HISTORICAL_ONLY）**：在 C0+ 加月營收（190 欄）之上，加入 4 欄月營收表示精煉（新鮮度、加速度、連續年增月數、季節調整月增），h20 IC 增量為 2015–2020 +0.000765 [−0.000671, 0.002448]、2021–2026 +0.000412 [−0.001488, 0.002350]，兩段 p 分別為 0.34 與 0.66，皆為空結果。獨立重算 GO（6 位小數吻合，`.artifacts/papers/notes/step5-results-review.md`）。72 個 fits 完成；step5 queue 與 evaluation 已完成。研究結論：月營收有效（第三步），但同業代理（第四步）與表示精煉（第五步）都沒有額外增量。下一步以前瞻確認為主，前瞻家族採分層把關（`tasks/decision-forward-family-gatekeeping-20261127.md`）。
+
+
+`builder_step5b@cbc6b76` 未提交候選，**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**；完成不等於 Human acceptance。5a 獨立 NO_GO 的當月缺值診斷已修：signed streak 每個 NaN 均記原因與左設限，四欄 7,423,927 列／118,782,832 bytes 原樣，model block SHA `29fffa7591684c947d4b59a23927c2f91ca910e8a593dfb70338afb4e7ceeba7`。舊 bundle／features 保留 `*-pre-auditfix`；主 checkout 重建 admission **ADMIT**，bundle `f7d67e3dc7dfd7ea6b1eb7b7b076d07927f7927320a4f9deaae55edd502d1169`、admission `c873e4cfd0a3992b4aca73bdabd765b663bf2c14e89cce16c2227f33cc0ba3e8`，tasks來源無worktree引用。
+
+新增 [runner](../../tools/step5_runner.py)、[queue](../../tools/run_step5_queue.py)、[evaluation](../../tools/run_step5_evaluation.py) 與[報告](../../reports/step5_engineering_20261127.md)，5b executor 獨立 pin；R-A 190／194欄、72 jobs、歷史m=1、兩段與bootstrap 20／1000／seed17不變。真實bundle只完成 `fold2015-B-seed17` 一個CPU量測（79.709秒）；未跑完整queue、真實IC／label statistics／前瞻，結果報告保持PENDING，評估須72／72 COMPLETE_VERIFIED及`--consume-placeholder`。第三步B僅工程crosscheck，不能替代重新擬合的第五步A。
+
+本節 supersede 下方5a「fit=0／尚無5b」的目前狀態與舊c旗標比例；不supersede第三／四步歷史artifact、正式Data、production pin或門檻。獨立複核／Human驗收仍待辦；strict來源PIT／日曆／lifecycle／前瞻／交易STOP不變。Next：複核新診斷與本工程候選，由Human決定完整72-job CPU執行；完整命令及identity見工程報告。未改runtime observation／observed_at。
+
+## 第五步 5a：FROZEN R-A 工程候選 — 2026-11-27
+
+5a實跑結果：features 7,423,927列／354,866事件；bundle 72 jobs／19,184,359,777 member bytes，audit **ADMIT（僅歷史無標籤工程）**、48 partitions全欄可觀測且有變異、stops空，94 tests passed。真資料fit／IC／標籤統計＝0；c／e支援仍待獨立審查及Human驗收，strict PIT／前瞻／交易STOP不變。
+
+[凍結紀錄](../../tasks/decision-step5-freeze-20261127.md)與[規格](../../tasks/spec-step5-revenue-refinement-h20-20261127.md) SHA `977ec654dd8018d9524259141e8b9d0b43d476b220ec289ef5fdfa960012d78c` 已取代下方 DRAFT 的待決狀態；Human 採 a,b,c,e、R-A、歷史 m=1／72 jobs，前瞻依[分層把關](../../tasks/decision-forward-family-gatekeeping-20261127.md)。本輪僅 5a；不擬合、不計 IC／標籤統計、不收集前瞻。
+
+`builder_step5a@261686c` 未提交候選 **RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**：新增 [features](../../tools/step5_features.py)、[contract](../../tools/step5.py)、[prepare](../../tools/step5_prepare.py)、[audit](../../tools/step5_audit.py) 與[合成測試](../../tests/test_step5.py)。重用第三步 B 的190欄、抽樣、target及鍵；新增四欄區塊，主checkout絕對輸出 `.artifacts/step5/features/`、`.artifacts/step5/bundle/`，40 GB gate。詳[工程報告](../../reports/step5_engineering_20261127.md)之實際狀態與identity；完成不等於Human驗收。strict來源PIT、合格日曆、lifecycle／交易仍STOP，未改production或runtime observation。Next：獨立審查5a與c／e無標籤支援；5b驅動名稱不得以step5開頭，以免改變已pin implementation。
+
+## 第五步月營收表示精煉 DRAFT — 2026-11-27
+
+[第五步待決規格](../../tasks/spec-step5-revenue-refinement-h20-20261127.md)由 `job-run-mwyb780k-67d815/builder_step5_spec` 在 detached base `da43c9d11aab3037fe2f15bc8ff1dcebaa54eb38` 起草；**DRAFT / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。以第三步 B 的190欄為基線，建議追加可用session年齡、連續三月YoY加速度、有號同增段長、同月份季節調整MoM，共四欄；24月YoY標準化驚喜與現行三筆YoY中位數surprise不同，但因長暖身／早折訓練無支援而建議刪除。建議R-A整組對照m=1，R-B兩組Holm m=2為替代，尚未決定。
+
+同一月營收歷史窗的第二次研究有研究分岔風險，歷史只看量級，確認只靠合格前瞻。Next：Human決定欄位／缺值、R-A或R-B、來源容差與資源，以及是否與第三／四步合併前瞻家族m=5／6或另起更晚未曝光窗。只新增文件／導航，未實作、建包、計算報酬／IC／標籤統計或讀私有產物；未凍結、未授執行，strict PIT／前瞻／交易STOP及既有各案authority不變，未刷新observed_at。
+
+## 第四步 4c 評估驅動候選 — 2026-11-27
+
+**第四步歷史結果（2026-11-27，commit `ea625d1`，COMPLETE_HISTORICAL_ONLY）**：在 C0+ 加月營收（190 欄）之上，1a 同業領先落後的 h20 IC 增量：2015–2020 為 −0.002145 [−0.004687, 0.000084]，2021–2026 為 +0.000486；1b 同業營收外溢：+0.000789 與 +0.000240。四組 Holm p 均 ≥ 0.15，全部未達門檻，屬空結果。1a 前期的負增量主要集中在 2018 年（佔負值年份合計的 81%）。獨立重算 GO（6 位小數吻合，`.artifacts/papers/notes/step4-results-review.md`）。基線與第三步 B 臂的 IC 差 0、分數差 5.6e−17。依凍結規格不重試其他分類或家數；前瞻仍照預先登記封存季報、1a、1b。
+
+
+`builder_step4c@b7d82d0` 未提交候選：**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[4c工程報告](../../reports/step4_engineering_20261127.md)記錄新增[評估驅動](../../tools/run_step4_evaluation.py)、[合成測試](../../tests/test_run_step4_evaluation.py)與4b來源陣列SHA反例。重用第三步評估與完整性載入，不改任何 `tools/step3*.py`／`tools/step4*.py`；108 jobs全部驗證才評估，三臂共同成熟／共同NA、兩期聯合20-session bootstrap／1000／seed17、中心化雙側p及Holm m=2，另驗新A與第三步B分數／IC一致性。
+
+[公開結果](../../reports/step4_results_20261127.md)及JSON已完成（見上方第四步歷史結果；原為PENDING），需 `--consume-placeholder` 精確消費模板；本輪真實fits讀寫=0、真實fit啟動=0、真實IC=0；標準回歸含既有小型合成fit。Human告知主checkout背景佇列執行中，本輪禁止觀測該fits目錄，無目前完成數或runtime observed_at更新。Next：候選獨立審查，待佇列完成後依工程報告命令完整重驗108 jobs，再執行評估及第三步B交叉檢查。known_at UNKNOWN／strict PIT／前瞻／交易STOP及production authority不變；完成不等於Human acceptance。保留本worktree未提交patch，尚無真實私有評估artifact。
+
+## 第四步 4b CPU 執行器工程候選 — 2026-11-27
+
+`builder_step4b@4ed84f5` 未提交候選：**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[工程報告 4b](../../reports/step4_engineering_20261127.md)記錄 [runner](../../tools/step4_runner.py)／[順序佇列](../../tools/run_step4_queue.py)、完整108 jobs執行命令及量測 evidence。沿用4a獨立複核GO的唯讀bundle `1e0a6b75…`／admission `43d8ceca…`；新執行器分開綁SHA，不改舊glob或任何第三步程式／artifact。80項合成及第三步回歸通過，含缺檔resume／錯job identity兩項source mutation；本輪真實單job `fold2015-B1a-seed17` 已完成至私有measurement：500,000 fit／312,782 eval、wall 69.92秒、RSS 1,967,328 KiB；model重載prediction逐筆完全一致，不執行正式108 jobs或IC。
+
+Next：依本輪單job量測與工程候選進行獨立4b審查，再決定正式108 jobs執行；Human acceptance仍未成立。strict PIT／前瞻／交易STOP、known_at UNKNOWN及production authority不變；未刷新外部runtime observed_at。worktree保留patch及唯一measurement artifact前不可移除。
+
+## 第四步 4a 凍結契約與資料工程候選 — 2026-11-27
+
+Human [凍結紀錄](../../tasks/decision-step4-freeze-20261127.md)批准 Q-A；[規格](../../tasks/spec-step4-peer-quarterly-h20-20261127.md) SHA `79a0c24bc57369d03edc709933b44c21a95e81f0c532127f72af93156c8e7a5d`。此段取代下方「規格尚待凍結」的現況，保留其歷史紀錄。歷史 A=第三步B 190欄、B1a=193、B1b=192；Holm m=2，季報不做歷史 BQ fit。前瞻 m=3、至少4公告季度且1000公司季度；仍未准前瞻收集。
+
+本輪 `builder_step4a@7a2231e` 為 no-commit **RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED** 候選。[工程報告](../../reports/step4_engineering_20261127.md)／[契約](../../tools/step4.py)／[prepare](../../tools/step4_prepare.py)／[audit](../../tools/step4_audit.py)／[tests](../../tests/test_step4.py)只建獨立 `.artifacts/step4/bundle/` 與無標籤准入，第三步 B 矩陣／抽樣／target／共同鍵及 peer-v3 唯讀重用。不得沿用第三步模型或分數；本輪 fits=0、IC=0、eval-label 陣列未載入，季報不建歷史矩陣。真實 bundle／admission 終局與資源以工程報告及私有 manifest 為準，不能由 code presence 推定 ADMIT。
+
+4a終局：真實prepare／audit各一次exit0，admission **ADMIT、stops=[]**；300唯一檔、108jobs、48共用partitions、4,294,004 eval鍵，末日2026-09-11。prepare232.30秒／RSS1,380,792KiB／19,185,475,829 bytes，audit86.27秒／RSS1,397,032KiB；Step4＋Step3 **67 passed**、peer **24 passed**，adapter未來擾動1536鍵0差異。bundle SHA `1e0a6b7537c11939b7fecd95232817addd3778735a8fdc1df6d7e6abc84c9ed6`；完整identity與限制見報告／私有manifest。
+
+Next：獨立工程審查，再依後續工作包處理108個新模型擬合；完成不等於 Human acceptance。known_at UNKNOWN、strict PIT STOP、正式universe／Data／V6/models／P2／P4d／production／scheduler authority 不變，無外部 observed_at 更新。既有 detached worktree 的 patch／唯一私有 artifacts 保存前不得移除。
+
+## 第四步同業／季報 h20 規格草稿 — 2026-11-27
+
+[第四步 DRAFT](../../tasks/spec-step4-peer-quarterly-h20-20261127.md)由 `job-run-mwxsxd9f-ed1029/builder_step4_spec` 在 detached base `3f418d4c610cb7345d965cad6a9e926e57e99a48` 起草，**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。沿用第三步配方／折／抽樣，以第三步 B（C0+ 加月營收，190 欄）為共同基線，1a 加三欄、1b 加兩欄；季報 Q-A（建議：歷史只描述、Holm 2）或 Q-B（更弱歷史來源假設、Holm 3）待 Human 決定。歷史只作量級與工程驗證，不能宣稱確認成功；known_at UNKNOWN、strict PIT STOP。前瞻家族、季報獨立季度門檻與開盲依賴仍待凍結，規格未授資料建置、fit、IC、前瞻收集或交易准入。
+
+本輪僅新增規格及 knowledge 導航，未改 machine／production authority、第三步／P2 契約或歷史 artifact；無外部 runtime observation 更新。Next：Human 決定規格 §7，再 pin 定稿／可執行契約與來源／矩陣身分，另案授權執行；完成非 Human acceptance。no-commit 交付保留文件 dirty／untracked；Runtime：WSL、Python 3.12.3，MARKETMAMBA_DATA_ROOT UNSET、Data 為本 worktree 普通目錄，未讀寫正式 Data。交接及變更保留前不可移除本 worktree。
+
+## 同業代理 v3：TSE／OTC 聯集研究在市 — 2026-11-27
+
+`job-run-mwxs4cs8-f2d5bf/builder_peer_v3`，detached base `15b809234c9ace5f7271a7c3e28a7a9f2d282264`，開工clean、Human EXECUTE_APPROVED／no-commit。**RESEARCH_ONLY / STRICT_PIT_STOP / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[v3報告](../../reports/peer_proxies_data_v3_20261127.md)／[彙總](../../reports/peer_proxies_data_v3_20261127.json)記本次協調者研究設計決定：[工具](../../tools/peer_proxies.py)的v3只取明示TSE／OTC上市日最早者至下市日前，上市當日納入、下市當日排除；僅ROTC／GISA不能建立入口。v3完全不用市場變更欄作判定；v2規則及代理值／家數／原因仍逐列保存對照。產業分類與1a／1b時鐘、排除自身及≥3家門檻不變，不改WP1或正式universe。
+
+同一3392 sessions／5,805,094候選鍵，研究資格2,043,542→5,805,094、1a 1,386,995→5,260,246、1b 56,481→299,486；v2覆蓋／家數histogram精確重現，新增資格不是新來源證據。TEJ分類仍有9,415候選日股未知。原始Close交叉檢查：在市無價71,535／5,805,094＝1.2323%；有價但不在市302,083／6,035,642＝5.0050%，原因與OHLC遮罩後對照見報告；不以缺價推定下市。排序前10家OTC→TSE、50觀測均連續在市。34 tests、2 source mutants KILLED、8輸入／6實作／21產物hash與5,805,094唯一鍵重驗、三日5122列scalar市場oracle；builder自查非獨立review。
+
+逐列／抽樣只在本worktree `.artifacts/peer/replay-v3-20261127/`，完成不等於Human acceptance。known_at UNKNOWN、strict PIT STOP；官方calendar、publication／版本、公司行動與完整universe等來源限制保留。無標籤／blind／IC、GPU／網路／agents、正式Data／V6/models／raw／P4d／帳本／第三步bundle／production／scheduler變更，無commit／push／merge／deploy／wakeup，未刷新外部observed_at。此段更新下方v2的目前研究在市規則，舊數值／文件保留歷史evidence；Next：獨立複核與Human驗收，不直接啟動。
+
+## WP6 252日端點A工程候選 — 2026-11-27
+
+`job-run-mwxq9bgm-9b3a40/builder_fwd_wp6`，detached base `2214ca9e61ed664c955e7d5bebc3befdeb8ddf9c`，開工clean、Human EXECUTE_APPROVED／no-commit；**SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。依既有[Human選A](../../tasks/decision-forward-wp2-wp6-20261126.md)與[P2契約](../../tasks/spec-forward-p2-primary-20261124.md)，新增[adapter](../../tools/forward_wp6.py)／[合成測試](../../tests/test_forward_wp6.py)，不呼叫或裁尾舊portfolio simulator；明確s0…s252、首建含費、s252 13:30估值、無終止單，同時計算固定基準。模型ID切換保留單一連續狀態，trial不繼承正式NAV；停牌僅合格合成證據可stale估值，未知下市／任一臂無法估值整批失效。端點開盲沿用WP5完整鏈、publication、s252+11與Human/manual gate。
+
+合規終局42 focused、576完整forward（523.71秒）、49舊engine回歸與兩source mutants KILLED；原配方N50／buffer100另有110檔合成手算驗證。實際數值、標準命令與作廢首輪暫存路徑違反見[報告](../../reports/forward_wp6_20261127.md)及本worktree `.artifacts/forward/wp6-20261127/manifest.json`（GENERATED）。報告日期為任務指定識別，不是外部runtime observation。adapter拒絕非synthetic calendar；真實WP3/WP4/WP5 evidence到portfolio的綁定、正式calendar／PIT／publication／lifecycle／lagus provenance、完整歷史reference及獨立驗收仍待辦，整包NO_GO與正式T1不啟動未解除。指定R7 review檔本checkout缺失，未冒稱已讀；既有Human選A不因缺檔重選。無GPU／網路／正式Data／production／scheduler／額外agent／commit／push／merge／deploy／wakeup，未刷新外部observed_at。Next：獨立複核候選與Human acceptance，非直接啟動。
+
+## 原 P1 歷史容差落地／非 session 共用分類 — 2026-11-26
+
+`job-run-mwxnmn1u-e5cfb9/builder_fwd_wp2dec`、detached `590a3f19a2b5727f3c476871e349f2b103daa94e`，初始 clean、Human EXECUTE_APPROVED／no-commit，**CPU_ENGINEERING_ONLY / EXPOSED_HISTORICAL_REPRODUCTION / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。依未改的 [Human 決定](../../tasks/decision-forward-wp2-wp6-20261126.md)，[WP2](../../tools/forward_wp2.py) 僅對固定原 P1 reference（manifest SHA／ace2eef commit）採 keys／各 seed ranks 精確相等且 score max abs delta≤1e-15；獨立狀態 `PASS_HISTORICAL_TOLERANCE` 不代表 bitwise PASS。[報告](../../reports/forward_wp2_20261126.md) 記真實三 seed 重驗：每 seed 302,228 筆、keys／ranks 全相等，17有50筆score bytes差、max 3.469446951953614e-18，29／43差0；rank average亦精確相等。驗9 input／5 reference／21 output hashes＋三 seed keys replay，不重訓，獨立 `.artifacts/forward/wp2-human-decision-20261126-590a3f1/manifest.json` 保存新判定，舊 artifacts 不改。
+
+此節僅 supersede 下列舊段落對**原 P1 微小 score 差必須 STOP**的現行判定；原環境／模型未保存與根因未知仍保留。前瞻 load→predict／同環境 replay 持續 bitwise，WP4 程式未改，新增單一 ULP（<1e-15）仍拒絕測試。[WP5](../../tools/forward_wp5.py) 的 decide／run_attempt 共用 `classify_clock` 對非 session 直接 Stop；durable OPEN 先落盤、無 CLOSE 的 journal 拒絕。focused 新測試12 passed，deadline mutant注入位置更新後1 passed，最終凍結標準forward **534 passed／580.40秒**，AST／source及protected identities各5/5、diff check通過，knowledge-impact終局WARNING（GOVERNANCE review已人工完成、治理規則未改）、health WARNING無structural FAIL，完整tail／首輪作廢紀錄與hashes見報告／completion.json；依Human no-commit保留本輪10檔dirty。strict前瞻／calendar／PIT／publication／lifecycle／lagus provenance／WP6／整包NO_GO皆未解除；獨立複審與Human acceptance待辦。不改正式Data、V6/models、P4d、第三步、raw SHA256SUMS、規格／設計／決定、production／scheduler；無GPU／網路／agents／commit／push／merge／deploy／wakeup，無外部 observed_at 更新。runtime Python3.12.3／WSL CPU、MARKETMAMBA_DATA_ROOT未設，詳報告。
+
+## 事故狀態機／隨機缺值 oracle 候選 — 2026-11-26
+
+`job-run-mwxld77j-11853c/builder_fwd_sm`，detached base `ed38501abb0e60fd9ef90fac6a901fe572be07a7`、起始 clean、Human no-commit；**SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。依未修改的[設計](../../tasks/design-forward-incident-state-machine-20261126.md)，[WP5](../../tools/forward_wp5.py)／[WP4 summary](../../tools/forward_wp4_summary.py)以單一純 `verdict(sealed_chain)` 取代分散事故判定；先 fsync／登記 OPEN，後驗 source／request／snapshot 與 evidence，結束 CLOSE，未關閉 fail closed。完整鏈跨 session 合併原 request 的 immutable attempts，合法 R+1／R+2 恢復不再逐日誤拒；無影響代碼走正常驗收，wrapper 摘要不具判定權。詳[WP5 報告](../../reports/forward_wp5_20261126.md)。
+
+[WP2 測試](../../tests/test_forward_wp2.py)改 20 mutation seeds ×14 決策日、隨機全欄＋labels＋跨欄聯合、雙向 missingness／finite 轉換，含 signal≤t 但未成熟 labels；[報告](../../reports/forward_wp2_20261126.md)記舊七個加跨欄 availability mutant。獨立 reference oracle 窮舉 111,151 單 R_j words，兩 R_j 以 continuation-equivalent 前綴代表與保序 attempts 排列驗收，非 18^8 實體 traces 全列舉。最終標準測試 522 passed／495.92秒；280筆 WP2 hash 紀錄涵蓋33,600歷史scores。結果僅以兩份報告最終補記及本 worktree `.artifacts/forward/incident-state-machine-20261126-ed38501/manifest.json` 為本輪工程 evidence；前五輪 GO 不自動升格，整包 NO_GO／Human acceptance 與所有外部 STOP 保留。未改 P2／設計、seed17／WP6／calendar／lifecycle／lagus provenance／正式 Data／blind／production，無 GPU／網路／agents／排程／commit／push／merge／deploy，不刷新 observed_at。
+
+## 第四輪 F1–F3 有界修補候選 — 2026-11-26
+
+`job-run-mwxjk2fj-0e64c6/builder_fwd_fix_r4`，detached base `68a8b95d90dbcd3cff3c99d80b360f8314465425`、起始clean，Human EXECUTE_APPROVED／no-commit；**SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[WP5回應](../../reports/forward_wp5_20261126.md)含P2第118、275–290行狀態表：[summary](../../tools/forward_wp4_summary.py)以產生時receipt path／hash登記及封存完整檔案集合驗事故，不再按目錄名搜尋；改名、刪除、漏登記事故均STOP，丟棄return不消除事故。[WP5](../../tools/forward_wp5.py)完整journal合法RETRY→R+1／R+2 SWITCH_ALL_THREE可通過合成開盲；超時、STOP／INVALID、未知例外與成功後再失敗不恢復。這修正第三輪候選「所有非成功均永久事故」的錯誤語義，不改P2規格或門檻。[WP2回應](../../reports/forward_wp2_20261126.md)及[tests](../../tests/test_forward_wp2.py)將未來finite↔NaN擾動擴及全部feature欄，保留y5／y10缺值擾動，新增第1欄mutant。
+
+RED6 failed已重現三個事故inventory反例、兩個合法retry開盲回歸與第1欄mutant；一輪完整forward regression442 passed／494.31秒，最終凍結重跑442 passed／463.12秒，identity見兩份報告。中途source凍結不一致輪次不作GREEN。候選仍待獨立複審；整包NO_GO、seed17／WP6／calendar／lifecycle／lagus provenance及既有外部STOP保留。完成不是Human acceptance；不更新外部observed_at、不授production／正式開盲／交易。未讀blind或正式Data內容，無GPU／網路／agents／排程／commit／push／merge／deploy。
+
+## 第三輪 F1–F4 修補驗證候選 — 2026-11-26
+
+既有 `job-run-mwxhve2s-34eacf/builder_fwd_fix_r3`，detached base `5b9f352dd81875261d67bc3a7283b10c1560c140`，起始clean，Human no-commit，**SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[WP5回應](../../reports/forward_wp5_20261126.md)記錄：事故回傳／丟棄回傳及誤導摘要不能繞過 journal 開盲 gate、兩程序 nonce／PID／開始時間 receipt 與四輸出 binding、spec＋sessions＋external-head 唯一開盲 identity；[WP2回應](../../reports/forward_wp2_20261126.md)記錄未來 features／labels finite↔NaN 的210組逐日 oracle 及 missingness mutant KILLED。測試等待30→120秒與 stderr 回報僅改善測試診斷，不放寬產品 deadline。
+
+RED 9 failed；集中GREEN 14 passed；最後標準全部 forward 測試 **428 passed／172 NaN聚合 warnings／386.13秒／exit0**，無basetemp。GENERATED logs／來源、規格、review hashes與環境見本worktree `.artifacts/forward/fix-r3-20261126-5b9f352/manifest.json`。本節更新下方上一輪「尚未收斂」的驗證狀態；不重寫其歷史證據。第三輪審查WP1／WP3／WP4 GO保留，WP2／WP5本輪候選待獨立複審，整包NO_GO／Human acceptance待辦；seed17真實bitwise、WP6、合格日曆、lifecycle可知時間、lagus provenance仍STOP。規格／正式資料／production authority未變，無外部runtime observation更新；next為獨立複審本輪四項及Human驗收。
+
+## F1–F6 有界複審修補候選 — 2026-11-26
+
+終局時間界線：完整 focused 已啟動，程式碼凍結後重跑仍有1個失敗且尚未收斂；依收集順序疑似WP3 SIGKILL測試，未取得traceback前不定因。集中關鍵驗證亦未結束。不得將本輪升格為全GREEN或Human acceptance；NO_GO保留，next為收取完整輸出、診斷失敗後再複審。
+
+
+本 worktree `builder_fwd_fix_r2`、detached HEAD `0518d05`，Human no-commit 有界核准。CPU_ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。[WP5回應](../../reports/forward_wp5_20261126.md)記錄事故鏈不可逆拒絕、calendar/session-domain 唯一開盲 registry、獨立程序 request/origin/output 綁定與發布檔案 allowlist；[WP2回應](../../reports/forward_wp2_20261126.md)記錄連續14個eval sessions三seed逐日oracle與四mutants；[WP3回應](../../reports/forward_wp3_20261126.md)記錄SHA relocation，原歷史manifest不變；[WP4回應](../../reports/forward_wp4_20261126.md)記錄fixture邊界與清理錯誤回報。實作與測試候選不授正式前瞻、production或OS隔離。WP1–WP5整包NO_GO、seed17 bitwise待Human與WP6待Human端點保留。無外部runtime觀測更新；next為獨立複審及Human acceptance。
+
+## P2 WP5 非績效驗收候選 — 2026-11-26
+
+`job-run-mwxe944p-5885dc/builder_fwd_wp5`、既有detached base `e60001207346573e26f03154cd502cada7ca2bd7`，起始clean、Human有界no-commit核准。**SYNTHETIC_CPU_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；完整前瞻仍STOP。** [腳本](../../tools/forward_wp5.py)／[測試](../../tests/test_forward_wp5.py)／[靜態Human清單](../../docs/operations/forward-retraining-checklist.md)沿WP1 calendar／18:00、WP2 C0+、WP3 immutable reference與WP4存檔／pointer／淨化摘要，驗固定source pin／snapshot／origin／seeds、R→R+1→R+2私有event鏈、截止／初始不啟動、事故／白名單／合成手動一次開盲。兩獨立新程序重做合成48／185矩陣、三seedkeys／scores／ranks及WP4 native roundtrip，全bytes比較；不計績效、不讀blind、不切正式pointer。私有重訓STOP不控制公開來源日鏈節奏；同權限hash鏈不是OS隔離或防竄改。
+
+[報告](../../reports/forward_wp5_20261126.md)記終局98 focused（標準PYTHONPATH、無basetemp）／195相關regression、兩source mutations KILLED；CLI44.42秒／RSS444,472 KiB／exit0，69份source pins及261終局artifacts，R+2成功／超時events與R到R+3來源鏈。所有逐列／模型／logs只在本worktree`.artifacts/forward/`。首輪deadline mutant被另一late guard遮蔽，改oracle為R+3精確18:00；來源投影先於private reference的新RED亦保留，修正後重新驗證，不放寬實作。候選source freeze不是Human簽署，合成252開盲audit不是WP6端點或正式結果釋出。真實P1 seed17 bitwise、合格calendar／PIT／lifecycle、WP3 provenance／daily source與WP4環境lock、20-session穩定鏈／WP6仍STOP／待辦。Next為獨立review及Human acceptance，未授T0／T1啟動。無網路／資料取得／GPU／agents／正式Data／V6/models／TEJ SHA256SUMS／P4d／第三步／production／scheduler操作，無commit／push／merge／deploy／wakeup或外部observed_at更新。
+
+## 前瞻 WP3 同版本 mask／完整 reference 候選 — 2026-11-26
+
+`job-run-mwxdbyz7-28c523/builder_fwd_mask@3f94ae2`，no-commit **CPU_ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[報告](../../reports/forward_wp3_mask_20261126.md)記錄2,244份prepared cache與22份universe完整hash符合原E5，呼叫原builder在補零前重建mask；重建X完整SHA `9778392d4c337d1f9cb5768002340a0d1aec13f7689b2f601b77bd2329b55363`、cmp exit0／0格差異。mask有2,453,171缺觀測格；F-layout序列化SHA精確符合原manifest的004771dd…，未用舊mask／全1／zero-filled X推回。
+
+真實7,423,927×185 immutable工程reference候選已封版並完整重驗，identity `e50d9db919f148f59685af598b345a40ab679e87434e3fa718016f126dc7098e`，私有`mask-rebuild-20261126/full-reference`；原C0+ helpers完整axis逐欄memmap，256真實列全部185欄重呼原函式bytes相同。reference395.472748秒／RSS10,667,880 KiB／exit0，198相關＋3串流tests通過。既有P1 scores僅opaque bytes；沒有fit／績效／labels或每日append驗收。
+
+原lagus腳本搜尋未恢復，僅roadmap配方重現後精確核X，mask仍為provenance-limited候選；原首輪layout／tree-root摘要誤判與中止的列批次partial完整保留。原WP3缺件報告是歷史觀測，本候選不覆寫舊artifact或解除整包NO_GO、WP1來源／calendar／lifecycle、WP2 seed17等STOP。Next為獨立review候選來源鏈及Human acceptance，再驗每日來源／延伸，不啟用日鏈／排程，無外部observed_at更新。
+
+## 前瞻 F1／F4 審查修補候選 — 2026-11-26
+
+`job-run-mwxcypdo-30712f/builder_fwd_fix12`，既有detached base `d8d76c7cd4f1c8533c3c7c16fc661efb03d76c88`，Human核准有界no-commit，**CPU_ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。回應主checkout私有 `fwd-wp1-4-review.md` 的F1／F4；[WP2測試](../../tests/test_forward_wp2.py)改在origin與+1／+3／+8 sessions逐次改未來labels／features，另按+5／+10收益端點改未成熟labels；只改列日期>t不足以抓直接使用當列eval label。三seed共36 cases核全部≤t scores／ordered keys及實際LightGBM fit target／features與歷史predict features雜湊。審查eval-label及未來feature source mutants在四個時點共8／8被攔，正式oracle對兩mutants各exit1，原實作GREEN；未發現現行計算洩漏，未改fit/predict邏輯。[WP1測試](../../tests/test_forward_wp1.py)鎖定helper與WP2 train≤origin−21、origin−20排除；兩模組僅註解統一。
+
+標準PYTHONPATH=V6:V6/research_lab/tests:.、無--basetemp的focused61 passed／12.81秒，rolling split／runner29 passed／4.29秒；本輪未跑全套或真資料fit。來源PIT／日曆／lifecycle、WP2 seed17 bitwise待Human、WP3同版本mask／reference與WP4環境還原lock仍STOP，**WP1–WP4整包NO_GO**不解除；修補待獨立複審與Human acceptance。詳[WP1回應](../../reports/forward_wp1_20261126.md#f1f4-獨立審查回應--2026-11-26)與[WP2回應](../../reports/forward_wp2_20261126.md#f1f4-獨立審查回應--2026-11-26)。私有GENERATED evidence只在本worktree`.artifacts/forward/fix12-20261126/`，未改規格／acceptance門檻／machine或production authority；無外部observed_at更新，無網路／GPU／agents／正式Data／V6/models／P4d／第三步／排程／blind操作，無commit／push／merge／deploy。
+
+## P2 WP4 模型存檔／合成封盲介面候選 — 2026-11-26
+
+`job-run-mwxb97t0-5e7fef/builder_fwd_wp4`，既有detached base `561392a95c9232c946097630ac51d9e87724b5d6`，起始clean、Human有界no-commit核准。**SYNTHETIC_CPU_ONLY / CPU_ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[存檔工具](../../tools/forward_wp4.py)沿用Step3 fsync／hash／resume primitives，三seed17／29／43先local封存、durable copy逐檔重驗與native load/predict bytes核對後才atomic切整體current pointer；corrupt／missing pointer STOP，orphan不升格、不自動fallback。每fit開始前fsync完整套件／LightGBM／native binaries／執行緒／CPU flags／affinity／layout與request，模型版本再保存環境；跨matrix切版須明示舊context且保留舊bytes。
+
+[淨化介面](../../tools/forward_wp4_summary.py)只有SYNTHETIC_SOURCE／合成clock，source projection先於private fit決定；Python/native logs與事故私有，公開閉合schema／來源全宇宙計數／私有256-bit nonce commitment／hash chain。沒有讀真正blind、真資料或部署Human runner，固定次日12:00僅clock fixture，非OS隔離、排程或operational證據。終局focused83 passed／105.89秒；相關WP1–WP3／Step3合成回歸114 passed／24.85秒，2／2 source mutants killed，6類實際SIGKILL／新程序恢復；合成CLI7.42秒／RSS426,876 KiB／exit0。終局57個合成檔案／before-fit環境／三seed各37筆預測bytes與public/private chain重驗通過，identity詳[報告](../../reports/forward_wp4_20261126.md)，不混用中間版本證據。
+
+WP1 calendar／PIT／lifecycle、WP2 seed17 bitwise、WP3真實mask／provenance STOP全部保留；完整環境紀錄不證實或解決WP2根因，未保證跨環境重訓相等。中間測試曾混用已載入舊fixture與磁碟新碼而186 pass／1 fail，原log保留；最終固定code新程序結果分開記錄。Next：獨立review／Human acceptance與既定WP5非績效驗收，未授前瞻啟動。只有forward namespace的GENERATED合成產物；無網路／資料取得／GPU／agents／正式Data／V6/models／TEJ SHA256SUMS／P4d／第三步／production／scheduler寫入、無commit／push／merge／deploy／wakeup或外部observed_at更新。
+
+## P2 WP3 矩陣延伸工程候選 — 2026-11-26
+
+`job-run-mwxakzhz-f1f879/builder_fwd_wp3`，既有detached base `2df4504c9aa6e7a3cb1c43f13fa71621c2da6923`，起始clean、Human有界no-commit核准。**CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；WP3整體驗收STOP**。[工具](../../tools/forward_wp3.py)、[合成測試](../../tests/test_forward_wp3.py)、[報告](../../reports/forward_wp3_20261126.md)沿用tools／tests／reports與私有`.artifacts/forward/wp3-20261126/`。已prepared的48欄feature-only切片先建完整reference、再追加獨立版本；原C0+完整prefix重建185欄，舊keys／X／mask／dtype／splits／eligibility與opaque既有scores bytes不變才可封版。固定calendar／stock axis；labels另版且有maturity gate，feature API不讀labels；未提供raw資料到prepared48欄的每日來源程序或前瞻准入。
+
+最終focused／相關regression152 passed／46.96秒、2／2 source mutations killed，含未來X／universe／poisoned labels、真實SIGKILL與partial拒絕。唯一真實掃描4檔、7,423,927×48，6.0373秒／程序8.31秒／RSS1,696,492 KiB，**exit2／STOP_INCOMPLETE_REFERENCE**：prepared缺原始masks.npy；實測X SHA9778392d…符合外層P4 dataset manifest，與內層沿用舊manifest的67358805…不同。未代造mask、未改來源／manifest；真實185欄／scores／全量延伸成本尚未驗。Next：獨立review並定位同版本mask／vintage chain；WP1來源STOP與WP2 seed17裁定保留。完成不是Human acceptance。無網路／GPU／agents／blind／正式Data／V6/models／TEJ SHA256SUMS／P4d／第三步／production／scheduler寫入、無commit／push／merge／deploy或外部observed_at更新。初輪matrix regression曾以TemporaryDirectory寫合成/tmp，最終命令已將TMPDIR／basetemp限定forward；偏離與全部限制見報告。
+
+## 同業代理歷史分類 v2 候選 — 2026-11-27 交付名（實跑 2026-11-26）
+
+`job-run-mwxpr1uz-1aaf65/builder_peer_v2`，既有 detached base `cb748759171cca1949fc4d338348060239eb09ae`、初始 clean，Human EXECUTE_APPROVED／no-commit。**RESEARCH_ONLY / STRICT_PIT_STOP / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[v2 報告](../../reports/peer_proxies_data_v2_20261127.md)／[彙總](../../reports/peer_proxies_data_v2_20261127.json)記錄[工具](../../tools/peer_proxies.py)與[測試](../../tests/test_peer_proxies.py)的限定變更：Human 確認產業欄為變更後新分類、前一次為最近一次，以首次分類及啟用日分段，不能視為公告已知日。文件 SHA `e49283d6…`／raw docs checksum 唯讀，HTML 一列錯位依完整例子辨識，不逐列猜映射。
+
+TEJ 子產業 1024 檔變更者 latest/current 0 mismatch、日期排序 0 fail；另 23 檔事件早於首次掛牌、87 檔初始／現況缺失或衝突留缺。6161 與文件 9 項核對 5 不符（四分類碼、一日期），不改 raw，另留缺；共111檔未知分類。TSE 1336 檔變更者 latest mismatch10／0.7485%，日期排序0 fail，其他 gate 原因詳報告。市場1591檔變更者131／8.2338% latest mismatch，日期排序全過仍不足證明方向，維持UNKNOWN、有市場變更者不推定資格；入口只認TSE／OTC上市日，下市當日保守排除。
+
+3392 sessions／5,805,094候選日股鍵，1a由912,976至**1,386,995**、1b由33,974至**56,481**；市場已知2,043,542不變，不能把其TEJ分類全已知升格為全市場歷史完整。價格／營收時鐘、排除自身、≥3家均不變；known_at UNKNOWN、strict PIT STOP。27 passed／3.19秒；8輸入／6實作／20產物hash及5,805,094唯一鍵重驗，三日10,324分類／5,162市場與代理值oracle通過，2 source mutants killed。逐列與比對只在本worktree `.artifacts/peer/replay-v2-20261127/`，無標籤／blind／IC；作者自查非獨立review或Human acceptance。無GPU／網路／agents／正式Data／V6/models／P4d／帳本／第三步bundle／原raw與SHA／production／scheduler變更，無commit／push／merge／deploy／wakeup；runtime與治理結果詳報告。Next：獨立review與Human決定受限研究用途；市場／6161差異／publication PIT另案補證。
+
+本節更新下方舊同業工作包段落對**產業變更值方向及代理覆蓋**的現況敘述；舊報告保留歷史紀錄。其他authority、production及PIT STOP不變。
+
+## 同業代理工作包3資料層候選 — 2026-11-26
+
+`job-run-mwx9y2gu-4a162b/builder_peer_proxies`，既有detached base `d8362c055e68609aa4f5cf327cc5888f9d08699a`，起始clean，Human核准整合規劃§C／D／E工作包3，no-commit。**PARTIAL_RESEARCH_REPLAY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[工具](../../tools/peer_proxies.py)、[合成測試](../../tests/test_peer_proxies.py)、[報告](../../reports/peer_proxies_data_20261126.md)與[彙總JSON](../../reports/peer_proxies_data_20261126.json)只交同業落後價差／營收先公告資料層，逐列及manifest只在本worktree `.artifacts/peer/`，不串接P4d、第三步或正式矩陣。沿用tools／tests／reports與既有project map；既有流程沒有本包無標籤同業日表，因此新增單一工具，不另建頂層實驗樹。
+
+主分類固定TEJ子產業：較細，2958檔中1934檔無變更紀錄（TSE為1622），按結構穩定性選，未用報酬選型。raw變更值方向與known_at、下市終日語義仍UNKNOWN；有產業／市場變更者保留未知，不能推定生效後值或倒填現況。完整歷史成員／strict PIT皆STOP，報告區分可重建子集、未知分母及現況差異上下界。代理至少3家、排除本股；1a用t−1／t−2 raw close價差，市場等權為固定對照；1b只看上個完整月、發布日嚴格之後session收盤、兩期首次單月值都可用才計YoY，目標可用即回缺，跨2013口徑NaN。
+
+真資料3392 sessions／5,805,094候選日股鍵，1a有值912,976、1b有值33,974；focused33 passed／1.64秒，3程式mutation killed、2未來資料不變性測試。6輸入／18產物／6實作SHA與全部唯一鍵重驗；三session獨立數值重算1271／1271代理列與5141市場對照列通過。knowledge health為WARNING、無structural FAIL；詳報告。作者自查非獨立驗收，完成不等於Human acceptance。本輪回歸誤選既有tej_diag整份合成測試，曾執行合成IC／未來報酬測試，已記偏離並停止該測試；未讀真實標籤、未來報酬或blind，未計真資料IC。無網路、資料取得、GPU、agents、正式Data／V6/models／原SHA256SUMS／production／scheduler／帳本／P4d／第三步bundle寫入，無commit／push／merge／deploy或外部observed_at更新。Next：獨立review、補變更欄位方向及可知時間，再另案決定歷史／前瞻准入。
+
+## 季報版本工作包1工程候選 — 2026-11-26
+
+`job-run-mwx9hm8k-43c245/builder_quarterly_versions`，detached base `9613273bf1bc2f902e1d856f60aefcfaf55e302e`，起始clean，Human已核准整合規劃§A／E工作包1，no-commit。**DESCRIPTIVE_SOURCE_VERSION_AUDIT / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[工具](../../tools/tej_quarterly_versions.py)、[測試](../../tests/test_tej_quarterly_versions.py)、[報告](../../reports/tej_quarterly_versions_20261126.md)及[彙總JSON](../../reports/tej_quarterly_versions_20261126.json)沿用tools／tests／reports；逐列只在本worktree `.artifacts/tej/quarterly/release-20261126/`。未讀價格／報酬／標籤／blind，無網路、資料取得、GPU或額外代理。
+
+自結63,266列／2,581公司；3,898重複列全部是1,949組Y/N雙範圍，1,524組同日、425組異日，同範圍重鍵0，不能當修訂歷史。金額更接近YTD累計，僅為單位×1000假說下的數值線索；自結Q/YTD／單位／幣別仍待原件。2020Q4覆蓋1,930公司（2019Q4為488），現況市場／產業代理顯示跨類增加，但強制規則或供應政策成因UNKNOWN。60,641同範圍日期配對中，自結早於正式45,069、同日15,382、晚於190，中位提前3日；不證日期對應數值版本。
+
+唯讀4-run帳本chain／base/index驗證，實際40業務鍵／40事件轉移從base驗previous_json通過，留61個版本；僅2026-11-25本機觀測可回放，不倒推首次公司公告。21 EPS REVISED為5名稱變更、6浮點表示微差、10實質數值變化；正式16僅符new、4皆符、1皆不符，10實質變化皆符new，仍不證公司重編。19 FIRST_SEEN均非本次四科目。正式115,876列首次／修訂版本不可判定100%；98,823日期／結構候選不等於PIT，strict歷史合格0。下一步獨立review與工作包2原件核版，不讀報酬；未變更原SHA256SUMS、正式Data、V6/models、帳本、P4d、第三步bundle或production／scheduler authority，未commit／push／merge／deploy，未更新外部observed_at。最終focused與治理結果以報告為準；工程完成不等於Human acceptance。
+
+## P2 前瞻 WP2 任意 origin 工程候選 — 2026-11-26
+
+指派 `run-mwx8ka1a-f6fcaa/builder_fwd_wp2`、detached base `850ea71c441b0a7288fbabf2cfafed04899125b7`，Human bounded no-commit 核准，**CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[adapter](../../tools/forward_wp2.py)／[focused fixtures](../../tests/test_forward_wp2.py)沿用 P1 C0+ feature／full-cross-section rank／三 seed 抽樣；任意 origin 採 WP1 Calendar 算 origin−21 並**含端點**，等價 P2 `< origin−20`。初輪 WP1 排他 docstring 歧義已由本次 F4 修補統一含端點，依 P1 executable／P2 原文處理。歷史重現僅授權舊 fold_2026；observed-union calendar 明標 reproduction-only，不當正式前瞻 calendar。
+
+[報告](../../reports/forward_wp2_20261126.md)與本 worktree `.artifacts/forward/wp2-20261126/`保存三 seed scores／模型文字／全量及抽樣 keys／replay SHA。三seed完成456.1562秒／exit2：17有50／302,228筆score bytes不同、29／43全相等；全部鍵／seed ranks／三seed rank average相等，**bitwise 驗收仍STOP，不接受近似相等**。9 input／5 reference／21 output hashes重驗、三seed keys replay通過；1／4執行緒及C／F推論均重現candidate，訓練端根因未證實，完整診斷與regression終局見報告。最終focused100 passed／48.57秒；隔離全套1429 passed／1 failed／11 skipped／914.42秒，唯一失敗是既有P4d測試限/tmp與本輪forward basetemp不符（P4d原碼未改），不改P4d或gate，forward目錄bind至/tmp後該項1 passed／18.56秒，確認harness路徑原因；不宣稱完整全套重跑PASS。來源日曆／PIT／publication／vintage／lifecycle gates 不變，strict前瞻仍STOP；WP3–WP6、獨立審查／Human acceptance 待辦。未改規格、WP1、P4d、正式Data、V6/models、第三步bundle、production／scheduler；無網路／GPU／agents／commit／push／merge／deploy／wakeup。無外部 observed_at 更新。
+
+## 共用前瞻 WP1 工程候選 — 2026-11-26
+
+`job-run-mwx7iuz6-61038d/builder_fwd_wp1`，detached HEAD/base `08e69fe24486e3e42cce033b04c289e62984c668`，初始 clean，Human 有界 no-commit 核准，**CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[報告](../../reports/forward_wp1_20261126.md)、[模組](../../tools/forward_wp1.py)及[測試](../../tests/test_forward_wp1.py)提供 P2／Step3 共用 session 數學、18:00／A+2、snapshot lifecycle 與 readonly ledger as-of adapter；兩案輸出／模型／日鏈未啟動。focused 79 passed／27.74秒，3 mutations killed；隔離全套600秒逾時exit124／NOT_COMPLETED、約65%而無終局總計（全套載入補充函式前來源，最終版另由focused覆蓋）；獨立驗收／Human acceptance 尚待。
+
+唯讀 W34 官方範圍2024-01-01～2026-10-22共679 sessions，資格只 DEVELOPMENT_ONLY，不升格 forward admission；當前T0及2027／2028日曆缺失，**STOP**。TEJ補充380,514列／2,958檔、跨月靜態衝突0；研究矩陣1,952檔／7,423,927列代碼全覆蓋，但snapshot-derived history的known_at、變更值方向、事件終日語義仍UNKNOWN，strict PIT合格0。4-run帳本chain／blobs唯讀驗證，INITIAL_STOCK不當首次公告。逐列產物／manifest只在本worktree `.artifacts/forward/wp1-20261126-release/`；未讀正式Data／分數／標籤／blind，未變更規格、原SHA256SUMS、P4d、runtime／production／scheduler authority。無外部observed_at更新。下一步先獨立review，Human／Claude補合格日曆、lifecycle語義與可知時間，不用工程PASS解除strict STOP。
+
+## Step3 延後評估驅動程式候選 — 2026-11-26
+
+`job-run-mwx2xzc6-056b2e/builder_step3_eval@10684c754cbe10fb7da2476c9b425775481473ef`，no-commit bounded patch，**CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。Human 本輪明示已接受歷史來源 gate，要求等 72 fits 全部完成後再由 Claude 評估；本 worker 未讀取實際 fits／Human 決定 artifact、未查程序、未做真資料評估，不更新 runtime observation，也不將使用者敘述當成本輪驗收。
+
+新增 [延後入口](../../tools/run_step3_evaluation.py) 沿用 `step3_evaluation.evaluate`，先重驗 bundle／admission／Human 決定與 72 COMPLETE manifest 的完整 request、逐檔 SHA、全部鍵／樣本／凍結標籤，再計兩段配對 IC。矩陣 session 鍵驗證後映射完整凍結日曆，保留缺日位置，封版上限為矩陣與日曆共有末日。檔名避開 `tools/step3*.py`，不改既有 bundle code identity；凍結規格 SHA 不變。選用既有 tools／tests／reports 與私有 `.artifacts/step3/evaluation/`，無新頂層目錄或替代評估語義。
+
+[公開報告模板](../../reports/step3_results_20261126.md) 及同名 JSON 已於 2026-11-26 執行完成（**COMPLETE_HISTORICAL_ONLY**，commit `ca7d25e`）：B−A 每日 h20 IC 增量 2015–2020 +0.005769 [0.003228, 0.008537]、2021–2026 +0.004953 [0.000634, 0.009025]；獨立重算 GO（6 位小數吻合）；2024／2025 年差為負，增益非逐年穩定。執行時須明示 `--consume-placeholder`，只替換完全相符的待執行模板，既有完成輸出或私有 namespace 一律 STOP。私有保存逐日 IC、輸入 SHA、72 job manifests 及輸出 SHA；公開只列彙總。證據等級固定「已曝光、量級與工程驗證、非確認」，不解除 strict 前瞻 STOP、不 supersede 歷史結果／來源／P2／P4d／production authority。合成測試與執行交接見 [工程報告](../../reports/step3_engineering_20261126.md#step3-延後評估驅動程式--2026-11-26)；獨立 review、真資料執行與 Human acceptance 均待辦。
+
+## Step3c 審查修補候選 — 2026-11-26（目前狀態）
+
+**本輪實際完整72-job bundle未完成／不可准入。** 準備及未核驗快取已停止（exit130），精確inventory在本worktree `.artifacts/step3/preparation-status-step3c.json`；partial不當complete。來源待Human決定與完整性STOP分開；本輪不啟動正式72 fits／評估。 最新focused49 passed／9.35秒；全套timeout1500在30分鐘界線中止exit130／約66%／NOT_COMPLETED，無終局總計，不宣稱全套通過。
+
+`job-run-mwwgd60e-d894d4/builder_step3c`，既有 detached `31f89ed95feb182ccdc4669cc4c09f5766e1cd08`，起始 clean，Human no-commit bounded approval；**HUMAN_DECISION_REQUIRED / CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。本段取代下方Step3b目前歷史PASS主張；舊數值只保留為歷史工程觀測，不撤改歷史artifact。[Step3c報告](../../reports/step3_engineering_20261126.md)附Human兩個決定選項；是否接受歷史來源gate由Human決定，本輪沒有接受紀錄、fits或IC／績效。
+
+[prepare](../../tools/step3_prepare.py)改為完整72-job（2015–2026／17,29,43／A,B）身分；只重用原warmup遮罩，每年度依凍結日曆重算purge。admission強制完整job／target／fit／eval／標籤鍵與全部來源manifest身分，runner待決來源無Human紀錄即拒絕，明示旗標只處理此待決，不解除其他STOP／strict前瞻STOP。resume補prediction必備；評估入口增加凍結labels值／鍵／session逐列核對及infinity拒絕。私有產物只在本worktree `.artifacts/step3/`，實際完成度及最新測試以報告補記為準，code presence不代表完整bundle通過。
+
+唯讀跨來源：380,514列，配對291,847，TEJ×1000對FinMind NTD相對差<0.1%有291,360（99.833132%），>1%有446（0.152820%）；未配對／非有限88,667。配對一致才標NTD_BY_CROSS_SOURCE_AGREEMENT，其他UNIT_UNVERIFIED／NaN。不宣稱原文件授權幣別或首次版本；公司更正與最早「相關資訊」日期對應該數值知悉時間仍未知，合併可比性假設待Human。原規格SHA `9cd7cb8681e3d881193efa3c6fa3c72bd74fba84a96f6a16e6da3a85398eaf34` 未改，無machine／production／P2／P4d authority supersession、無外部observed_at更新。
+
+## Step3b 歷史准入裁定接續 — 2026-11-26
+
+`job-run-mwwebldn-201d27/builder_step3b`，既有 detached HEAD/base `b8c4c8f574ea280057bb87a0a852f8ca0b830ef4`，起始 clean，Human 明確 no-commit bounded approval；**CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[工程報告](../../reports/step3_engineering_20261126.md)記錄協調者 Claude A–D 裁定（待獨立審查）：TEJ原始文件或逐期公告擇一，限2013/01起有發布日之首次單月值、NTD千元轉元，跨2012比較NaN且禁用匯出去年／累計欄；raw觀測bytes配既定SHA凍結；完整bundle不符STOP。strict前瞻官方日曆／lifecycle／公司行動STOP保留，歷史只限完整價格研究股票，不升格為可成交／含息／全市場證據。
+
+[串接入口](../../tools/step3_prepare.py)沿用既有tools與私有 `.artifacts/step3/`，將矩陣X／48欄順序／日曆／價格／成員／h20／五欄／共用抽樣／程式／版本證據凍結；[runner](../../tools/step3_runner.py)每次逐檔重驗及核對job陣列。僅本次2026 A/B seed17資源量測授權，不執行或查看任何IC／績效。最終 `resource-release-20261126/bundle.json`（45 identities，SHA `5c734cf4997b5d9cc7b7ba6a6c6436290eacb7ac69955d19d2cdc27fa931c824`）重驗後歷史admission **PASS**、strict前瞻**STOP**；準備165.05秒／RSS3,635,872 KiB／exit0，無OOM。全套1383 passed／11 skipped／5 warnings／862.94秒／exit0；最後內部效能修補另focused33 passed／3.86秒及真實來源列一致性驗證，未宣稱全套程序重載最後函式。2026 A/B seed17均COMPLETE／exit0（各500,000 fit、302,228推論、200棵）：A fit34.8334s／infer0.9111s／RSS1,331,400 KiB，B fit36.0945s／infer0.9898s／RSS1,365,460 KiB；沒有OOM、IC／績效或其他研究fits。最後重驗與限制以報告Step3b節為準；下方Step3a STOP／fits=0保留為當時歷史觀測，不再代表本輪授權邊界。無正式Data／V6/models／P4d／P2／production／scheduler／網路／GPU／額外agents／commit／push／merge／deploy，未刷新外部observed_at；frozen規格SHA不變，沒有machine authority或歷史結果supersession。
+
+## Step3 月營收 h20 工程候選 — 2026-11-26
+
+`job-run-mwwctc1a-f7f0c1/builder_step3a`，既有 detached HEAD/base `224a81439838fb3b569291baaa4f50399249b71a`，起始 clean、依 Human no-commit 指示保留 patch；**CPU_ENGINEERING_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。凍結[規格](../../tasks/spec-step3-monthly-revenue-h20-20261126.md) SHA `9cd7cb8681e3d881193efa3c6fa3c72bd74fba84a96f6a16e6da3a85398eaf34` 相符且未修改。
+
+[工程報告](../../reports/step3_engineering_20261126.md)是本輪檢查與未完成項目導航；[准入／特徵](../../tools/step3.py)、[選樣稽核](../../tools/step3_audit.py)、[runner](../../tools/step3_runner.py)、[延後評估模組](../../tools/step3_evaluation.py)沿用既有 tools 邊界，不修改 P4d／P2／P4a 來源宣告。TEJ 原始 HTML 條文與 raw／PIT SHA 已核，發布日意義、單月值不隨次年更新、2013/01 口徑轉換及一月累計起點均找到原文；逐期首次版對應、幣別／合併可比範圍及合格日曆／lifecycle 仍未齊，**准入 STOP，不授予歷史擬合或 strict PIT**。runner 明確鎖住真資料擬合，資源量測 A/B fits=0；評估模組未執行，沒有本案研究績效或分數比較。
+
+選樣按年對回 5,334,161 個成員鍵，W60 4,900,707，沿用 2b 價格遮罩缺價 256,550；停牌／下市／公司行動原因未知，不從缺價推定。逐列產物、擷取原文、版本及 source/input/output hashes 僅在本 worktree gitignored `.artifacts/step3/`，必須保存後另案審查／退役。測試終局與限制以報告為準；builder 自查不是獨立驗收。Next：獨立審查、補原件與可比範圍／日曆／生命週期、凍結完整 identity bundle；另案才可解除執行鎖與量測2026最大折。無 blind／網路／GPU／正式 Data 寫入／production／scheduler／排程／agents／commit／push／merge／deploy；未刷新外部 runtime observed_at。
+
+## TEJ 第二步 2b 描述診斷候選 — 2026-11-25
+
+最終診斷430.75秒exit0；月營收等權h20早期0.0263／後期0.0152，季報0.0347／0.0263；四條延遲曲線未觸描述性驟降警旗，不證明PIT。h20有效期實際到2026-08-21。描述性建議值得規劃固定月營收h20第三步預先登記，未啟動實驗。最新focused26 passed／兩項新mutation killed；較早collection全套1347 passed／11 skipped／5 warnings／898.37秒exit0，修正後未再完整全套，限制見報告。五份正式parquet SHA均相符，私有manifest SHA `ec10a1d6781db6fa4e3f165d8e2301d86d1dce963598f186522fe74bffd65b13`；partial-before-coverage-fix不是完成證據。
+
+`job-run-mwwag5jb-fb775c/builder_tej_2b`，既有 detached base `099e17c6ee67ad5dfedc42a2b3045fa91557e26c`、起始 clean；本輪 no-commit patch，**DESCRIPTIVE_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[程式](../../tools/tej_diag.py)與[合成測試](../../tests/test_tej_diag.py)沿用 tools／tests；[報告](../../reports/tej_diag_20261125.md)與[JSON](../../reports/tej_diag_20261125.json)是彙總，所有逐列特徵／分數只在本 worktree `.artifacts/tej/diag/`。來源唯讀主 checkout TEJ 雙表及事前 frozen raw-price snapshot，逐份 SHA、source／config／support／輸出身分見 JSON；C0+ 逐日 date／stock 成員鍵、2021 後歷史分數僅描述，不用 X/y、不重訓。
+
+20 日主標籤在診斷前已鎖定，5／60 日僅描述；發布 D 後第一個 session 收盤才可形成訊號，age=0 不混入 1–5 桶。完整四控制 PIT 殘差 IC **STOP：無合格 PIT log 市值**，僅另報三價量控制及 C0+ 殘差對照。月營收範圍欄全缺、累計比較值版本未核；IFRS 排除長尾／非曆年／未知起迄／非 Q／現況金融與分類未知，值版本（含 EPS）仍 UNKNOWN。raw 價無股利、日曆為 observed union、研究成員不是 tradability／lifecycle authority；不升格 source admission 或嚴格 PIT。最終數值、第三步描述性判斷、驗證與未完成範圍以報告為準，builder 自查不等於獨立審查或 Human acceptance。
+
+不讀 blind、不改正式 Data／V6/models／實際帳本／production／scheduler／P4d，不用網路／GPU／額外 agents，不 commit／push／merge／deploy；不更新外部 observed_at。私有產物與 patch 必須先保存、驗 hash／references，才可另案審查 worktree 退役。
+
+## TEJ 第二步 2a 資料層候選 — 2026-11-25
+
+`job-run-mww8tui1-604e40/builder_tej_2a`，detached base `aafd0d9c41ac2a42a7277936353a101f93aab95c`、起始 clean；Human 核准有界第二步，依 no-commit 保留 patch，**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[loader](../../tools/tej_pit.py)與[合成測試](../../tests/test_tej_pit.py)只做 TEJ 資料層，沿用既有tools離線資料工具邊界，避免納入P4a訓練打包；不改既有gate。[報告](../../reports/tej_pit_audit_20261125.md)／[JSON](../../reports/tej_pit_audit_20261125.json)記 source／input／輸出 hash 與實際統計；raw zip 和所有逐列衍生資料（含代碼日期示例）僅在 gitignored `.artifacts/tej/`，不入 PUBLIC git。
+
+最終 `.artifacts/tej/pit/` 生成月營收380,514列、IFRS115,876列；manifest SHA `f3532527b51ed05ad2b0360aad0c14de0531d18f230cf00c7ef456d79fa254f1`。缺發布日12,982／4,237列不倒填，所有 strict_pit_eligible=False。IFRS以名目年月當期末的14列負延遲（min −82日）均為非曆年期間，按實際財報迄日改算為0列；>365日3,298列全是曆年期間，成因／版本仍UNKNOWN，不升格PIT。月營收配對291,847列、>1%差446；Revenue／EPS差異不識別首次或重編值。C0+覆蓋只讀獨立date／stock身分陣列，以月內研究成員聯集為分母，非lifecycle authority；2026/10分母UNKNOWN。
+
+合成focused14 passed（0.94秒）、兩項in-memory mutation killed；P4a source-compat位置回歸1 passed（11.35秒）。隔離後全套因本輪30分鐘時間界線中止（exit130），collection1351項但無終局總計，NOT_COMPLETED／不宣稱全套通過；須續段完整重跑報告所列隔離命令。重要限制：早期未隔離全套測試已執行到既有外部真實fold讀取區段，不能宣稱本輪全程未讀真實標籤；發現後中止，最終以bwrap遮蔽外部資料後重跑，不改既有測試或skip條件。未把該值用於本案稽核或研究判定；偏差詳報告，待Human／獨立review判斷。無blind、實際帳本寫入、正式Data寫入、模型權重、網路、GPU、production、scheduler、P4d、agents、commit／push／merge；不更新外部observed_at。Next：核授權原件與IFRS版本語義、長尾／差異、精確春節順延及獨立驗收；不直接加回特徵或改authority。
+
+補充唯讀21筆EPS REVISED：16筆TEJ僅符新值、4筆新舊皆符、1筆皆不符；全部科目名稱同時改變，不能推定公司重編或整表版本。帳本SHA前後一致，未寫帳本。
+
+## PIT 帳本複審修補候選 — 2026-11-25
+
+`job-run-mww7h6b0-bba9f3/builder_pit_fix2`、detached base `04e724dd09ef0d44974dfae9e235e777937e6784`，起始 clean，no-commit patch；**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[工具](../../tools/pit_ledger.py)精確比對完整 sqlite_master 名稱／定義集合（含自動索引），拒絕 sqliteXdrop 等額外物件。舊 schema v2 在續寫前稽核不可變索引業務鍵，None／NaN／Unicode 空白均 STOP；合成百萬鍵估計全量約38–39秒，因此成功續寫才同交易升至 schema v3、在封存 run 記索引 SHA 稽核標記，後續仍逐次驗 blob SHA，避免重掃。失敗 rollback 保留 v2；schema v1／v3 缺標記 STOP。
+
+focused56 passed；指定全套1333 passed／4 skipped／5 warnings／0 failed（749.61秒、exit0）；量測見[報告](../../reports/pit_arrival_audit_20261125.md#複審-findings-修補--2026-11-25)。symlink 檢查後至寫入間競態未修，依 Human 單機意外損壞／程式錯誤威脅模型接受為已知限制，不宣稱安全寫入邊界。每日排程 NO_GO 保留；無正式 Data／實際帳本／GPU／網路／agents／P4d／production／排程／commit／push／merge操作。Next：獨立複審與 Human 另案驗收；報告第4步含主 checkout 的精確 validate／replay／NO_CHANGE runs+1 events+0 命令。本輪未執行該實際帳本程序，完成不是接受。
+
+## PIT 帳本獨立審查修補候選 — 2026-11-25
+
+`job-run-mww6g0bv-340962/builder_pit_fix1`、detached base `47bf4659e1143269b622bfd80ebed687f3538973`，起始clean、依no-commit保留patch。**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；每日排程 NO_GO 待複審／現場驗收**。[工具](../../tools/pit_ledger.py)在標準化後拒絕缺失／NaN／空白業務鍵，驗必要schema及四個append-only trigger的正規化SQL SHA；寫入限明確帳本namespace，拒絕root／祖先／既有後代symlink與Data／來源重疊。parquet索引暫存留帳本內，SQLite temp_store=MEMORY；真實全量新RAM峰值未量測。
+
+RED21 failed／18 passed，最終focused43 passed／17.47秒、兩項新mutation killed。tmp_path真實SQLite／journal寫入中SIGKILL與RLIMIT_FSIZE拒寫後，重開validate及四表重播皆為原完整1 run；重試CHANGED、再跑NO_CHANGE，不重複events。僅本機合成檔案工程證據，不是實體裝置斷電／Windows／publication PIT驗收；原實際帳本與正式Data完全未寫入。指定全套1320 passed／4 skipped／5 warnings／0 failed（709.05秒、exit0）；完整輸出見[報告](../../reports/pit_arrival_audit_20261125.md#獨立審查-required-修補--2026-11-25)。無網路／GPU／agents／抓取或P4d／production／排程／commit／push／merge變更，不刷新外部observed_at、不改machine authority。Next：獨立複審，Human另案依報告先停用註冊／手動action驗證後才決定啟用；完成不等於接受。
+
+## 最小 PIT 帳本容量修補候選 — 2026-11-25
+
+Human 核准[計畫 §J](../../tasks/plan-fundamentals-supplychain-20261125.md)第一步及本輪 REQUIRED；`job-run-mww5b81x-8af923/builder_pit_step1b`，detached base `fb32e4c1a99fafb05abf80fd7b041b08859f5f24`，由前輪複製9檔接續，no-commit patch，**RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[工具](../../tools/pit_ledger.py)改為不可變 SHA-256 來源 parquet＋zstd 每鍵列hash索引；SQLite只存後續diff與run chain，來源SHA不變記NO_CHANGE、不解碼來源列。完整性／重播與實際容量／測試以[報告](../../reports/pit_arrival_audit_20261125.md)及[JSON](../../reports/pit_arrival_audit_20261125.json)為準。
+
+真實初始化13,760,451列／556,400,149 bytes、614.602秒；NO_CHANGE1.748秒、增11,913 bytes、events仍0。focused15 passed／2 mutations killed；指定全套1292 passed／4 skipped／5 warnings／0 failed、944.62秒、exit0，完整輸出見報告。新版持久帳本 `/home/frank/projects/MarketMamba/.artifacts/pit-ledger-v2/`，EXTERNAL_LARGE_DATA，獨立初始觀測、不移植舊時間；舊worktree v1約9.8GB原樣保留由Claude處理，禁止隨worktree清理丟失。INITIAL_STOCK不是首次公告、不倒填歷史PIT。create_time中位+11／大量+42日很可能為供應商建檔／回補，不能作歷史遲交上限；TEJ發布日等其他來源待Human確認授權，法律遲報比例null。
+
+不讀blind／報酬、不改正式Data／抓取／P4d／production／scheduler；排程只文件指令，指向新持久路徑、抓取成功完成後獨立執行、失敗不回傳upstream。未連網／GPU／agents／commit／push／merge。未刷新外部runtime observed_at，不升格strict PIT／admission／canonical artifact。Next：Claude獨立複審與Human接受；完成不是Human acceptance，現場接線與備份另案。
+
+## P4d 排練 heartbeat 與本機資源量測修補候選 — 2026-11-25
+
+`job-run-mwvqcr5w-e515cb/builder_p4d_fix1`，既有 detached HEAD/base `d36e709a21088ce836c6d84e2964518c018cc12e`、起始 clean；依核准範圍保留 no-commit patch。**UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED / CPU_ENGINEERING_ONLY**。獨立審查原 NO_GO 的 REQUIRED 為排練未傳 Progress；本候選以 `tools.p4d_bundle.launch` 在 binding／排練前啟動同一發布器，穿過預處理、六條排練 fit、GRU 全列診斷／推論、C0+ 特徵與擬合至正式模式。每約60秒更新 `progress/formal/PROGRESS.txt`／`progress.json`，明標 REHEARSAL 與 stage，寫入失敗繼續；不改 P4a 共用來源、正式帳本／checkpoint／研究契約或成功 gate。
+
+本機 `python -m tools.p4d_train --measure-c0plus --origin 2026 --data-dir <prepared>` 僅量測完整2026 outer fit 的185欄特徵＋CPU LightGBM200輪，不抽樣、不推論、不選研究結果；略過C0+不用的rank-gauss。新程序輸出 `.artifacts/p4d/measure-<uuid>/measurement.json`，記錄 process-lifetime 峰值RSS、耗時、矩陣bytes及source／contract／input／split／環境身分。**本輪未執行真實完整量測**；36列合成邊界替身只證明入口／輸出schema可用。
+
+[工程報告](../../reports/v7_p4d_engineering.md#排練-heartbeat-required-與最大-fit-量測入口--2026-11-25)列RED→GREEN、focused31 passed、兩項in-memory mutations、完整回歸1275 passed／4 skipped／5 warnings／0 failed（653.96s、exit0）及限制。排練／正式共用publisher與寫入失敗以CPU替身驗證；真實2026峰值RSS、T4／Colab／Drive持久性與長操作heartbeat、獨立複審及Human acceptance仍待。原NO_GO不因builder完成解除，不更新外部observed_at／production authority；Next：獨立複審，再由Claude另案在本機新程序量測2026最大fit。
+
+## P4d stage1b 接續工程候選 — 2026-11-25
+
+`job-run-mwvoxf7h-970cae/builder_p4d_stage1b`，指派 worktree／detached HEAD `b1871a9`（前輪WIP），起始clean，本輪no-commit patch；**STAGE1_FROZEN / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。指定初始全套1265 passed／4 skipped／0 failed；修後完整回歸1269 passed／4 skipped／5 warnings、617.86s、exit0，P4a來源相容未壞；保留tools精確P4d邊界，不搬research_lab、不改舊policy／宣告。補空排練證據STOP、綁identity的持久化排練產物／成功標記與重連重驗，下載包含帳本／進度／排練及bundle manifest；研究語義／threshold不變。
+
+prepared完整anchor／2021 split核對後，只跑65股／650-fit列的CPU支援替身六fit與描述IC；五項具名in-memory mutation全killed、notebook五個code cells compile與解包import／下載格驗證通過。最終回歸、source／產物hash與限制見[工程報告](../../reports/v7_p4d_engineering.md#第一段接續-stage1b--2026-11-25)。CPU不是現場gate，CUDA顯存／耗時、全列C0+RAM、全量推論、Drive持久性、排練長等待heartbeat、獨立審查與Human acceptance仍待；無真研究fit或外部runtime變更。Next：獨立session審查本patch，再由Human決定另案現場排練／交付；本輪不正式交付、不commit／push／merge。
+
+## P4d 第一段分段凍結與CPU工程候選 — 2026-11-25
+
+`job-run-mwvnttp4-a9ebe0/builder_p4d_stage1`，既有detached base `35cd9b88ddec3bce3849ba0363c0514393d16d47`；**STAGE1_FROZEN / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。Human對話核准只涵蓋baseline、GRU B（固定八seed前1/2/4/8）與A六格；原規則SHA `c36aed96787e2b7e69fc92cd736ef3692c5542f1aecf350c4e0047470790fe54`，原全文bytes保留且只附紀錄；其他段落仍DRAFT。下方歷史「P4d仍DRAFT」不代表本次第一段仍未核准。
+
+[工程報告](../../reports/v7_p4d_engineering.md)、[獨立契約](../../tasks/p4d-stage1-contract-20261125.json)、[prepared切分盤點](../../tasks/p4d-stage1-prepared-splits-20261125.json)與[新入口](../../tools/p4d.py)：140 fits＝126 GRU＋14 C0+，新佇列SHA `32506a22ecc1154096ca5c616ef0f33dc565d1f14a45a412cea5c8f620d8892f`，帳本 `budget_p4d_stage1`。2021前anchor126sessions、嚴格20-session不等式、共同finite labels／W60、完整交易年等值池、macro36…47與support/cache隔離；僅anchor baseline選更新、outer六折fresh固定更新。P4a程式／來源相容宣告／64-fit budget及歷史結果不改。使用既有tools容器，避免research_lab全掃描把新來源納入舊P4a；本機評估器不入包。
+
+唯讀prepared七個origins切分全通過：anchor fit3,935,478列／3,528sessions；val185,595列／126sessions（2020-06-04～2020-12-03）。只執行CPU合成邊界／單步路徑與metadata盤點，未訓練研究模型，沒有新績效。T4約19.01h為baseline等效估計，容量、完整train IC／全列C0+ RAM、現場T4／Drive、price snapshot與獨立審查仍未驗。Holm2含未核准Mamba2，第一段不縮成Holm1、不宣告完整核心家族勝出。
+
+Next：獨立審查候選patch；通過後由Human自行產生正式交付，現場排練失敗即STOP。依no-commit保留指定dirty/untracked；無GPU／Colab／Drive／blind／正式Data／models／production／scheduler／額外agents／commit／push／merge。完整實測輸出與限制以工程報告為準，不更新外部runtime observed_at。
+
+## P4b 對話凍結與 CPU 實作候選 — 2026-11-24
+
+## P4b 本機專用來源邊界修補候選 — 2026-11-24
+
+`job-run-mwuv96vj-55da06/builder_bundle_exclude`，既有 detached HEAD/base `8dc5cc961f520272cd94281b8e104347cdecd034`、起始 clean；**UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED / CPU_ENGINEERING_ONLY**。本輪沿用 [bundle](../../V6/research_lab/p4_bundle.py)／[相容工具](../../V6/research_lab/p4_source_compat.py)／[測試](../../V6/research_lab/tests/test_p4_source_compat.py)，用精確路徑＋固定 policy SHA 的本機專用契約清單排除 `p4b_blend.py`；collector 共用、宣告明列／採用端精確驗證，archive／extract／verify 拒絕注入，靜態／字面值動態 imports 拒絕。必要來源清單擴大、漏報新來源或缺少必要 to source 均 fail closed；不是放寬差異 gate。
+
+[工具重產宣告](../../tasks/p4a-source-compat-20e6b54.json) from=4e56e9d、to.commit=8dc5cc9（generation-time HEAD；hashes 綁 working bytes），230 個 to sources；六個歷史差異完整列出，bundle／source_compat 兩檔增加「本機專用來源排除」，不把這次改動冒稱純文件。matrix identity 沿用版本化宣告，本輪未重新讀取正式矩陣認證。36-fit 全數 resume_fit／不重訓、64-fit queue SHA `4dc90ec0ada6c6d34b43c429d359424c502634e502c6856c6774bf138de7ba23`、舊 notebook 保底、P3 凍結檔與 P4b 行為維持；合成證據不等於現場採用驗收。
+
+原 28 failed log 保留；本輪最終實測與 SHA 見 [P4b 工程報告](../../reports/v7_p4b_engineering.md)「本機評估模組與 Colab bundle 來源邊界修補」及後續補錄，未以早期 focused 結果宣稱全套通過。工程檢查完成仍不解除既有研究／現場 NO_GO 或 Human acceptance；全量 P4b 評估／price-volume snapshot／獨立複審仍待。無 GPU／資料取得／正式 Data／V6/models／Drive／Colab／production／scheduler／排程／額外agents／commit／push／merge／deploy／wakeup；外部 runtime observed_at 未更新。Next：獨立複審 patch、生成宣告及證據，再由 Human 決定接受及另案交付。
+
+
+Human對話已核准P4b採預設值，原規格SHA `8d4f194730c2a147b42afe69750f722fccab1d0111e721d2a1f279df369f53c2`；不是數位簽章，僅P4b FROZEN，前瞻／P4d仍DRAFT。`job-run-mwuunk1u-38d24c/builder_p4b`、detached base bc549b8、起始clean；**CPU_ENGINEERING_ONLY / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。
+
+建立前盤點後沿用research_lab／tests／reports，新增 [P4b adapter](../../V6/research_lab/p4b_blend.py)、[測試](../../V6/research_lab/tests/test_p4b.py)與[工程報告](../../reports/v7_p4b_engineering.md)，不改原64-fit gate、rolling_seq_scores或portfolio_eval。固定36-fit子集唯讀resume_fit／BEST/hash/ledger/source-upgrade驗證，三個固定混合先seed rank→臂rank→blend、B2外層rank；D由凍結P1 date/split hashes產生，完整NaN及95%／≥50 gate。統計／候選及持股診斷實作仍待全量真實驗收。
+
+實際本機排練36 fits＋18 P1原seed檔全驗、ledger769 events；僅2021混合378,547列／244日期、四臂976個每日gate，保留率最小1.0、共同股票數最小1493。最終排練manifest SHA `78090080bcbc3c4d4a2e5564a130fe3ee0a44310658ebdb52fbda4e5825122f4`，輸出在指派worktree `.artifacts/p4b/rehearsal-2021-final/`，未跑真實組合／統計。先前29項focused及9項mutation通過，完整回歸與identity詳報告。已曝光、C0+三seed調參與神經兩seed固定配方不對稱；raw/PIT/universe/下市限制未解除，無研究成功／可交易宣稱。
+
+Knowledge-impact：P4b凍結狀態／候選入口／blocker及next decision=YES，已同步Research／Authority Map／Worktree Register；production、scheduler、active外部runtime、既有machine thresholds／64-fit authority、deprecation=NO。未更新外部runtime observed_at。Next：獨立複審、保存候選patch及產物，先凍結price/market_value/volume snapshot再由Human另行執行全量評估與判讀；本次未提供價格snapshot、未全六折真實評估、未Human acceptance。no-commit故保留dirty，非clean完成宣告。
+
+最終補錄：adapter `233f08fb7462bf3c5375772b34fa0f7f20bc85a4c44edb99a93f1424bdd5c399`；工程identity `21b33e7a4a7bca49ca375e07bba8f570f7f71d822dfbf819e4956a85c5c931d3`；最終2021排練manifest `0dcd0477c5318edfb764bf646585d08fd132d5f3616231393e045cc54ace35e4`（`.artifacts/p4b/rehearsal-2021-verified/`），8份分數hash與前次相同。focused **30 passed／9 mutants killed**；全套 **1153 passed／28 failed／6 skipped**（384.86s），28項均P4a source-compat gate拒絕未獨立審查的新增P4b模組，已單測重現。**整合驗收STOP**；不放寬gate或偽稱全套通過。需獨立審查數值中立／來源打包範圍，及price-volume snapshot／Human另行全量評估；未變production／64-fit authority。
+
+最終 CPU 回歸（跨日至2026-11-25）：**1204 passed／7 skipped／4 warnings／0 failed，608.24s，exit0**，1211項完整collection；focused最終12 passed／42 deselected，3項assertion-killed mutations、236成員bytes/hash隔離與實際未宣告新增檔拒絕通過。原來源inventory整合阻擋在本候選CPU工程層閉合；原歷史失敗log保留，獨立複審／現場NO_GO／Human acceptance不因此解除。skip明細及完整輸出見工程報告，未新增skip或刪測試。
+
+## 三份DRAFT複審修補候選 — 2026-11-24
+
+`job-run-mwuu88xi-da927f/spec_fixer2`，既有detached HEAD/base `abc12f50a8246bbece3f187636f697c9a536a235`，起始clean；本次僅文件patch，**DRAFT / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。前瞻P2將公開全宇宙觀測比例與逐必要欄適用集合100% gate分開，合法停牌不冒充當日OHLCV、停牌／估值證據對持有及未持有皆100%；補成對fixture與固定來源錯誤處置，修正入口為`portfolio.run_backtest`。P4d模組表B同步為訓練隨機性與集成，保留batch／更新長度選擇混淆。未實作adapter／摘要runner或訓練，不宣稱修補已通過獨立複審或Human acceptance。
+
+P4a既有失敗判定為**文件段落結構錯置**：Current State及Authority Map的第13次修補標題之後插入P2段落，原`job-run-mwtn0pir-48e95f`正文被歸入P2。只把原正文移回原P4a標題，不補造64-fit驗收／現場狀態，測試不改。已重現原focused結果1 failed／2 passed／110 deselected；搬回後3 passed／110 deselected。
+
+建立前盤點：tasks三份規格已有各自Human決定清單，Current State可承載跨規格的一次凍結導航，故沿用此處彙整表，不新增freeze-checklist檔案、目錄或memory樹。表格是待Human簽署的決策索引，完整語義仍以各DRAFT正文為準，不能提升為machine authority。既定決定只核對，不重新當未決問題；任一替代須在新結果前完整改稿／重算影響，不並跑挑優。
+
+驗證紀錄（本次CPU自查，非獨立複審）：`PYTHONPATH=V6 CUDA_VISIBLE_DEVICES='' /home/frank/.venvs/marketmamba-gpu/bin/python -m pytest -q V6/research_lab/tests/test_p4.py -k 'knowledge_preserves_candidate_authority_status or draft_documents or operations_require'`為3 passed／110 deselected；`python3 -m unittest discover -s tools/project_knowledge -p 'test_*.py'`為23 tests OK。實際import `research_lab.portfolio.run_backtest`成功，簽名(prices,predictions,config=Config(...))；全文無錯誤backtest入口，P4d「初始化方差」剩2處均明示不可歸因。P4a原正文與HEAD逐字相同，僅移回正確標題。合成算術：公開99/100=99%但必要99/99=100%為PASS；公開98/100=98%、必要98/99=98.9898989899%為FAIL；成對公開投影相同是文件預期，未執行尚不存在的摘要runner。7份Markdown本機引用688個缺失0、41個表格欄數一致、DRAFT標示3/3；`git diff --check`通過。impact為WARNING，已人工核對Operations／GOVERNANCE，無操作子系統／治理規則變更；health `--ci --as-of 2026-11-24` exit0／WARNING（Governance／Authority Drift／Legacy Docs），無structural FAIL。環境WSL CPU，系統python3及既有venv均3.12.3，MARKETMAMBA_DATA_ROOT unset，Data realpath為本worktree普通目錄；不讀其內容、不更新runtime observed_at。7份指定文件unstaged、無staged/untracked；依Human no-commit保留patch，非clean-worktree宣告。
+
+## 三份DRAFT Human凍結決定彙整
+
+**前瞻：仍待Human凍結；P4d：第一段STAGE1_FROZEN，其餘DRAFT（詳本表分段列）；P4b：FROZEN（2026-11-24 對話核准採預設值，無數位簽章）。不是額外執行／費用授權。** 請逐列記「採預設／採替代＋完整修訂／不執行」，並綁定最終文件及輸入hash、批准者、UTC／台北時間；不得用本表勾選代替正文所需證據。三案可分別凍結，但跨案衝突須在各自第一筆新結果之前處理。
+
+| 案／決定 | 建議凍結內容（正文位置） | 重大替代與代價／尚待證據 |
+|---|---|---|
+| 全案身分與邊界 | 三份DRAFT完整版本／hash、source commit＋dirty bytes、環境、輸入manifest、獨立審查與後續執行分案；P4b/P4d全為已曝光描述性 | 不執行任一案；文件GO／凍結不等於Human acceptance，不改P4a／production authority |
+| 前瞻端點F1 | [前瞻P2](../../tasks/spec-forward-p2-primary-20261124.md)「252日估值與收益契約」A：s0現金、s1 open首建含費、s1…s252 close估值、無終止交易，策略／基準同時鐘及原成本不對稱 | B末日open清倉／C末日close清倉須先完整改收益公式、終止費用、停牌及事件規則與fixture，不能由adapter現場決定 |
+| 前瞻公開schema F2 | `forward-public-summary-v1`封閉欄位、source slots／枚舉、全宇宙expected／valid觀測比例、逐欄R_c,d必要gate100%、合法停牌適用表、S/M成對fixture；次日12:00固定發布、256-bit私有nonce及hash chain | 全部私有至期末可減公開資訊風險但失去每日公開連續性監督；無nonce digest不可採。來源分類不得依持股、公開比例99%不得單獨判失效 |
+| 前瞻來源／事故 | 合格calendar、來源與欄位必要性、publication／as-of／provenance、lifecycle／停牌／下市／估值、預測資格及keys100%、0漏日、固定錯誤表／SOURCE多碼 | 證據不足即不啟動／失效；不能放寬門檻、假OHLCV、依持股移分母。正式來源及事件證據尚未驗收 |
+| 前瞻兩階段／重訓N | 已決定嚴格T0僅試運行、年報／Q2兩錨點、T1正式起算；待凍結N_A=10／N_H=8、A+2-session資料緩衝、18:00、R+1/R+2同快照重試與超時STOP | 8/8、10/10或更久依非績效來源延遲／CPU實測選；1–2太緊。公司期限例外不自動漂移整體時鐘，未知不得啟動 |
+| 前瞻正式日曆／截止 | 合格2027／2028calendar及假日／延期例外，實際T0/T1、R、origin−21、252收益終點、末日+11安全成熟及每版訊號／再平衡暴露；至少一次成功更新及更新後既定再平衡 | 日期未驗維持UNKNOWN；20-session連續流程、T1前20／5-session截止、跨Q2未啟動STOP均待簽署。依工程gate延後T1需重訓，開始後不重設／補日 |
+| 前瞻揭曉／隔離 | 階段0到正式唯一端點才描述性揭曉；Human為保管／重訓owner，凍結head外部保管、提醒管道、淨化與事故／手動開盲演練 | T1規格簽署且已啟動後揭曉階段0，或永不揭曉；均不得績效調規。可另選OS使用者／ACL，現有同權限紀律不能稱OS隔離 |
+| 前瞻統計／成本／影子臂 | 已決定252單端點、H-F1／Holm1、雙邊p、raw主要與比例成本基準；C0+三seed17/29/43、185欄固定；固定／神經影子臂預設不收集；WP1～WP6先驗收 | total_return、單邊p、新影子臂只能在結果前另補完整契約／成本及身分，不中途替換；CPU/RAM/disk預算仍待實測及另案授權 |
+| P4b凍結身分 | Human 於 2026-11-24 以對話核准採預設值凍結 P4b；凍結身分＝本規格檔案 SHA-256 8d4f194730c2a147b42afe69750f722fccab1d0111e721d2a1f279df369f53c2＋ 所有輸入與程式 identity（實作完成後補入）；此凍結僅限 P4b，不涵蓋前瞻與 P4d；不是執行授權之外的任何授權（Human 已同意以本機 CPU 實作與描述性評估） | 無數位簽章；確切時間 UNKNOWN；工程身分見 [P4b報告](../../reports/v7_p4b_engineering.md)，不得改凍結規則 |
+| P4b公式（FROZEN／對話核准） | [P4b](../../tasks/spec-p4b-blend-20261124.md)「凍結參數」三個0.5/0.5，先seed rank→臂rank→blend，B2保留R_all外層rank，不搜尋權重 | 無外層rank僅能結果前改為單一版本；其他權重需新設計，不兩版擇優 |
+| P4b工程身分補錄 | adapter SHA `064e8b8404bc0aefbb60598471c58ac78a71e952be203c5dff8126dfd10b5823`；269檔code／契約identity manifest SHA `3a9b6d8bd48d9218927d53d2d82aed6c507b792af71a4d1774c5e4554f16c276`；實讀輸入及2021排練manifest SHA `78090080bcbc3c4d4a2e5564a130fe3ee0a44310658ebdb52fbda4e5825122f4` | 僅CPU_ENGINEERING_ONLY；price/market_value/volume snapshot未提供／未驗證，不能全量評估；無Human acceptance |
+| P4b支援／輸入 | 36-fit固定subset獨立准入且不降64-fit gate；P1原seed scores、共同S先裁後rank；事前D＋日期聯集、每日95%與≥50、NaN不刪組合列；固定snapshot／volume與完整Config identity | 只看交集／日期聯集均不足；缺fit／日／折即STOP或不具提名資格。本機匯出、逐fit lineage與來源驗證待另案，不讀Drive |
+| P4b統計／候選／限制 | Holm3只2021–2023，block20／1000／seed17雙邊；全六折揭露；兩折CI正／三折mean正／近期方向及完整診斷，優先序B1→B2→B3；E2及不對稱限制 | 無候選就停止；多臂前瞻需新家族／alpha，不加入已開始P2。CPU subset loader／評估資源與授權另案，不重訓 |
+| P4d分段凍結（STAGE1_FROZEN） | Human 2026-11-24對話核准預設值，無數位簽章、確切時刻UNKNOWN；原全文規則SHA `c36aed96787e2b7e69fc92cd736ef3692c5542f1aecf350c4e0047470790fe54`；只含baseline、新C0+參考、GRU B前1/2/4/8與GRU A六格；原規則bytes不改，只附凍結紀錄 | Mamba2全部、超六格容量、D、N12核心搜尋仍DRAFT待第一段結果後另決；工程完成非Human acceptance，無GPU／費用／正式交付授權 |
+| P4d macro schema凍結名單 | [P4d](../../tasks/spec-p4d-equal-tuning-20261125.md)「預處理隔離契約」神經歸零36…47：TWII_Return、SPX_Return、VIX、TNX、Gold_Return、Oil_Return、USD_TWD、Futures_OI_Foreign、Options_PC_Ratio、Fear_Greed、Business_Signal、FED_Rate；綁48欄order SHA及cache／fit support identity | 替代僅用合格tuning fit完整截面估mask後全案固定；不可全矩陣抽樣／按fold或fraction重估。future-mutation／cache hit/rebuild／新程序驗收尚未實作；C0+不刪macro |
+| P4d核心搜尋／選擇（DRAFT，未核准） | §2–5三臂C0+/GRU/Mamba2各N12×seed17/29、2021前126-session全列validation／purge／maturity、先生成random表RNG20261125、IC5/BEST及tie規則、固定更新六折fresh fit、§3完整搜尋空間與新dropout／loss接線 | N6省費／N24較廣；等牆鐘另案且硬體不等價；S-Mamba預設不納，若納須同預算Holm3與重算；不Optuna，不按outer／pilot績效改N |
+| P4d統計／完整性 | GRU−C0+及Mamba−C0+，centered雙邊公式、Holm2／seed20261125、2021–2023 pool，逐日同列、共同成熟IC、組合保留NaN、六折完整揭露 | 單邊需另案公式與驗收，不能除二；所有歷史結果均描述性，少fit不可稱equal_budget_complete |
+| P4d A／B／D開關與配方 | §6各模組可獨立開關；預設P4a固定配方、baseline選BEST更新數後各格固定更新，七origins共用合格baseline去重，本預設不重用P4a fits | 調參後配方混合搜尋／容量效應須先改設計，不兩版擇優；B只描述訓練隨機性與集成，保留batch／更新長度選擇混淆 |
+| P4d A容量／B種子／D資料 | A六格d32/64/128/256×2層＋d64×1/4層，headdim8/state16/expand2；B固定17/29/43/59/71/89/101/113之前1/2/4/8；D可關閉或25/50/100%最近完整年等值全列 | A12格可估交互但336fits且昂貴角落未測；改heads／state／expand會加混淆；D不是隨機抽樣。B無挑最佳seed，baseline新seed更新次數交替對應須一併凍結 |
+| P4d預算／順序／停續 | §4／6先baseline、GRU B/A→Mamba B→按排練資源決定原案Mamba A／D；pilot前4候選計入固定N；全模組＋N12共380神經fits約115.74 T4h基準等效，173.6–312.7 CU暫估非上限 | Human須定CPU/RAM/disk及分階段費用範圍、當次CU率與最大shape排練條件；超資源停並報partial，不按勝負擴格。CUDA／Colab／Drive現場及大容量倍率未知，現在不執行 |
+
+Knowledge-impact：DRAFT coverage判定／next decision細化與文件結構修復=YES，已同步Research與Authority Map；已生效machine authority、subsystem、active runtime、既有correctness thresholds、canonical artifact新增／supersession、deprecation=NO。現有worktree責任記Worktree Register；無外部runtime觀測，不更新observed_at。Next：獨立複審此patch，再由Human依本表凍結；正式calendar／來源／事件、工程實作、未來mutation／推導測試與現場驗收仍為blockers。no-commit保留指定文件unstaged，不能宣稱clean-worktree。
+
+## 三份DRAFT審查修訂候選 — 2026-11-24
+
+`job-run-mwutomlv-e3974c/spec_fixer`，既有detached HEAD/base `3ed6876`，起始clean、6份Markdown未提交patch；**DRAFT / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[前瞻P2](../../tasks/spec-forward-p2-primary-20261124.md)補F1完整252收益契約：建議T1純現金→次日open首建含費、s1…s252 close估值、無終止清倉費、停牌／未知下市fail closed及同基準時鐘；與舊engine末entry open清倉不同，WP6只驗已選語義。F2封閉公開來源／全宇宙摘要schema、分母、持股診斷禁公開、私有256-bit nonce承諾、固定錯誤處置及與公開市場資訊結合推導驗收。[P4b](../../tasks/spec-p4b-blend-20261124.md)補B1事前日期域與聯集核對、整日／整折消失不得被交集隱藏。[P4d](../../tasks/spec-p4d-equal-tuning-20261125.md)補D1明確36…47欄macro schema／fit support cache與未來特徵mutation；D2雙邊centered公式＋Holm2；D3改稱訓練隨機性與集成的描述性反應，anchor選更新數有選擇偏向。
+
+唯讀CPU實證：prepared及pilot09六折共12組，X實算SHA `9778392d4c337d1f9cb5768002340a0d1aec13f7689b2f601b77bd2329b55363`；整矩陣60日、train60日、2021前60日、train逐日及2021前逐日的mask全同36…47。P1／P3六折X／split identity均吻合，P4a限本機prepared；**已完成結果不受此問題影響（僅限該mask及所列identity）**，不升格P3完整性／P4a逐fit驗收或PIT。輸入hash、方法與逐折數值在P4d附註，不依賴臨時輸出。
+
+Next：獨立再審後Human選定端點A（收盤估值；替代開盤／收盤清倉）、摘要／nonce／處置表及macro schema（替代僅fit估計後凍結），並決定其餘既有DRAFT選項；文件修訂不解除原NO_GO或代替Human凍結。正式calendar／來源／事件、實作、future-mutation／推導測試及現場驗收仍blockers。只文件與指定唯讀實證，無正式Data／blind／models／GPU／Colab／Drive／production／scheduler／排程／額外agents／commit／push／merge；不更新外部runtime observed_at，不改machine authority或歷史結果。遵照no-commit保留6份unstaged，非clean-worktree完成宣告。
+
+本候選實際驗證：knowledge unittest 23 tests OK；shared significance 8 passed；既有DRAFT exposure文件測試1 passed／112 deselected。合成符號反轉雙邊p均0.3806193806193806、Holm2手算[.01,.04]→[.02,.04]；無假日s0／s1／s20／s21／s240／s241／s251／s252／s253／s262／s263邊界重算符合規格，非正式交易所日曆。6份Markdown共659本機引用無缺失、36表格欄數一致；git diff --check通過。impact WARNING指向GOVERNANCE，已人工檢查、無治理規則變更；health --ci --as-of 2026-11-24 exit0／WARNING（Governance／Authority Drift／Legacy Docs），無structural FAIL。未執行尚不存在的adapter、未來mutation／摘要推導或正式資料測試，作者自查非獨立複審；no-commit故保留指定6份unstaged文件。
+
+## P4d 對等調參／三軸曲線草案 — 2026-11-24
+
+`job-run-mwut6qrj-7d9826/spec_writer_p4d_modules`，沿用指派detached HEAD/base `ffe98b4`、初始clean，只交三文件patch、不commit。[P4d規格](../../tasks/spec-p4d-equal-tuning-20261125.md)仍 **DRAFT／E2 RESEARCH_ONLY／UNMERGED／NOT_DEPLOYED／NOT_ACCEPTED**，全部歷史資料已曝光、僅描述性，無執行／費用authority。核心維持三臂各N12×2seed、2021前126-session全列驗證、random／IC5與固定更新六折重訓、Holm2；不以outer選超參。Human同意加入容量A與種子B設計，三模組預設固定P4a配方：A六格（寬度32/64/128/256×2層＋d64×1/4層），headdim8／state16／expand2固定；B固定序列17/29/43/59/71/89/101/113之前1/2/4/8排名平均；D可選25/50/100%最近完整年等值。baseline更新數在2021前固定，各格不再早停；不同配方核心結果不得默認共用。
+
+P4a原始ledger證據已由Human的 `p4a-results (3).zip` 提供派生摘要；本輪實讀主checkout `.artifacts/p4/p4a-fit-durations-min.json`（64 fit記錄／12群組），W60 GRU均值9.05／max10.5、Mamba2均值27.5／max29.0min；W120／250 Mamba均值38.4／61.8、max40.9／62.8min。未重新開ZIP驗hash-chain或逐fit環境，不能稱正式結果驗收；P4a逐折早停／80k val cap與P4d切分／更新不同，**本預設不重用P4a兩seed fits**。三模組7 origins共享baseline去重共308神經fits＝93.81 T4h基準等效；加N12核心為380 fits／115.74h，觀測max情境125.08h。資料D增量17.06h，A六格增量42.64h均需明列；容量倍率未知，這不是總工時上界。T4估計1.5–2.5 CU/h，全案基準至max情境173.6–312.7 CU，需當次面板觀測替換；不核准費用。P1累積調參總次數仍UNKNOWN。
+
+Next：Human凍結六／12格、三模組開關、固定配方／種子及分階段資源；另案實作／獨立審查，先baseline及GRU B/A，再Mamba B，依排練資源決定大容量停／續；d256×4只屬12格替代且先排練，不能結果後擴格。全列CPU/RAM、實際split／hash、最大容量時間／顯存、原始逐fit身分與當次CU率仍待驗證，未自行啟動pilot。Knowledge-impact為候選設計與blocker／next decision更新；Research同步、Authority Map已檢查但不變，無machine authority supersession或runtime observed_at更新。工作樹保留三文件dirty符合no-commit指示；無程式／GPU／Data／blind／Colab／Drive／排程／額外agents操作，完成不等於Human acceptance。
+
+## 專案洩漏稽核／Colab 排練清單候選 — 2026-11-24
+
+`job-run-mwuchypx-211f4f/skill_writer`，既有 detached HEAD/base `8eff9fef3386d5b852b79f5c66d09a0893891122`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，Human 核准僅文件／skill、no-commit。新增 [ml-leakage-audit](../../.claude/skills/ml-leakage-audit/SKILL.md) 與 [colab-preflight](../../.claude/skills/colab-preflight/SKILL.md)，AGENTS.md 加 Codex 共用清單來源指標；本文不授予研究、執行或 production authority。
+
+建立前盤點：既有 advisor／agents 涵蓋角色隔離，ruflo-project 涵蓋 worker／artifact 交接；quant_rigor_checklist 是通用複習，Training domain／P3／P4a reports 保存契約與事故，colab-human-requirements 是 Human 偏好單一來源。缺口是任務觸發的短清單與逐項可追溯檢查，故僅沿用 `.claude/skills/` 增兩個入口，不建立新流程、記憶或報告樹。選擇連結既有證據而非複製報告／Human 需求；不塞入 advisor 或 AGENTS 長清單，避免角色協定與跨 CLI 規則分叉。歷史事故、已知限制與未驗證候選分開描述。
+
+Knowledge-impact：清單導航／同份 canonical 清單來源新增=YES；研究語義、primary authority、subsystem、active runtime、correctness thresholds、deprecation 與研究 blocker=NO。已人工檢查 GOVERNANCE，不改治理規則或 machine authority。既有文件測試發現 HEAD 的 Current_State／Authority_Map 首個 P4a 標題空段落，`test_p4_knowledge_preserves_candidate_authority_status` 原已失敗；保留原文件結構、不順修無關段落。獨立審查待後續 session，作者自查不等於 Human acceptance；沒有 GPU／網路／Colab／Drive、資料取得、正式 Data／V6/models、production／scheduler／通知／wakeup／額外 agents／commit／push／merge／deploy，也未更新 runtime observed_at。
+
+Evidence：兩份 skill 為72／61行，quick_validate 均通過；本機引用核對13個連結、36個測試名稱通過；`python3 -m unittest discover -s tools/project_knowledge -p 'test_*.py'` 為23 tests OK。CPU／`PYTHONPATH=V6` 的 `test_p4.py -k 'draft_documents or operations_require or knowledge_preserves'` 為2 passed／1 failed／110 deselected，失敗即上述 HEAD 既有空標題（首次未設 PYTHONPATH 的 collection error 不算通過）。impact checker WARNING，已人工核對 Operations／GOVERNANCE，無操作子系統或治理語義需改；health `--ci --as-of 2026-11-24` exit0／WARNING，含 authority repin、stale runtime 與 legacy docs，無 structural FAIL。skill SHA-256：ml=`7c9001821293558331efbab82850c0c7dfee149fdaab4569d238af59656adc1f`、colab=`cea48735bcc3a4e755df0d497ed025274040aaf9217afa4a3c2d5220ce81ccbb`。Next：獨立 session 核對清單與原始證據並由 Human 驗收；既有空標題文件測試失敗另案處理。工作樹身分與保留條件見 [Worktree Register](Worktree_Register.md)。
+
+## P4a 第 13 次複審 REQUIRED＋兩項 MINOR 修補候選 — 2026-11-24
+
+`job-run-mwtn0pir-48e95f`／`builder_p4a_gate3`，沿用既有 detached worktree，base/HEAD `40d621cc9ac586e45fff1e095f59465b388094a1`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依明確授權保留未提交 patch。第 13 次獨立複審為 NO_GO；本輪修補 Q5 巢狀 schema、超大數值／遞迴損壞 marker，以及 metadata 符號連結。完成不解除 NO_GO，不等同 Human acceptance。
+
+[runner](../../V6/research_lab/p4_colab.py) 的階段結果、發布 metadata、Q5 診斷與成功 marker 共用單一封閉遞迴 schema；必要／允許欄位、精確型別、數值有限性／值域、ISO 日期、凍結 rule、R=10 與 permutation/date 支援均 fail closed。`excluded_dates` 依 producer 定義為日期字串清單（可空）；布林只在契約的 bool 欄位合法。Q5 producer 原先傳 session index，現在傳同列 `dates.npy` 的日期，合成證據確認分組與數值診斷不變。marker 的 OverflowError／TypeError／RecursionError 與既有解析錯誤視為無效，顯示期望／實際／下一步後移除並重排練。完成、發布、result JSON 與 marker 拒絕符號連結；產物 bytes、請求、來源與正式完成驗證沿用原 gate。
+
+[工具重產宣告](../../tasks/p4a-source-compat-20e6b54.json) 的 `to.commit` 為本輪可得 HEAD `40d621c`，230 個來源 hashes 綁定 working bytes；後續 commit 可不同，deliver 必須以最終 bytes 重算，不可直接採用舊宣告。36 個 Q1／Q2 W60 完成 fit 全部 resume_fit 驗證／保留 bytes／不重訓的條件與 64-fit SHA `4dc90ec0ada6c6d34b43c429d359424c502634e502c6856c6774bf138de7ba23` 不變；研究／環境／預算契約、P3 adapter／portfolio engine 及正式 Data／模型未動。AST pins 僅限定候選範圍，非獨立審查證明。
+
+Evidence：本機 CPU 合成與真子程序發布替身；RED→GREEN、逐欄位型別矩陣、三項新 in-memory mutation、實際完整測試與 artifact identity 見[工程報告](../../reports/v7_p4a_colab_engineering.md)。CUDA／官方 mixer／真實 fold／W250 峰值／Colab／Drive FUSE／現場 36 artifacts 與正式接續仍 UNVERIFIED。Next：獨立複審 patch、宣告與測試，通過後由 Human 決定現場排練及 acceptance。無 GPU／網路／Colab／資料取得／production／scheduler／排程／additional agents／wakeup／recurring jobs／commit／push／merge／deploy，未更新 runtime observed_at。
+
+## P2 前瞻／P4b 描述性規格草案 — 2026-11-24
+
+`job-run-mwuc1teo-b3dba8/spec_writer_fwd_p4b`，既有 detached worktree/base `b7e4f50d4f061cce32f35f466de7ab992ffc35ed`；僅文件 patch，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依指示不 commit。[P2 前瞻草案](../../tasks/spec-forward-p2-primary-20261124.md)與 [P4b 混合草案](../../tasks/spec-p4b-blend-20261124.md)均 **DRAFT 待 Human 凍結**，沒有新研究結果或執行授權。沿用 tasks／research_lab，歷史規格不能承接新的研究身分，未建立新目錄、程式或輸出樹。
+
+唯讀本機 artifacts 發現 P1/P3 分數到 2026-09-11，但 P2 收益評估到 **2026-11-19**；本機價格到 2026-11-23。Human 於2026-11-24已選前瞻T0嚴格晚於已曝光／現有價格末日、Human凍結及前置驗收，不追認11/20；主假設為三種子C0+加半年重訓policy，依下方最新兩階段修訂從T1起252-session整段端點、單一假設／Holm m=1。固定模型僅替代／描述性，前後段不新增正式假設。矩陣延伸功能、舊區間逐位元一致、模型持久化、PIT／lifecycle／coverage 與封盲仍為 Blockers。P4b 固定三個等權混合與 Holm3、沿共同列 NaN 語義；需要另案 36-fit subset loader，不降低既有 64-fit gate。36/36 完成是 Human 報告，不是本輪現場驗證。
+
+2026-11-24最新兩階段文件修訂：`job-run-mwuoasa7-93afef/spec_writer_phases`／detached base `0db633bcedc97484bff6c316d7cc9d19334137d2`，初始clean，4份文件未提交patch；DRAFT / E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。Human新決定取代Q1／Q3：嚴格T0（候選2026-11-25之後）僅試運行整日流程，績效封盲且永不調規；年報後重訓T1才正式起算252收益sessions、唯一H-F1／Holm m=1／雙邊保守p。一般年度3/31＋Q2 8/14作整體更新時鐘，75日、金融半年8/31、順延／延期／非曆年等按公司期別核實，不能當可得日。DRAFT提案年報N_A=10／Q2 N_H=8＋必要資料實際公開／入管線2-session緩衝，保留18:00與最多2-session重試／超時STOP；N是作者提案、非已凍結Human數值。試運行預設直到正式端點才描述性揭曉，另列T1簽署且啟動後揭曉／永不揭曉替代風險；正式規則／日曆必在任何階段0績效曝光前簽署。
+
+無假日週日曆示例為T1=2027-04-14、Q2更新8/25、252末日2028-03-31、次年年報更新4/14；正式交易所calendar未驗，真實端點會受休市影響，第二次更新可能入窗，正式次數UNKNOWN，不按績效選日。工程按兩次容量準備，逐版計算訊號與20-session再平衡暴露。WP1～WP6拆T0前最低安全日鏈與T1前完整驗收，建議T1前20／5 sessions截止；20日穩定流程及跨Q2仍未啟動就STOP是待凍結提案。試運行不穩只按無績效gate延後T1，重新as-of重訓、不回填；正式開始後不得重設T1／延長252日。所有工程仍另案批准／獨立驗收，文件完成不等於Human acceptance。
+
+本輪source核對：V6 builder revenue月末+11日、financials預設+45日，只有fundamentals_v2顯式啟用才年度+90日；非逐公司實際公告／revision PIT。**P1的48欄manifest已移除財報／營收等11欄，C0+185欄也未加回**，不能宣稱報後重訓會直接納入季報。嚴格source／PIT gate不因固定lag、季報期限或本文件放行。
+
+Human已維持252日單端點／雙邊保守p、神經與固定影子臂預設不收集、P1／分段描述性、raw主要／基準比例成本。Human兼任封盲保管與重訓執行owner，指定 `D:\Desktop\work\ProjectForMe\MarketMamba-blind\`（WSL `/mnt/d/Desktop/work/ProjectForMe/MarketMamba-blind/`）；Claude／Codex不得讀寫，worker prompt明載，只看append-only hash chain／行數／coverage／錯誤計數／缺日，不能還原績效。Claude本機拒絕設定為Human報告、未查驗；Codex另程序同WSL權限，這是防疏忽紀律，不是OS隔離或防竄改。一次性開盲由Human在端點成熟及完整性核對後手動觸發，Claude開盲後才取結果；偷看即確認性降級。隔離與健康檢查目前只有規格，沒有已部署保護的主張。
+
+Next：Human分階段凍結N_A／N_H、T0／T1 calendar／source gates及全文，另案批准並驗收附錄WP1～WP6（日期／as-of→重現→矩陣延伸→模型存檔／隔離→每次驗收→252日adapter）。CPU時間僅估計，峰值RAM／IO未知，前置驗收未完成保持STOP。P4b文件／固定歷史C0+分數／三混合Holm3／36-fit subset／64-fit gate不變。沒有新結果、程式／資料／GPU／Colab／Drive／production／scheduler／排程／額外agents或commit／push／merge；未讀封盲區、未更新observed_at。完成不等於Human acceptance。
+
+本輪文件驗證：`python3 -m unittest discover -s tools/project_knowledge -p 'test_*.py'` 23 tests OK；規格10個本機連結缺失0、8個Markdown表格欄數一致、48欄／11個排除欄與manifest相符、6項無假日日曆算術assertions通過。P4b SHA-256維持 `da508479fb417d0a0b65ed84d7ca8ca6ef2548832b78ce176af13fbc1621e3ca`。impact WARNING（GOVERNANCE已人工檢查，無治理規則／machine authority改動）；health `--ci --as-of 2026-11-24` exit0／WARNING（Governance、Authority Drift、Legacy Docs，無structural FAIL，與修改knowledge前分類相同）。`git diff --check`通過；作者自查非獨立審查，正式日曆／實際流程／資源仍未驗證。初始無dirty/untracked/staged，交付保留上述4份未stage文件，依Human本任務禁止commit而非clean-worktree；沒有其他檔案修改。
+
+
+
+
+
+## P4a 第 12 次複審兩項 REQUIRED 修補候選 — 2026-11-24
+
+`job-run-mwtlq2cv-a82151`／`builder_p4a_gate2`，沿用既有 detached worktree，base/HEAD `99b4e0e3547868847262aa305cd5fe7100c3c9f5`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依授權保留未提交 patch。第 12 次複審為 NO_GO：排練只憑返回碼放行、有效 JSON 的成功標記可被清空／竄改仍略過。本候選收緊 [runner](../../V6/research_lab/p4_colab.py) 的工程 gate；不解除原 NO_GO，不取代獨立複審與 Human acceptance。
+
+閘門逐階段讀獨立結果 JSON，核對 Q3 W120 mamba2／Q3 W250 mamba2 各 1 fit、Q5 2 fits 與 validation／evaluation 完成，核對 source／prepared data／reference／environment 與本次 run command、nonce；每個 fit 契約綁定請求，並由 gate 自行重驗既有 completed-output validator 的 scores／reference／checkpoint／complete identity 與 bytes。空輸出、吞例外後正常退出、錯誤 selection／identity 或缺產物一律 STOP，不寫成功 marker、不啟動正式 runner。成功 marker 要求完整 schema、恰好三階段 identity／耗時／REHEARSAL evidence／fit 數及內容 digest；缺欄位、型別錯誤、未知欄位、空 stages 或不符即重排練。digest 只防誤改，非惡意防護；重連快取不依賴 `/tmp` 產物仍存在，marker 不是正式完成或研究 authority。
+
+[工具重產宣告](../../tasks/p4a-source-compat-20e6b54.json) 的 `to.commit` 從舊 `bf0114d` 更新為本任務 HEAD `99b4e0e`，sources hashes 綁定 dirty working bytes；不是已提交或已接受的認證。36 個 Q1／Q2 W60 completed fits 全部 resume_fit 驗證的採用條件、64-fit SHA `4dc90ec0ada6c6d34b43c429d359424c502634e502c6856c6774bf138de7ba23`、研究／環境／預算契約及 P3 adapter／portfolio engine bytes 均維持。AST pins 為候選範圍限制，仍待獨立複審。
+
+只有本機 CPU 合成工程證據與真子程序替身；CUDA／官方 mixer／W250 峰值／Colab／Drive FUSE／現場 36 artifacts 仍 UNVERIFIED，未更新 runtime observed_at。沒有 GPU／網路／Colab／資料取得／production／scheduler／排程／額外代理／commit／push／merge／部署。實際測試、變異、限制及交接見 [工程報告](../../reports/v7_p4a_colab_engineering.md)。Next：獨立複審 patch、宣告與測試，再由 Human 決定接受及現場驗證；本次完成不等於 Human acceptance。
+
+## P4a 正式前自動排練閘門候選 — 2026-11-24
+
+`job-run-mwtk8k4r-a80ee8`／`builder_p4a_gate`，沿用既有 detached worktree，base/HEAD `bf0114dad9dc2d9bef7502c21d6fd36737eb0458`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依 no-commit 指示保留 patch。獨立審查 NO_GO 的唯一 REQUIRED 為 notebook 缺正式前自動排練；[產生器](../../V6/research_lab/p4_bundle.py) 現在於正式 runner 同一格前段依序跑 Q3 W120 mamba2、Q3 W250 mamba2、Q5（兩 prerequisite fits），各 1 step，真實資料／官方 mixer 由現場執行；本輪只有 CPU 合成工程證據。
+
+FORMAL／resume 預設啟用、SPEED_TEST 預設關閉，第 0 格可明設 `REHEARSE_FIRST`。任一步失敗／中斷不啟動正式 runner；輸出失敗階段、`/tmp`、期望／實際／下一步。全部成功才寫 progress 的 `rehearsal_passed.json`；同一 run command／已驗 bundle source／prepared matrix＋rankgauss／資料 realpath／實際 environment identity 相同才略過，標記不是研究或完成 fit authority。[runner](../../V6/research_lab/p4_colab.py) 新增 W≠60 的 sessions／eligible dates 前置檢查，W60 不走新路徑；排練成功輸出 CUDA peak allocated bytes。
+
+[來源相容宣告](../../tasks/p4a-source-compat-20e6b54.json) 由工具重產，誠實分類自動閘門與長窗前置檢查；固定 queue SHA `4dc90ec0ada6c6d34b43c429d359424c502634e502c6856c6774bf138de7ba23`、36 個 Q1／Q2 completed fits 全部 resume_fit 驗證採用條件與研究／環境／預算契約不變。沒有改 P3 adapter／portfolio engine 或正式 Data／模型。完整實際測試輸出、位元比對、三項 pytest exit=1 的 in-memory 變異與限制見[工程報告](../../reports/v7_p4a_colab_engineering.md)。
+
+Next：獨立複審此 patch，再由 Human 驗證真實 CUDA／官方 mixer／Colab／Drive 與正式接續；本輪完成不等於 Human acceptance，不解除 NO_GO。W250 windows 張量／GPU 峰值、首次全量推論耗時、Drive 真實 36 artifacts 均 UNVERIFIED；無 GPU／網路／Colab／production／scheduler／additional agents／commit／push／merge／deploy，無 runtime observed_at 更新。
+
+## P4a Q3 事故修補／上線前排練候選 — 2026-11-23
+
+`job-run-mwt8u5js-7f212c`／`fixer_p4a_q3`，detached base `685f6ece1faa7ed39ff7ebff7056b2c4ad7eb4b2`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依 no-commit 指示保留 patch。Human 報告原 02_formal@4e56e9d 已完成 36 個 Q1／Q2，Q3 W120 因尾端 NaN label 中斷；本輪未觀測 Drive 或驗證現場 36 份產物。修正列身分 NaN 等價／±inf 拒絕，Q5 IC 僅用共用成熟標籤支援；新增同一訓練／發布／輸出驗證路徑的 `--rehearse`，產物僅 `/tmp`、明標不是研究結果。
+
+[Training note](../01_Domains/Training.md)／[工程報告](../../reports/v7_p4a_colab_engineering.md)記錄實際 CPU 回歸、跨版 bytes／RNG、72 次 W60 呼叫路徑、36 完成後首筆 Q3 接續、四項 in-memory 變異與限制。[工具重產的 GENERATED 宣告](../../tasks/p4a-source-compat-20e6b54.json)綁定本工作樹 bytes，新增採用前原地 resume_fit 驗證 36 份完成 fit；只擴充本事故的相容分類，不改研究／queue／matrix／環境／預算 authority。
+
+Next：獨立審查後，Human 以真實 fold/reference 在本機 RTX 3060 或 Colab 排練 Q1、Q3 W120＋W250、Q4、Q5，才決定新版正式接續。現場 CUDA／官方 mixer／T4／Drive FUSE／Human acceptance 仍 UNVERIFIED；無 GPU、網路、Colab、正式 Data／模型、production、scheduler、commit／push／merge 或額外 agents；runtime observed_at 未變。
+
+## P4a 來源相容升級候選 — 2026-11-22
+
+`job-run-mwrxutx3-d28fa4` builder，沿用既有 detached worktree `builder_p4a_upgrade`，base/HEAD `20e6b5408d9f9b13d56290a72a2dc313c35d1b94`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依 no-commit 指示保留 patch。依 [Human 需求第 8 節](../../docs/operations/colab-human-requirements.md)新增 [來源驗證模組](../../V6/research_lab/p4_source_compat.py)，沿用 [runner](../../V6/research_lab/p4_colab.py)／[交付工具](../../V6/research_lab/p4_bundle.py)，沒有新 worktree／實驗樹。現有 runner 沒有跨來源證據層，因此在相同 research_lab 新增單一 helper；不複製訓練／完成驗證實作。
+
+目前只認證 `4e56e9d` → 本工作樹逐檔 bytes。`deliver --resume-from-commit 4e56e9d` 由 git objects 重算全部舊來源與逐檔 diff／分類，綁定未變的契約／64-fit queue／DATASET_MANIFEST／環境／record_only 預算，宣告隨 ZIP 打包；[本輪 GENERATED 宣告](../../tasks/p4a-source-compat-20e6b54.json)供審查，不是新研究 authority。以舊 run 身分綁定的原 ZIP manifest 補足舊 run_identity 缺少的來源清單，完整核對 from／to、差異集合及非來源輸入後才採用舊 run_hash。run 目錄與帳本追加 SOURCE_UPGRADE，歷史 complete／pointer／checkpoint／run_identity 不改寫。缺證據、差異或多 lineage 一律 STOP；無舊 run 才新建，明設 allow-new-run 才允許新批次，既有帳本／STOP gate 不略過。
+
+本節取代先前「任何換版只能重新綁身分開新 run」的操作限制：執行中的 kernel 仍不可換碼；斷線後才用 `03_formal_resume` 新 notebook，同一 EXPERIMENT_DIR／budget，保留原 02_formal ZIP 及原 notebook 保底。只限數值中立的進度／日誌／speed-test 帳本分離／文件；每個新來源基準先補跨版測試與獨立審查。研究、production、環境 authority 與 runtime observed_at 均未改動；本機唯讀原 ZIP 的 229 個來源與 git objects 完全一致，不能推定 Drive 現況。
+
+最終完整 CPU 回歸 **774 passed／1 skipped／5 warnings（382.55s）**，4 項 in-memory mutation 皆攔截。CPU 跨版 GRU／crossstock（mixer 替身）權重／預測／RNG、舊 epoch pointer 接續、舊完成 fit 驗證及 12 完成＋52 剩餘的 runner／ledger 整合證據見 [工程報告](../../reports/v7_p4a_colab_engineering.md)。Colab／T4／Drive FUSE 現場 UNVERIFIED；無 GPU／網路／資料取得／production／scheduler／通知／額外代理。Next：獨立審查 patch、宣告與測試，接受後重新 deliver；現場測試與 Human acceptance 仍未完成，不解除原 NO_GO。
+
+## P4a 進度兩項 REQUIRED 修補候選 — 2026-11-22
+
+`job-run-mwrpdfba-d4ad9d` builder，既有 detached worktree `fixer_p4a_progress`，base/HEAD `5156087da0e2aaba5d0cf703db3cdd67200cfbe9`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依 no-commit 授權保留 patch。本節補正前節進度語義，沿用 [runner](../../V6/research_lab/p4_colab.py) 與 [進度測試](../../V6/research_lab/tests/test_p4_progress.py)：驗證 checkpoint 後設定本次 step 起點，至少 10 新 steps／1 秒才估 fit ETA；3900 → 4000／5000、10 秒的接續案例為 100 秒。佇列目前 fit 優先用本次 step ETA，後續 fit 用本次完成 fit 固定實測耗時均值（至少 1 秒），cached skips 不作樣本；無可靠量測即 null／預估中，Q5 仍額外未知。
+
+略過已驗證 fit 也更新編號、Q、arm／year／seed／window／lr，清除前筆訓練欄位，進度行與 TXT／JSON 標示「已完成（略過）」並保留至正常退出；全部快取與 mixed skip/train 均逐 fit 驗證。中途接續恢復已提交 epoch／step，最後 fit 完成時兩個 ETA=0；不更改 checkpoint／完成 gate、64-fit 順序、模型／RNG、凍結研究與環境契約、帳本或 production authority。
+
+CPU 合成完整測試 **745 passed／1 skipped／5 warnings（273.22s）**，四項 in-memory 變異皆被新測試攔截；notebook nbformat 與 8 個程式格 compile 通過。工具 knowledge-impact=PASS／DEFAULT，人工 gate 判定進度語義與 next decision 有影響，因此同步更新本節與 Training note。沒有 runtime observed_at 更新；Colab／T4／Drive FUSE 仍 UNVERIFIED。獨立複審仍待進行，不以 builder 完成取代原 NO_GO 或 Human acceptance。Next：獨立複審此 patch；接受後另案重新產生綁定新 source identity 的交付，現場驗證另行授權。實際輸出、artifact hashes 與限制見[工程報告](../../reports/v7_p4a_colab_engineering.md)。
+
+## P4a 進度與 speed-test 帳本候選 — 2026-11-22
+
+`job-run-mwrof3ay-8d0c43` builder，既有 detached HEAD/base `f6a173eab03332bc3c50d78885a1d865366d2518`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依 no-commit 授權保留 patch。依[Human 持續需求](../../docs/operations/colab-human-requirements.md)沿用 [notebook 產生器](../../V6/research_lab/p4_bundle.py)、[P4 runner](../../V6/research_lab/p4_colab.py)與 `seq_runner.train_one`：串流／flush、每 50 steps／epoch、60 秒時間心跳，Drive `progress/formal/` 與 `progress/speedtest/` 的 TXT／JSON、可行動錯誤及離線摘要格。快照是觀測，不是 checkpoint／完成／研究 authority；FORMAL 才顯示驗證 IC。ETA 未知即預估中，佇列以本次完成 fit 的實測耗時外推，不假設 Q5 耗時。
+
+本節取代舊候選「speed 與 formal 共用 budget」的操作描述：speed 自動使用 `budget_speedtest/`，FORMAL 保持 `budget/`；各自跨交付延續，既有 chain／identity／缺帳 gate 不變，不遷移或重置歷史帳本。正在跑的原始 02_formal 不可中途換版；後續交付須重新綁定 source identity。FROZEN 研究契約、OBSERVED runtime bytes／observed_at、P3 adapter 與 portfolio engine 不變，無 production／scheduler／正式 Data／模型操作。只有 CPU 合成工程證據（權重／預測 bytes 與 torch RNG 一致、真子程序串流、帳本先 speed 後 FORMAL、in-memory 變異），Colab／T4／Drive FUSE 仍 UNVERIFIED；不等同 Human acceptance。Next：獨立審查 patch，接受後另案重新 deliver 與現場驗證。實際輸出與限制見[工程報告](../../reports/v7_p4a_colab_engineering.md)。
+
+## P4a 三項 REQUIRED 修補候選 — 2026-11-22
+
+`job-run-mwric0jj-32d745`，既有 detached HEAD/base `d82d0209cba6686c10fc1a01c78172446a6796fa`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依 no-commit 授權保留 patch。修補範圍限獨立複審的三項 REQUIRED：[evaluator](../../V6/research_lab/p4_eval.py) 對 Family A/B 列集合不一致明確拒絕並報差異，只有 C 取共同交集且先限制每個 seed 再重算 percentile rank／平均；保留交集與排除比例。[completed-fit validator](../../V6/research_lab/p4_colab.py) 綁定 frozen queue／每 fit 的 window、lr 有效配方，驗證連續 history、重算 BEST／bad、8 epochs 或有效早停、metrics／pointer／預測 fit 設定。發布與續跑共用驗證；舊缺 recipe／history 證據的完成標記 fail closed，不遷移或重標歷史 artifacts。
+
+機器研究契約與 OBSERVED runtime bytes 不變，未更新 observed_at；P3 adapter／portfolio engine 原樣，無 production／scheduler／正式 Data／模型／GPU／網路／Colab變更。只有 CPU 合成工程證據；Colab／T4／Drive FUSE 現場仍 UNVERIFIED，工程完成不等於 Human acceptance。實際驗證與限制見[工程報告](../../reports/v7_p4a_colab_engineering.md)。Next：獨立複審本 patch，再決定接受與重新產生綁定新 source identity 的交付；本輪不執行現場作業。
+
+## P4a 完整固定佇列與 Drive 資料候選 — 2026-11-22
+
+`job-run-mwrgy396-cf1213` builder，既有 detached HEAD/base `f333421fafdcb02f716b16376ff65717021edfa4`，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED；依 Human no-commit 指示保留 patch。此次核准的 [FROZEN 規格](../../tasks/spec-p4a-colab-20261121.md)／[機器契約](../../tasks/p4a-colab-contract-20261121.json) 取代下列舊 P4a DRAFT、25% reserve、wall/CU caps、completed-fit-only、矩陣隨 ZIP 交付的目前操作描述；歷史紀錄保留，P3 source/artifacts/14h 契約完全不重標。
+
+沿用 [bundle](../../V6/research_lab/p4_bundle.py)／[executor](../../V6/research_lab/p4_colab.py)／`seq_runner.train_one`；資料 manifest 綁定 matrix_v1 的指定 X identity，Drive 只上傳一次，複製到SSD後才mmap，rank-gauss共享快取回存Drive；ZIP只帶source/契約/環境/manifest/C0+鍵檔。Q1/Q2主格36、Q3長窗24、Q4學習率4，共64 fits，再Q5排列診斷。epoch檢查點恢復model/optimizer/scheduler/BEST/history/RNG；latest/previous/best先持久驗hash再pointer，orphan不自動升格。已完成fit驗證後跳過；P4只記錄耗時與GPU telemetry，>=85°C STOP仍鎖定，P3預算不變。
+
+新增 [P4 evaluator](../../V6/research_lab/p4_eval.py) 因P3 evaluator不可改，重用P2公開函式。Family A/B/C Holm m=3/2/4；長窗採全比較系統/W60/C0+顯式交集並報排除比例。P3已曝光，mamba2/crossstock是新環境replication；GRU與長窗為新假設但資料仍曝光。CI/Holm門檻通過只屬歷史比較，唯一獨立確認仍是未曝光P2前瞻資料；C0+曾調整、神經臂未調參偏向C0+，P4d本機CPU等預算調參另案OPEN。
+
+本機只有CPU合成證據：epoch中斷/接續（含dropout）權重及預測位元一致、64fit/Q5替身佇列與重跑skip、安全交付/manifest/共同列/統計測試。完整驗證數字與限制見 [工程報告](../../reports/v7_p4a_colab_engineering.md)。無正式Data／V6/models／GPU／網路／Colab／scheduler／production改動，沒有P4結果；現場Drive FUSE持久性、T4長窗/OOM、wheel/編譯、Python3.13整批與下載均UNVERIFIED。Next：獨立審查候選，Human完成一次資料上傳與真實交付後另行現場驗證；工程完成不等於Human acceptance。現場操作見[指南](../../docs/operations/colab-p4.md)。
+
+## P4a Drive 分次交付路徑候選 — 2026-11-22
+
+`job-run-mwqscvk1-a3db0f` builder，base/HEAD `df78d6cb3bb706f6f4d58b94310c3d352aab8385`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依本輪 no-commit 授權保留 patch。沿用 [p4_bundle](../../V6/research_lab/p4_bundle.py) 的 deliver／notebook；新增 `--run-name`（01_speedtest）／`--drive-root`（MyDrive/MarketMamba）與兩行 README.txt，不建立平行流程或新 worktree。
+
+第0格預填 `RUN_DIR=.../MarketMamba/p4a/01_speedtest`、`EXPERIMENT_DIR=RUN_DIR.parent`；runner／摘要／匯出都使用 `EXPERIMENT_DIR/budget`，speed 與 formal 跨交付共用同一本帳。ZIP 依 RUN_DIR → EXPERIMENT_DIR/inputs → /content 搜尋；殘留 /content SHA 不符明確 WARNING 並忽略。notebook 綁定實際 ZIP bytes/SHA，解壓前另核對 manifest `total_bytes`（含 aliases 邏輯大小）及實體成員大小，不混比壓縮與還原大小；不符 STOP 並提示上傳不完整。WHEEL_DIR 預設 MarketMamba/wheels，空／不存在才回退 Mamba_Wheels_T4_new，均無 wheel 才編譯寫回新目錄；部分 wheel／不相容仍 STOP。
+
+SPEED_TEST 上限改1.0小時／15 CU；FORMAL 無預設，須 Human 明確填入。其餘0.5小時每fit/stage、10 CU/hour、25% reserve 保留；全新三臂 speed 計畫至少需2.5小時／25 CU加已花時間，因此小上限下計畫檢查會STOP，需Human依實際保守估計另行決策，不能放寬gate。既有舊根帳本不自動搬移／重置；若已有消耗，須保留原 EXPERIMENT_DIR 或先獨立盤點遷移。DRAFT 正式 gate、研究／production authority、runtime observed_at 與 lock 未變。
+
+本輪僅本機 CPU 合成工程證據；沒有上傳 Drive、網路、GPU、Colab、資料取得或研究結果，現場行為仍 UNVERIFIED。此節取代前節的6小時／100 CU、/content優先與舊預設wheel路徑操作描述，保留歷史驗證紀錄。既有 fold resolved-root 邊界與壓縮比兩項 OPEN 限制未處理。Next：獨立審查 patch 與預算設定，核准真實輸入後重新 deliver；現場 Colab 驗證及 Human acceptance 另行處理。詳見 [指南](../../docs/operations/colab-p4.md)、[工程報告](../../reports/v7_p4a_colab_engineering.md)。
+
+## P4a 兩檔 Colab 交付候選 — 2026-11-22
+
+`job-run-mwqr9yiu-8c464e` builder，既有 detached HEAD/base `74795a4a56f25585000d26d281e305381de6230a`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，明確 no-commit 授權保留 patch。[產生器](../../V6/research_lab/p4_bundle.py) 的 `deliver` 一次輸出 `p4a-bundle.zip` 與 `p4a-colab.ipynb`，沿用既有 pack／executor／研究契約，沒有平行流程或新 worktree。ZIP 以內容 identity 去重跨 fold 的 X.npy，manifest 完整邏輯檔案清單加 aliases；安全解壓還原各 fold 的一般檔案並逐份驗 size/SHA。fold 輸入 symlink 只在打包端解析，解壓仍禁止 links，tar 相容與白名單／資源／cache gate 維持。
+
+Notebook第0格集中預算與路徑，預設SPEED_TEST；找 /content 再找Drive、標準庫取內含bootstrap後完整驗證，不需手貼SHA或另傳bootstrap。先自檢環境，已符合契約則略過安裝；cp313 Drive wheel路徑 `MyDrive/Mamba_Wheels_T4_new`，cp312不符仍STOP。兩wheel均缺才使用官方sdist編譯備援（mamba C++20、MAX_JOBS=4）及Mamba2小型前後向冒煙。CUDA gate、DRAFT正式拒絕、既有resume／預算帳本與speed輸出隔離不變。
+
+[Colab runtime契約](../../environments/p4a-colab-runtime.json)已是Human提供的OBSERVED Python3.13.16／torch2.14.1+cu130／CUDA13.0／T4／mamba2.3.2.post1／causal1.7.0；本節取代舊候選「等待填TBD版本」的next action，但不修改原觀測時間，不把Human smoke升格為專案正式GPU證據。本輪只有CPU合成測試／nbformat解析／三項in-memory反證，無網路、GPU、資料取得、正式Data、模型、production、scheduler或研究結果。Colab現場ZIP解壓、編譯儲存格、Drive掛載／持久寫入／下載仍 **UNVERIFIED**。Next：獨立審查patch；另行授權真實bundle打包及Colab現場驗證；FORMAL仍需凍結研究契約。細節與限制見[指南](../../docs/operations/colab-p4.md)、[工程報告](../../reports/v7_p4a_colab_engineering.md)。
+
+## P4a Colab 操作修訂候選 — 2026-11-21
+
+`job-run-mwqi30jf-aa0d7f` builder，既有 detached HEAD/base `36aa27da6e26c1877332c9cdea927e6409c3d105`，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依本輪明確 no-commit 授權留 patch。無 GPU／網路／Colab／正式 Data／模型／production／scheduler 變更，未 commit/push/merge。
+
+Human 已核准 archive／bootstrap 外部 SHA 不再必填：extract 自動印出 archive SHA，提供時嚴格核對；bundle 內逐檔 size/SHA、資源上限、symlink 防護與白名單仍強制。這取代本頁舊輪次「外部 SHA 必填」操作描述，不重標歷史證據。Drive `--wheel-dir` 模式只裝兩個 wheel（no-deps／no-index／find-links），記錄檔名／cp與平台標籤／SHA，標籤不相容或缺失／多版本 STOP；不改 torch 或其他套件。
+
+新增獨立 [Colab runtime 契約](../../environments/p4a-colab-runtime.json)，初始 TBD／UNOBSERVED，待 Human pip list 與 runtime 自檢填實際觀測版本，不猜 torch／CUDA 組合。本機 [P3 參考 lock](../../environments/p4a-colab.requirements.lock.txt) bytes 不改。speed-test 保存逐項 environment_mismatch 與「結果不可與正式環境比較」，正式模式要求 OBSERVED 契約完全相符，CUDA 不可用仍一律 STOP；DRAFT 研究 gate 不變。P4a 三臂須在同一 Colab 環境 identity；與本機 P3 的比較需揭露環境差異。程式／測試／[指南](../../docs/operations/colab-p4.md)／[報告](../../reports/v7_p4a_colab_engineering.md)是工程候選，沒有新研究結果或 Colab acceptance。Next：獨立審查 patch；Human 提供 pip list／runtime 自檢，完成契約觀測後重新 pack，仍須研究凍結與現場 GPU／Drive 驗證。
+
 ## P3 神經模型組合評估結果（探索性）— 2026-11-21
+
+## P4a Colab 工程候選 — 2026-11-21
+
+`job-run-mwqd0vuy-7d9826` builder，既有 detached worktree base `e4f21c3747124f4c6cc46a873eae891697910067`；UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED，依限定授權僅離線程式／CPU合成測試，原候選與第一輪修補已分別提交於 `8cb61c4`、`05cb840`；第二次修補已提交為 `a76e98d`（此後提交狀態以 git log 為準，不在此逐次更新）；未push/merge、無GPU／Colab／網路／正式資料或排程變更。[P4草案](../../tasks/spec-p4a-colab-20261121.md) 與 [機器候選契約](../../tasks/p4a-colab-contract-20261121.json) 均DRAFT；正式入口拒絕DRAFT，沒有研究結果。Human提供筆電熱降頻與Colab授權背景，不是本輪runtime observation。
+
+沿用research_lab訓練器、P3 split／row checks，新增 [bundle](../../V6/research_lab/p4_bundle.py)、[Colab executor](../../V6/research_lab/p4_colab.py)、兩層width64 GRU及可選checkpoint observer。[操作指南](../../docs/operations/colab-p4.md)說明safe-extract、逐檔SHA、exact lock預編譯wheel、rankgauss重建與tag驗證、三臂2epoch×100步speed-test、Drive fit-level續跑／BEST權重及至少25%餘裕雙上限帳本。CU依Human保守費率估算；85°C直接STOP、不等待，未知中斷區間保守扣帳並鎖STOP。partial checkpoints不自動resume或升格best。P3凍結契約、帳本、歷史結果不修改；新增source會改變現checkout的provenance，既有P3 evidence仍須使用原pinned source，不能重標。
+
+第一輪 `job-run-mwqe7o12-d33ef8` fixer 以 `8cb61c4` 為 base 進行審查修補，已由後續流程保存為 `05cb840`，仍 UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。修補 speed 全輸出隔離、解壓資源 gate、executable-cache 排除與 pre-import 清理、completed-fit 必要 schema。規格保留 OPEN 研究決策，已曝光 2021–2025 只作描述性；GPU／ABI／Drive 持久性仍 UNVERIFIED，CPU 工程完成不授予 Colab 或研究接受。
+
+第二輪 `job-run-mwqew35j-886363` 在既有 detached HEAD `05cb840` 修補 raw PAX／GNU header 資源預檢、每次與累計解壓上限、Linux 全路徑 dir_fd／O_NOFOLLOW／O_EXCL 寫入及 bundle 路徑白名單。外部 SHA 必須由 Human 在可信環境記錄並在 Colab 重核；SHA 失守則 bundle 不可信。此輪依 no-commit 指示保留 patch，UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED。最終全套 CPU：**646 passed／1 skipped／4 warnings（161.32s）**；四項記憶體變異皆被殺死。詳見[工程報告](../../reports/v7_p4a_colab_engineering.md)。Next：獨立複審本 patch；Human／Claude 凍結仍 OPEN 的研究決策，後續另行現場驗證 wheel／kernel／Drive。CPU 測試不授予 Colab／正式研究 acceptance。
+
 
 E2 RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED。24 次官方 Mamba2／S-Mamba 風格擬合完成 21 次（14 小時預算用盡，帳本 STOP；缺 2026 折 mamba2 s29、crossstock s17／s29）。確認性 2021–2023 三折神經分數完整，但契約要求 24 次與完整 manifest，故只能做探索性評估：H-P3a（Mamba2 vs C0+）日均 −0.0154% CI [−0.0414%, +0.0084%]、H-P3b（S-Mamba 風格）−0.0240% CI [−0.0595%, +0.0046%]，Holm p .298，兩者「未證實」且方向偏負；十組 IC 配對差神經全部低於 C0+。結果與後續計畫：[reports/v7_p3_portfolio_evaluation.md](../../reports/v7_p3_portfolio_evaluation.md)。評估輸出與腳本在 ignored `.artifacts/p3/explore-21of24/`（SHA-256 `c607522c…4860`）。P3 正式記為未證實／21 of 24。未決：是否核准 P4a（同配方 GRU 對照＋對等調參＋保存檢查點）與 P4b（神經／C0+ 混合，描述性）。教訓：預算須含餘裕、訓練中不得提交 Git（source_commit 在 run identity）、停機監看須用 Python 本體 PID。
 
 # MarketMamba Current State
+
 
 ## P3 修訂3 預算錨點候選 — 2026-11-20
 
