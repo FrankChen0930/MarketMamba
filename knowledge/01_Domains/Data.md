@@ -1,3 +1,11 @@
+## 參考線逐股增量工程候選 — 2026-12-01
+
+[增量報告](../../reports/live_reference_incremental_20261201.md)新增 branch-local raw-prefix reuse：價格（含 FinMind 還原價歷史修訂）、市值及其他逐股來源在舊 cutoff 前逐列比較，bytes／數值／schema／dtype／null 不同即整股重算；全域 macro／US 歷史改變全量。這是 current-vintage 工程比較，不能證明當時可知；source publication／universe／PIT／execution 限制維持。
+
+相同舊來源才可重用 COMPLETE raw batches，原 numeric quarantine 決定有效 keys，missing／invalid observation 不合成零列。完整相交價格區段保留 EWM／OBV／rolling 狀態，原 helpers 的 retained-48 窄路徑不更動凍結欄位；data-dependent macro fallback 另驗實際 prefix，改變則整股失效。新股測試不改 frozen cohort admission。plan／source／payload hashes 加綁 matrix seal，partial 不可消費。
+
+工程產物只在主 checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-dev-20261201/`；正式 Data、V6/models、排程及正在跑的 current cache 未寫入。合成全 190 欄一致；指定 COMPLETE cache 四股 20,780 列 48／190 欄、真實兩 vintage 修訂與 32 股 150,274 列 raw48 比對差異 0。實際 sampled matrix seal 含 plan／replay inventory，714 label NaN 不填零；最終 source／artifact hashes 見報告。全市場 ≤15 分鐘待實測。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
 ## F4 公開投影 v2 與隔離 dry-run — 2026-11-29
 
 [公開契約v2](../../docs/operations/live-reference-data-contract.md)將共用日期／模型／產生時間移到檔頭，rows改六欄等長陣列，percentile四位小數精度；latest另有可交易top30。公開v1讀者須遷移，私有daily與v1投影函式不變。每日大小硬限150,000 bytes，超出STOP，不刪股。BLOCKED空每日列、status含受限原因碼，latest維持最後成功日，前端必須先讀status。

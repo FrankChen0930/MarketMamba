@@ -1,6 +1,15 @@
 ## DataFetch 部分日修補候選 — 2026-12-01
 
 [工程報告](../../reports/fetcher_partial_day_20261201.md)：主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的部分日候選經 schema 修訂，margin／daytrade／generic 六來源依既有 Arrow schema（含欄位順序、型別、Date/date、metadata）驗新日後寫回，舊列不經 pandas round-trip；字串日用 YYYY-MM-DD，無損轉換失敗 WARNING 跳過該日，成功日整日替換。124 項相關測試通過，含兩種日期型別、保留列逐值／IPC bytes、跨日隔離及六份正式 schema 模板；正式 parquet 僅讀 schema、不讀資料列。patch 仍基於正式 main@8b82a68 的 Human dirty working-tree bytes；正式 apply --check 與隔離重建通過。未 apply、回填 Data、取得資料、啟動 DataFetch／GPU、改排程或提交；三個正式 Human 修改保留。最近5個已有日／前20日中位數80%仍是啟發式，未驗證 source PIT、完整 universe 或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；下一步為獨立審查／Human acceptance，production authority 與外部 runtime observation 不變。
+## 參考線增量重建候選 — 2026-12-01
+
+[工程報告](../../reports/live_reference_incremental_20261201.md)與[nightly 補充](../../docs/operations/live-reference-nightly.md)記 bounded CPU patch：逐股舊來源列精確比較；價格／市值等歷史修訂整股失效，全域歷史修訂全量。COMPLETE prefix 重用保留完整相交價格區段；原 quarantine／PIT／B190 數值口徑不變，來源競態在 axes／seal 前 STOP，plan／partition／payload／matrix seal 綁身份。凍結 cohort／模型／threshold 不變。
+
+100 項相關 tests 通過。指定 `inference-data-83fe04ed92d690621611` 於 2026-12-01 01:10:29+08:00 首次觀測 COMPLETE 後才讀；4 股 20,780 列全 48／190 欄位元差異 0，native plan／resume 通過；真實 F3d→新 vintage 的 holdings／macro 歷史修訂 full 4、差異 0。指定基底 32 股 150,274 列 raw48 差異 0，batch 23.564 秒；4 股實際 matrix seal 18 檔／20,780×190 差異 0，714 個 label NaN 保留，拒絕 incomplete replay，重驗 seal 不變。主 checkout證據 `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-dev-20261201/` 以 final_checks／audits／hashes 優先。
+
+raw replay 單批推估約 359 秒不含其他 stage，也不是全市場 ≤15 分鐘實測；4 股 B190 是共同抽樣 universe，不能宣稱 full-cohort aggregates／strict PIT／trading 已驗。Next：獨立審查與 Human acceptance，完整 nightly timing 另行授權觀測。
+
+沿用 detached `builder_live_incremental@8175b1e`；Human no-commit／push／merge／GPU／資料取得／production／排程／deploy／agents，保留九檔 dirty patch及主 checkout handoff.patch。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；沒有操作既有 current 流程或刷新 Scheduler observation。此段只補 branch-local 工程狀態，model／production authority 不變。
 
 ## P4e 決定 — 2026-11-30
 

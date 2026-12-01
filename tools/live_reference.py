@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 import shutil
 import tempfile
+import time
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -253,28 +254,55 @@ def current_matrix(root, reference):
     from tools.step3 import sha256
     from tools import live_reference_train as train
     training=Path(reference['matrix_dir']);sources=json.loads((training/'sources.json').read_text())
+    started=time.monotonic()
     current=[];same=True
     for record in sources['files']:
         if record.get('missing'):
-            current.append({'name':record['name'],'missing':True});continue
+            from V6.experimental.v7_integrated_train import RAW_SOURCES
+            candidate=train.SOURCE/'Data/processed_v6'/RAW_SOURCES[record['name']]
+            if candidate.exists():
+                current.append({'name':record['name'],'sha256':sha256(candidate)});same=False
+            else:current.append({'name':record['name'],'missing':True})
+            continue
         src=record['source'];digest=sha256(src['path'])
         current.append({'name':record['name'],'sha256':digest})
         same &= digest==src['sha256']
-    if same:return training
-    digest=hashlib.sha256(json.dumps(current,sort_keys=True).encode()).hexdigest()
+    if same:
+        train.matrix(training)
+        print('current_matrix reason EXACT_TRAINING_SOURCES seconds',round(time.monotonic()-started,3),flush=True)
+        return training
+    implementation={p:sha256(Path(__file__).resolve().parents[1]/p) for p in
+        (*train.NUMERIC_IMPLEMENTATION,'tools/live_reference_incremental.py','tools/live_reference_train.py','tools/live_reference_calendar.py')}
+    digest=hashlib.sha256(json.dumps(dict(sources=current,implementation=implementation,reference_sources=sha256(training/'sources.json')),sort_keys=True).encode()).hexdigest()
     out=Path(root)/('inference-data-'+digest[:20])
     out.mkdir(parents=True,exist_ok=True)
+    expected={r['name']:r.get('sha256') for r in current}
+    def verify_refresh_identity(stage):
+        sealed=json.loads((out/'sources.json').read_text())
+        actual={r['name']:(None if r.get('missing') else r['snapshot']['sha256']) for r in sealed['files']}
+        if actual!=expected:raise ValueError('STOP current source changed during '+stage)
     with exclusive(out):
         if not (out/'matrix_complete.json').exists():
-            print('Current data changed; complete CPU feature rebuild:',str(out),flush=True)
-            if not (out/'sources.json').exists():train.snapshot(out)
-            if not (out/'axes.json').exists():train.prepare_axes(out)
-            train.replay(out,4);train.matrix(out)
-        sealed=json.loads((out/'sources.json').read_text())
-        expected={r['name']:r.get('sha256') for r in current}
-        for r in sealed['files']:
-            if not r.get('missing') and expected[r['name']]!=r['snapshot']['sha256']:
-                raise ValueError('STOP current source changed during refresh')
+            print('Current data changed; sealed incremental CPU refresh:',str(out),flush=True)
+            for stage,action,marker in (('snapshot',train.snapshot,'sources.json'),('axes',train.prepare_axes,'axes.json')):
+                tick=time.monotonic()
+                if not (out/marker).exists():action(out)
+                print('stage',stage,'seconds',round(time.monotonic()-tick,3),flush=True)
+                if stage=='snapshot':verify_refresh_identity('snapshot')
+            # Only discover COMPLETE caches; never inspect partial contents.
+            candidates=[p for p in Path(root).glob('inference-data-*') if p!=out and (p/'matrix_complete.json').is_file()]
+            candidates.sort(key=lambda p:(p/'matrix_complete.json').stat().st_mtime,reverse=True)
+            previous=candidates[0] if candidates else training
+            print('incremental baseline candidate',str(previous),flush=True)
+            tick=time.monotonic();train.replay(out,4,previous=previous)
+            print('stage replay_with_plan seconds',round(time.monotonic()-tick,3),flush=True)
+            tick=time.monotonic();train.matrix(out)
+            print('stage matrix seconds',round(time.monotonic()-tick,3),flush=True)
+        else:
+            train.matrix(out)  # Reverify every sealed payload before consumption.
+        verify_refresh_identity('refresh')
+    elapsed=time.monotonic()-started
+    print('stage current_matrix seconds',round(elapsed,3),'OVER_15_MIN' if elapsed>900 else 'WITHIN_15_MIN',flush=True)
     return out
 
 

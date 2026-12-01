@@ -208,6 +208,33 @@ def replay_worker(out_string, begin, count=32):
     directory=out/'batches';directory.mkdir(exist_ok=True)
     target=directory/f'{begin:04d}.parquet';marker=target.with_suffix('.json')
     request=sha256(out/'sources.json')
+    if (out/'incremental_plan.json').exists():
+        from tools import live_reference_incremental as inc
+        proof=json.loads((out/'incremental_plan.json').read_text())
+        inc.verify_record(proof['sources']);inc.verify_record(proof['implementation'])
+        for record in proof['inputs']:inc.verify_record(record)
+        plan_identity=sha256(out/'incremental_plan.json')
+        if marker.exists():
+            m=json.loads(marker.read_text())
+            if (m['source_identity']!=request or m.get('incremental_identity')!=plan_identity
+                    or m.get('status')!='COMPLETE' or m.get('codes')!=list(map(str,codes))
+                    or m.get('begin')!=begin or sha256(target)!=m['file']['sha256']):
+                raise ValueError('STOP incremental batch identity')
+            return begin,m['rows'],0.
+        reasons={str(c):proof['reasons'][str(c)] for c in codes}
+        tail=[str(c) for c in codes if not reasons[str(c)]]
+        prefix=inc.prefix_for(proof,tail) if tail else pd.DataFrame(columns=['Date','stock_id']+live.feature_names()[:48])
+        member=pd.read_parquet(out/'membership.parquet',filters=[('stock_id','in',list(codes))])
+        result=inc.rebuild(replay_sources(out,codes),days,member,prefix,proof['cutoff'],reasons)
+        tail=[str(c) for c in codes if not reasons[str(c)]]
+        tmp=target.with_suffix('.partial');result.to_parquet(tmp,index=False)
+        with tmp.open('rb') as stream:os.fsync(stream.fileno())
+        os.replace(tmp,target)
+        atomic_json(marker,dict(status='COMPLETE',source_identity=request,incremental_identity=plan_identity,reasons=reasons,
+                    begin=begin,codes=list(map(str,codes)),
+                    file=identity(target),rows=len(result),seconds=time.monotonic()-started,
+                    tail_stocks=len(tail),full_stocks=len(codes)-len(tail)))
+        return begin,len(result),round(time.monotonic()-started,1)
     if marker.exists():
         m=json.loads(marker.read_text())
         if m['source_identity']!=request or sha256(target)!=m['file']['sha256']:raise ValueError('STOP batch identity')
@@ -251,13 +278,23 @@ def replay_worker(out_string, begin, count=32):
     return begin,len(result),round(time.monotonic()-started,1)
 
 
-def replay(out, workers):
-    verify_f3_prefix(out)
+def replay(out, workers, previous=None):
+    started=time.monotonic()
+    if previous is not None:
+        from tools import live_reference_incremental as inc
+        inc.prepare_plan(out,previous)
+    elif not (out/'incremental_plan.json').exists():
+        verify_f3_prefix(out)
     codes=np.load(out/'codes.npy')
     with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context('spawn')) as pool:
         futures=[pool.submit(replay_worker,str(out),b) for b in range(0,len(codes),32)]
         for n,f in enumerate(as_completed(futures),1):
-            begin,rows,seconds=f.result();print('replay',n,'/',len(futures),'begin',begin,'rows',rows,'seconds',seconds,flush=True)
+            begin,rows,seconds=f.result()
+            elapsed=time.monotonic()-started;estimate=elapsed*len(futures)/n
+            print('replay timing elapsed_seconds',round(elapsed,1),'estimated_total_seconds',round(estimate,1),
+                  'OVER_15_MIN' if estimate>900 else 'WITHIN_ESTIMATE',flush=True)
+            print('replay',n,'/',len(futures),'begin',begin,'rows',rows,'seconds',seconds,flush=True)
+    print('stage replay seconds',round(time.monotonic()-started,3),flush=True)
     markers=[out/'batches'/f'{b:04d}.json' for b in range(0,len(codes),32)]
     write_json(out/'replay_complete.json',dict(status='COMPLETE',batches=[identity(p) for p in markers]))
 
@@ -308,6 +345,9 @@ def matrix(out):
             if sha256(r['path'])!=r['sha256']:raise ValueError('STOP sealed matrix file identity')
         print('matrix verified existing immutable',saved['shape'],flush=True);return
     if not (out/'replay_complete.json').exists():raise ValueError('STOP incomplete replay')
+    if (out/'incremental_plan.json').exists():
+        from tools import live_reference_incremental as inc
+        for record in json.loads((out/'incremental_plan.json').read_text())['inputs']:inc.verify_record(record)
     # Independent implementation identity gate for the reused F2 prefix. The
     # approved gate edits do not alter replay/materialization numeric bodies.
     repo=Path(__file__).resolve().parents[1]
@@ -333,7 +373,9 @@ def matrix(out):
     for r in records:
         if sha256(r['path'])!=r['sha256']:raise ValueError('STOP marker hash')
         m=json.loads(Path(r['path']).read_text());p=m['file']
-        if m['source_identity']!=sha256(out/'sources.json') or sha256(p['path'])!=p['sha256']:raise ValueError('STOP batch hash')
+        if m.get('status')!='COMPLETE' or m['source_identity']!=sha256(out/'sources.json') or sha256(p['path'])!=p['sha256']:raise ValueError('STOP batch hash')
+        if (out/'incremental_plan.json').exists() and m.get('incremental_identity')!=sha256(out/'incremental_plan.json'):
+            raise ValueError('STOP incremental matrix batch plan')
         pieces.append(pd.read_parquet(p['path']))
     base=pd.concat(pieces,ignore_index=True).sort_values(['Date','stock_id']).reset_index(drop=True);del pieces;gc.collect()
     if base.duplicated(['Date','stock_id']).any():raise ValueError('STOP duplicate base')
@@ -368,8 +410,10 @@ def matrix(out):
     implementation=[identity(repo/p) for p in ('tools/live_reference_features.py','tools/step3.py','tools/step3_runner.py',
         'V6/research_lab/c0plus.py','V6/experimental/v7_integrated_train.py','V6/experimental/v7_integrated_data_quality.py',
         'V6/experimental/v7_integrated_point_in_time.py','V6/experimental/v7_corrected_e5_matrix.py','V6/marketmamba/data/feature_engineer.py')]
-    write_json(out/'matrix_complete.json',dict(status='COMPLETE',shape=list(target.shape),feature_order=names,implementation=implementation,
+    write_json(out/'matrix_complete.json',dict(status='COMPLETE',shape=list(target.shape),feature_order=names,implementation=implementation+[identity(repo/'tools/live_reference_incremental.py')],
          sources=identity(out/'sources.json'),files=[identity(out/p) for p in ('B190.npy','base48.npy','labels.npy','keys.parquet','eligible.npy','calendar.npy','raw_calendar.npy','codes.npy','date_idx.npy','stock_idx.npy','monthly.npy','membership.parquet','axes.json','calendar_validation.json','calendar_lineage.parquet','calendar_quarantine.parquet')]
+         +[identity(out/'replay_complete.json')]
+         +([identity(out/'incremental_plan.json')] if (out/'incremental_plan.json').exists() else [])
          +([identity(out/'f3_prefix_reuse.json')] if (out/'f3_prefix_reuse.json').exists() else [])))
 
 

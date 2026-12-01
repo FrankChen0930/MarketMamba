@@ -1,6 +1,11 @@
 ## DataFetch 部分日候選的證據邊界 — 2026-12-01
 
 [報告](../../reports/fetcher_partial_day_20261201.md)與主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的 baseline-identity.json／production.patch／manifest.json 綁正式 dirty working-tree bytes 與隔離候選；schema-templates.json 只綁六個 parquet 的唯讀 schema metadata，不含正式資料列。schema-tests-final.log／schema-validation.json 記錄124項工程測試與apply --check；margin／daytrade／generic 六來源寫回須保持既有 Arrow schema，無損轉換失敗跳過該日。本次證據取代候選初輪69測試的目前驗證狀態，原測試log保留為歷史；不能證明正式執行、資料內容正確、完整 universe、source PIT 或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未修改正式程式／Data／排程／machine authority，schema observation 不刷新 scheduler／deployment observed_at，未 supersede production 或歷史 artifact authority。
+## 參考線增量 cache 的工程權威界線 — 2026-12-01
+
+[增量報告](../../reports/live_reference_incremental_20261201.md)與[nightly 補充](../../docs/operations/live-reference-nightly.md)描述指派 worktree 的未整合候選；數值仍以原 `replay_base`／numeric quarantine／PIT aligner／materializer／Step3 B190 builders 及 executable tests 為準。新增 incremental helper 不取代凍結 contract／cohort／模型選擇／來源 gate，亦不把來源歷史一致性提升為 PIT 或 execution 證明。
+
+只有 COMPLETE 且來源／檔案／implementation／日曆可驗證的 baseline 可重用；新 plan 與每批 source／payload hashes、完整 matrix seal 優先於檔名與存在性。歷史改寫逐股失效，全域歷史改寫全量；缺／壞 prefix STOP，未知 fallback 保守重算。100 項 tests、指定 COMPLETE cache 四股 48／190 與真實兩 vintage／32 股 raw48 比對差異 0，以及 18 檔 sampled matrix seal 只證明工程候選；抽樣速度不等於全市場 ≤15 分鐘驗收。證據位於主 checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-dev-20261201/`；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不 repin machine authority-map，不改既有 current cache／production／scheduler authority，不刷新外部 observation。
 
 ## P4e 已曝光歷史評估證據邊界 — 2026-11-30
 

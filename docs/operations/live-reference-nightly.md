@@ -1,3 +1,21 @@
+# 增量 cache 工程候選 — 2026-12-01
+
+本節是指派 builder 的未整合 patch：`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。不代表正在執行的 nightly 已採用，不改排程／timeout／模型／production authority。[工程報告](../../reports/live_reference_incremental_20261201.md)記實驗及限制；完成工程不等於 Human acceptance。
+
+`current_matrix()` 在來源更新後建立新的內容定址 cache，identity 包含來源、reference sources 及 numerical／incremental implementation hashes。持有原 exclusive lock，依序 snapshot、axes、incremental plan、replay、matrix seal；舊目錄不寫入。僅從已有 COMPLETE marker 的 inference cache 選基底，沒有則用 reference model 的訓練 matrix；驗完整來源／檔案／implementation／日曆後才准重用。不相容時全量並記原因；缺 marker 的 partial cache 不可消費。
+
+來源角色採明確對照，未知來源採全域失效，不因供應商增加 stock_id 欄就改判逐股。逐股來源在前版日期範圍逐列精確比較（含價格、市值、其他來源、schema／dtype／null／signed zero）；舊列相同則重用封存 prefix，只 materialize 新日期，該股歷史改寫則重算其全部保留歷史；全域歷史變動全量。新股票不重用舊 prefix，但 cohort 仍由原 frozen membership 決定，沒有新 admission。原 quarantine 的缺價／無效列維持缺列，不新增零向量。
+
+RSI／ATR／KD／OBV 的歷史狀態不可用固定 lookback 近似；尾端只刪去完全不相交的舊價格區段，相交區段完整保留，沿用 `replay_base(required_from=...)`。新 retained-48 builder 使用原 helpers，略過凍結規格早已排除的財報／targets，市值仍交原 PIT aligner；已排除財報來源仍驗 SHA／歷史／日期，但不在每段價格重複切片。macro 等 data-dependent fallback 可能讓 append 改變舊輸出，因此相交區段會先核對實際 prefix，差異轉為整股重算並記 `NONCAUSAL_HELPER_PREFIX_CHANGED`。
+
+`incremental_plan.json` 是每批 identity 的一部分；marker 綁 source／plan／parquet SHA 及 begin／股票分組。plan 亦綁當次 axes／raw calendar／codes／membership；新輸入壞 seal 直接 STOP，不降級成基底不相容的全量 fallback。部分 parquet 不代表完成；完整 matrix seal 加綁 replay inventory 及 plan。中斷後只在同 identity 下續批，壞 seal／prefix key 不吻合則 STOP。
+
+原 nightly stdout log 新增：snapshot／axes／plan／replay／matrix／總秒數、full／tail 股數與原因、逐批 elapsed／estimated_total_seconds。估計超過 900 秒標 `OVER_15_MIN`／`OVER_15_MIN_RISK`，不因超時放寬 gate。**全市場 ≤15 分鐘仍須實測，單股／抽樣不能當作 SLA 驗收。** 本輪只在 `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-dev-20261201/` 寫私有工程證據，未碰 `current/` 的既有目錄。
+
+---
+
+以下保留 2026-11-29 的 F4 工程交接；「未啟用」是當時狀態，不作 2026-12-01 的外部 runtime 觀測。Human 本輪指出既有 nightly 正在處理新 cache；本候選沒有操作該流程，也不刷新 Scheduler observation。
+
 # 每晚參考線編排（F4，待整合、未啟用）
 
 這套工具把「本機補算 → 模擬帳本 → 公開資料包 → live-results」串起來。現在只有程式、離線測試與 dry-run，**沒有註冊排程、沒有發布**，也不是 Human acceptance。工程狀態 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。資料語義仍依 [決定](../../tasks/decision-live-reference-20261128.md)及 [v2 公開契約](live-reference-data-contract.md)，不能用此參考線調整前瞻家族。
