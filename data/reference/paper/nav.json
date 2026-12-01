@@ -7,6 +7,13 @@
       "benchmark_nav": 1016607.9214347277,
       "return_since_inception": 0.03508337338851475,
       "benchmark_return_since_inception": 0.016607921434727668
+    },
+    {
+      "date": "2026-12-01",
+      "nav": 1114785.0289051153,
+      "benchmark_nav": 1048779.8998760171,
+      "return_since_inception": 0.11478502890511533,
+      "benchmark_return_since_inception": 0.04877989987601716
     }
   ]
 }
