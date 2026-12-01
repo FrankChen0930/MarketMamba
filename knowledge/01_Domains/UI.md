@@ -32,6 +32,12 @@ API responses and user-facing visualizations only when a verified publication/de
 
 The current tree exposes legacy application entry points and an additive read-only `GET /api/v7/status` route with `/v7/status` page. It reads a versioned local health summary and projects only public state, decision, identifier, timestamp and counts. It does not publish predictions or establish a deployed V7 UI. The production audit separately proposes atomic publication and a V7 paper/shadow surface.
 
+## Branch-local reference page candidate — 2026-12-01
+
+The assigned `builder_frontend_reference` worktree adds `/reference` and a Home entry, consuming only the public `live-results/data/reference` schema v2 files. Status precedes ranking admission; latest/date/daily consistency checks reject mismatches. Paper NAV, benchmark, holdings and trades remain simulation evidence. Legacy sections remain reachable with the 2026-08-24 stopped-update notice. The frontend embeds only public calendar names/hashes/closure dates for 2026–2027; unknown calendar identity fails closed for freshness. Temporary closures and observed makeup sessions are not available in the public bundle.
+
+This is `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`, with local build, offline checks and HTTP preview evidence only. Browser interaction remains unverified because installed Chromium lacks a system library. No backend, runtime observation, production authority or deployment changed. See [candidate report](../../reports/frontend_reference_page_20261201.md).
+
 ## Evidence Classes
 
 - Checked-in route/component: implementation capability.

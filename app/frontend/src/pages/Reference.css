@@ -1,0 +1,35 @@
+.reference-page { display: flex; flex-direction: column; gap: var(--space-5); padding-bottom: var(--space-7); min-width: 0; }
+.reference-header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.reference-header h1 { font-size: 30px; margin-bottom: var(--space-2); }
+.reference-header p, .reference-note { color: var(--text-secondary); }
+.reference-section { padding: var(--space-5); min-width: 0; }
+.reference-section h2 { font-size: 20px; margin-bottom: var(--space-4); }
+.reference-section h2 span { font-size: 14px; color: var(--text-secondary); margin-left: var(--space-2); }
+.reference-section h3 { font-size: 16px; margin: var(--space-5) 0 var(--space-3); }
+.reference-section p { margin: var(--space-3) 0; max-width: 85ch; line-height: 1.8; }
+.reference-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-5); margin: var(--space-4) 0; }
+.reference-facts dt { color: var(--text-secondary); font-size: 12px; margin-bottom: var(--space-2); }
+.reference-facts dd { font-size: 16px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.reference-warning { display: flex; gap: var(--space-3); padding: var(--space-4); border-left: 3px solid var(--accent-amber); background: rgba(255,165,0,.07); line-height: 1.8; }
+.reference-warning svg { flex-shrink: 0; margin-top: 4px; color: var(--accent-amber); }
+.reference-caution { color: var(--accent-amber); }
+.reference-note { font-size: 12px; overflow-wrap: anywhere; }
+.reference-id { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 12px; }
+.reference-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-4); color: var(--accent-blue); background: var(--bg-panel-2); border: 1px solid var(--border-bright); border-radius: var(--radius-sm); cursor: pointer; font: inherit; }
+.reference-button:hover { background: var(--bg-hover); }
+.reference-button:disabled { opacity: .65; cursor: wait; }
+.reference-page :focus-visible, .reference-entry:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; }
+.reference-scroll { overflow: auto; max-height: 560px; margin: var(--space-4) 0; }
+.reference-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; font-variant-numeric: tabular-nums; }
+.reference-table caption { text-align: left; color: var(--text-secondary); padding-bottom: var(--space-3); }
+.reference-table th, .reference-table td { padding: var(--space-3); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.reference-table th { background: var(--bg-panel-2); position: sticky; top: 0; z-index: 1; }
+.reference-table tr:hover td { background: var(--bg-hover); }
+.reference-empty { padding: var(--space-5) 0; color: var(--text-secondary); }
+.reference-chart { height: 320px; width: 100%; margin: var(--space-5) 0; }
+.reference-filter { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-5); }
+.reference-filter select { color: var(--text-primary); background: var(--bg-panel-2); border: 1px solid var(--border); border-radius: var(--radius-sm); min-height: 44px; padding: var(--space-2); font: inherit; }
+.reference-section summary { padding: var(--space-3) 0; cursor: pointer; }
+.reference-entry { display: block; padding: var(--space-5); border: 1px solid var(--border-bright); border-left: 4px solid var(--accent-blue); border-radius: var(--radius-md); background: var(--bg-panel); color: var(--text-primary); text-decoration: none; }
+.reference-entry strong { display: block; font-size: 22px; margin-bottom: var(--space-2); color: var(--accent-blue); }
+@media (max-width: 600px) { .reference-section { padding: var(--space-4); } .reference-chart { height: 280px; } }

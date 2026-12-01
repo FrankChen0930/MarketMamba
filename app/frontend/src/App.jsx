@@ -3,6 +3,7 @@ import './index.css';
 import './layout.css';
 import AppLayout    from './components/AppLayout';
 import Home         from './pages/Home';
+import Reference from './pages/Reference';
 import QuantAnalysis from './pages/QuantAnalysis';
 import MarketView   from './pages/MarketView';
 import Pipeline      from './pages/Pipeline';
@@ -42,6 +43,7 @@ function App() {
       <Routes>
         <Route path="/" element={<AppLayout />}>
           <Route index element={<Home />} />
+          <Route path="reference" element={<Reference />} />
 
           {/* 高信念量化模型 */}
           <Route path="conviction" element={<ConvictionLayout />}>

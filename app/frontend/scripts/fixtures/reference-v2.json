@@ -1,0 +1,291 @@
+{
+  "source_commit": "311e3d23c8583961b861a77fdb3f8bac190cb140",
+  "files": {
+    "status": {
+      "path": "status.json",
+      "sha256": "0ef6f58854a5f17716fe3bb0520e3e026c1dca96819cdb82af5d76eb4995d118"
+    },
+    "latest": {
+      "path": "latest.json",
+      "sha256": "e6aff31c935e7aad648d686990edd324302dd74ecabf03f94c615ab4c8d5ee87",
+      "original_rows": 1685
+    },
+    "daily": {
+      "path": "daily/2026-11-30.json",
+      "sha256": "21dc785e82202aeb6d062e83b444bb48232c5eafe7a9533927a52ed71598e4ed",
+      "original_rows": 1685
+    },
+    "nav": {
+      "path": "paper/nav.json",
+      "sha256": "35eac14834a648553a96e957f54c19c64ff3f4c85edc6aa31564be20add106f3",
+      "original_rows": 1
+    },
+    "holdings": {
+      "path": "paper/holdings.json",
+      "sha256": "956e77cf44ad2d1535cc050816978da77a8325f2a4abb3f4d7daf839cd2243d7",
+      "original_rows": 1030
+    },
+    "trades": {
+      "path": "paper/trades.json",
+      "sha256": "a56a3347df7ebc0c5e478218cef52f92ecd3c50c3bf028c5fc587b960aa3af93",
+      "original_rows": 1030
+    }
+  },
+  "status": {
+    "schema_version": 2,
+    "reference_status": "OK",
+    "reasons": [],
+    "latest_signal_date": "2026-11-30",
+    "paper_status": "ACTIVE",
+    "paper_as_of": "2026-12-01",
+    "paper_start_date": "2026-11-30",
+    "pending_open": null,
+    "signal_count": 21,
+    "late_signal_count": 20,
+    "evidence_class": "REFERENCE_ONLY_CURRENT_VINTAGE_NOT_PIT_CERTIFIED",
+    "amount_proxy": "adjusted_close_x_volume",
+    "policy": {
+      "initial_capital": 1000000.0,
+      "top_n": 30,
+      "rebalance_sessions": 20,
+      "fractional_shares": true,
+      "commission": 0.001425,
+      "sell_tax": 0.003,
+      "slippage": 0.001,
+      "amount_proxy": "adjusted_close_x_volume",
+      "missing_price_policy": "T6_LAST_CLOSE_FIRST_UNAVAILABLE_CLOSE",
+      "evidence_class": "REFERENCE_PAPER_CURRENT_VINTAGE_NOT_EXECUTABLE_NOT_PIT_CERTIFIED"
+    },
+    "disclaimer": "僅供研究與模擬參考，非投資建議。"
+  },
+  "latest": {
+    "schema_version": 2,
+    "date": "2026-11-30",
+    "model_id": "b190-reference-2026-10-30-s17-dc7a22309c90+b190-reference-2026-10-30-s29-dc7a22309c90+b190-reference-2026-10-30-s43-dc7a22309c90",
+    "generated_at": "2026-12-01T03:25:02.468721+08:00",
+    "late": false,
+    "amount_proxy": "adjusted_close_x_volume",
+    "calendar_source": {
+      "policy": "weekday_minus_official_closures_observed_makeup",
+      "supported_years": [
+        2026,
+        2027
+      ],
+      "files": [
+        {
+          "name": "window34-calendar.json",
+          "sha256": "2b12282a166d3339dfe05e1f9a0937e76887120b4eeb0180ddf9d7fd73cde4d2"
+        },
+        {
+          "name": "w17-holidays.json",
+          "sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390"
+        },
+        {
+          "name": "twse_holidaySchedule_roc116_fetched20261129.json",
+          "sha256": "df6e0f8fac14030c1cd2d7fd49ee915f9365d49b9d833c588d121567d49c0281"
+        }
+      ]
+    },
+    "rows": {
+      "stock_id": [
+        "3081",
+        "3363",
+        "6274",
+        "4979"
+      ],
+      "name": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rank": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "percentile": [
+        1.0,
+        0.9994,
+        0.9988,
+        0.9982
+      ],
+      "tradable": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "data_gaps": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "top30": [
+      {
+        "stock_id": "3081",
+        "name": "",
+        "rank": 1
+      },
+      {
+        "stock_id": "3363",
+        "name": "",
+        "rank": 2
+      },
+      {
+        "stock_id": "6274",
+        "name": "",
+        "rank": 3
+      }
+    ]
+  },
+  "daily": {
+    "schema_version": 2,
+    "date": "2026-11-30",
+    "model_id": "b190-reference-2026-10-30-s17-dc7a22309c90+b190-reference-2026-10-30-s29-dc7a22309c90+b190-reference-2026-10-30-s43-dc7a22309c90",
+    "generated_at": "2026-12-01T03:25:02.468721+08:00",
+    "late": false,
+    "amount_proxy": "adjusted_close_x_volume",
+    "calendar_source": {
+      "policy": "weekday_minus_official_closures_observed_makeup",
+      "supported_years": [
+        2026,
+        2027
+      ],
+      "files": [
+        {
+          "name": "window34-calendar.json",
+          "sha256": "2b12282a166d3339dfe05e1f9a0937e76887120b4eeb0180ddf9d7fd73cde4d2"
+        },
+        {
+          "name": "w17-holidays.json",
+          "sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390"
+        },
+        {
+          "name": "twse_holidaySchedule_roc116_fetched20261129.json",
+          "sha256": "df6e0f8fac14030c1cd2d7fd49ee915f9365d49b9d833c588d121567d49c0281"
+        }
+      ]
+    },
+    "rows": {
+      "stock_id": [
+        "3081",
+        "3363",
+        "6274",
+        "4979"
+      ],
+      "name": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "rank": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "percentile": [
+        1.0,
+        0.9994,
+        0.9988,
+        0.9982
+      ],
+      "tradable": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "data_gaps": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "nav": {
+    "schema_version": 2,
+    "rows": [
+      {
+        "date": "2026-11-30",
+        "nav": 1035083.3733885149,
+        "benchmark_nav": 1016607.9214347277,
+        "return_since_inception": 0.03508337338851475,
+        "benchmark_return_since_inception": 0.016607921434727668
+      }
+    ]
+  },
+  "holdings": {
+    "schema_version": 2,
+    "rows": [
+      {
+        "book": "strategy",
+        "stock_id": "2327",
+        "shares": 92.24035582868147,
+        "market_value": 34405.65272409819
+      },
+      {
+        "book": "strategy",
+        "stock_id": "2351",
+        "shares": 283.00126192544394,
+        "market_value": 34809.155216829604
+      },
+      {
+        "book": "strategy",
+        "stock_id": "2455",
+        "shares": 110.10810687496578,
+        "market_value": 34739.1077190517
+      }
+    ]
+  },
+  "trades": {
+    "schema_version": 2,
+    "rows": [
+      {
+        "book": "strategy",
+        "date": "2026-11-30",
+        "stock_id": "3363",
+        "side": "BUY",
+        "shares": 122.25238336852817,
+        "price": 272.272,
+        "notional": 33285.9009245159,
+        "commission": 47.43240881743517,
+        "tax": 0.0,
+        "reason": "REBALANCE",
+        "signal_date": "2026-11-27"
+      },
+      {
+        "book": "strategy",
+        "date": "2026-11-30",
+        "stock_id": "8358",
+        "side": "BUY",
+        "shares": 120.48060969652055,
+        "price": 276.27599999999995,
+        "notional": 33285.9009245159,
+        "commission": 47.43240881743517,
+        "tax": 0.0,
+        "reason": "REBALANCE",
+        "signal_date": "2026-11-27"
+      },
+      {
+        "book": "strategy",
+        "date": "2026-11-30",
+        "stock_id": "6531",
+        "side": "BUY",
+        "shares": 61.126191684264086,
+        "price": 544.544,
+        "notional": 33285.9009245159,
+        "commission": 47.43240881743517,
+        "tax": 0.0,
+        "reason": "REBALANCE",
+        "signal_date": "2026-11-27"
+      }
+    ]
+  }
+}

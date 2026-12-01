@@ -1,3 +1,7 @@
+## 參考線前端頁候選 — 2026-12-01
+
+[工程報告](../../reports/frontend_reference_page_20261201.md)：指派 `builder_frontend_reference` detached worktree（base `b640b2f`）新增 `/reference`，首頁主要入口／主導覽連入，V6.2／V6.1／Conviction 保留並明示最後資料 2026-08-24。僅讀公開 `live-results/data/reference` schema v2，狀態先行、欄式排名前50／展開全部、NAV／基準／持股／交易與 policy；BLOCKED 與最新成功日分開，日曆身份匹配才判定 >3 已收盤交易日過期。參考線非 PIT 認證、模擬非可執行，不推定公開網站已更新。16 組離線檢查與4個既有前端測試檔通過，build 通過，lint 與 HEAD 同為58 errors／3 warnings、無新增；本機預覽 `/reference` HTTP 200，未完成瀏覽器互動驗證（Chromium缺系統函式庫）。日曆2026／2027僅有官方休市，公開資料未含臨時休市／observed補班日；跨檔無原子版本身份。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未commit／push／merge／部署／改後端／Data／排程／模型／GPU，production authority與runtime observation不變。Next：獨立審查與Human acceptance後另行決定整合／部署。
+
 ## DataFetch 部分日修補候選 — 2026-12-01
 
 [工程報告](../../reports/fetcher_partial_day_20261201.md)：主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的部分日候選經 schema 修訂，margin／daytrade／generic 六來源依既有 Arrow schema（含欄位順序、型別、Date/date、metadata）驗新日後寫回，舊列不經 pandas round-trip；字串日用 YYYY-MM-DD，無損轉換失敗 WARNING 跳過該日，成功日整日替換。124 項相關測試通過，含兩種日期型別、保留列逐值／IPC bytes、跨日隔離及六份正式 schema 模板；正式 parquet 僅讀 schema、不讀資料列。patch 仍基於正式 main@8b82a68 的 Human dirty working-tree bytes；正式 apply --check 與隔離重建通過。未 apply、回填 Data、取得資料、啟動 DataFetch／GPU、改排程或提交；三個正式 Human 修改保留。最近5個已有日／前20日中位數80%仍是啟發式，未驗證 source PIT、完整 universe 或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；下一步為獨立審查／Human acceptance，production authority 與外部 runtime observation 不變。

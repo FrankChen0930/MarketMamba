@@ -91,3 +91,13 @@
 4. **成交金額**：processed_v6 沒有成交金額欄，可交易篩選改用近似值。
    - 20 日均額 ≈ 平均(還原收盤 × 成交股數)；價格門檻用還原收盤。
    - 標記為 `amount_proxy=adjusted_close_x_volume`，並在報告中說明，除息股的價格會略被低估。
+
+## 更正與上線（2026-12-01，Human：「幫我把東西都上線吧」、指定 https://market-mamba-pi.vercel.app/）
+
+- 更正 2026-11-29 補充決定：該段說「實際上線的前端是 PersonalOS」，是協調者誤判。Human 指定的公開網站 market-mamba-pi.vercel.app 由本 repo 的 `app/frontend` 部署（Vercel，push main 自動部署）。
+- PersonalOS 仍不修改。
+- 上線內容：
+  - `app/frontend` 新增 `/reference` 參考線頁，直接讀 `live-results` 分支的公開 JSON。
+  - 舊的 V6.2、V6.1 與高信念頁面標示「已停更（最後資料 2026-08-24）」。
+  - Render 後端不改。
+- 依 Human 授權，研究分支合併到 main 並推送，以觸發部署。
