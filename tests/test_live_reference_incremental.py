@@ -188,9 +188,9 @@ def test_current_matrix_discovers_only_complete_baseline_and_resumes(tmp_path,mo
     monkeypatch.setattr(train,'snapshot',snapshot);monkeypatch.setattr(train,'prepare_axes',axes)
     monkeypatch.setattr(train,'replay',replay);monkeypatch.setattr(train,'matrix',matrix)
     out=runtime.current_matrix(root,dict(matrix_dir=str(training)))
-    assert calls==[complete] and out not in (complete,partial)
+    assert calls==[complete,'verified'] and out not in (complete,partial)
     assert runtime.current_matrix(root,dict(matrix_dir=str(training)))==out
-    assert calls==[complete,'verified']
+    assert calls==[complete,'verified','verified']
 
 
 @pytest.mark.parametrize('source', ['market_value','securities','holdings'])

@@ -1,3 +1,17 @@
+## 參考線個股視窗與公開摘要候選 — 2026-12-02
+
+[工程報告](../../reports/frontend_v3_20261202.md)與[公開資料契約](../../docs/operations/live-reference-data-contract.md)界定 `builder_frontend_v3b` 的未提交候選：latest／daily 的 close 僅在訊號日等於 FinMind prices_raw 全檔最新日才填入（向後還原序列最新日等於原始價，price_basis=signal_session_close）；歷史補發留空。持股現價用最新交易日，成本保留帳本成交價，未實現由帳本市值／成本計算，附除權息版本說明；不改 shares／NAV／排序／tradable／模型或來源 gate。
+
+視窗 K 線只讀指定 Render 的 Yahoo 原始行情，頁面單次非阻斷 health 暖機，提供30–60秒提示與重試，交易標記按 trades 日期。stocks 移除 OHLCV，只保留公開基本面／籌碼、市場別與排名歷史，持續清理名單外生成快照，排除營收／TEJ。前100名加兩帳本持股實測1017檔、1,589,886 bytes；當期2026-12-01 close 為1683/1683（100%），2330=2280。全部1030筆持股價格與報酬有值。
+
+主 checkout `/home/frank/projects/MarketMamba/.artifacts/frontend-v3-20261202/publish-dryrun-b/` 與同 namespace 的 `*-b` 驗證屬 DEVELOPMENT_ENGINEERING_ONLY／REFERENCE_ONLY。124 tests、build、離線前端檢查通過；lint 53 errors/2 warnings，較 HEAD 56/3 無新增。未呼叫外部行情、無真實瀏覽器視覺／手勢或 Render 冷啟動驗收；工程完成不等於 Human acceptance。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，未 commit／push／merge／部署，未變更正式 Data、模型、排程、production authority 或刷新外部 runtime observation。Next：協調者獨立審查及 Human acceptance。
+
+## 參考線 inference cache 保留候選 — 2026-12-01
+
+指派 `builder_cache_retention`（detached base `a16abef`）在既有 [current_matrix](../../tools/live_reference.py) 加入 seal 後驗讀再清理；預設保留新 cache 與按 COMPLETE marker mtime 最新的前一份，環境變數可調且最少 2。保護傳入／root reference_model 的訓練矩陣、活躍鎖、六小時內 partial 與 root 外路徑，失敗 WARNING；stdout 與 root `cache_retention.jsonl` 記刪除前後。詳見[操作文件](../../docs/operations/live-reference-nightly.md)及[合成測試](../../tests/test_live_reference_cache_retention.py)。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；無 commit／push／merge、無真實快取清理、正式 Data／模型／排程／production authority 不變，未刷新 runtime observation。Next：獨立審查、Human acceptance，另行授權整合與 operational 執行。
+
+驗證：13 項 synthetic retention tests 與相關 runtime／incremental／F3C／F4 共 76 passed（425 pandas deprecation warnings，17.09 秒）；新 seal 驗讀失敗不清理、清理失敗仍回傳矩陣、鎖前完成的 partial 保護皆有測試。AST 3 檔／diff whitespace 通過；未提供實際 8.7GB cache 回收量或夜間實測 evidence。
+
 ## 參考線中心首頁／名稱補齊候選 — 2026-12-01
 
 [工程報告](../../reports/frontend_v2_20261201.md)：指派 `builder_frontend_v2`、base `1144ced` 的未提交候選，將首頁／主導覽聚焦參考線與靜態研究紀錄，保留舊路由並加共用停更註記，移除首頁／頁框 v62 與行情 API。名稱先採 repo 公開 ticker mapping，缺項唯讀正式 stock_info；推論與 publisher 補名，持股／交易新增 name，各投影記缺名數，schema v2 相容新增，不覆寫私人日結果／ledger。前端打包公開名稱 fallback，加入前十名、KPI、NAV／基準面積折線、持股權重、搜尋／可交易篩選、系統淺色與手機資料卡。換股日只以最近 ledger event／身份匹配日曆估算，缺證據未知，非成交承諾。

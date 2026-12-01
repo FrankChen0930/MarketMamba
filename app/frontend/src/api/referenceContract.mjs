@@ -29,7 +29,8 @@ export function parseRanking(data) {
     requireValue(typeof data.late === 'boolean' && typeof data.generated_at === 'string' && /(?:Z|[+-]\d{2}:\d{2})$/.test(data.generated_at) && Number.isFinite(Date.parse(data.generated_at)), '產生時間或遲到旗標缺失');
     requireValue(typeof data.model_id === 'string', '模型身份缺失');
   }
-  const rows = Array.from({ length }, (_, i) => Object.fromEntries(columns.map(k => [k, data.rows[k][i]])));
+  if (data.rows.close !== undefined) requireValue(Array.isArray(data.rows.close) && data.rows.close.length === length && data.rows.close.every(v => v === null || (isNumber(v) && v > 0)) && data.price_basis === 'signal_session_close', '原始收盤價格式錯誤');
+  const rows = Array.from({ length }, (_, i) => ({ ...Object.fromEntries(columns.map(k => [k, data.rows[k][i]])), ...(data.rows.close === undefined ? {} : { close: data.rows.close[i] }) }));
   const ids = new Set();
   for (const row of rows) {
     requireValue(typeof row.stock_id === 'string' && row.stock_id.length > 0 && !ids.has(row.stock_id) && typeof row.name === 'string' && Number.isInteger(row.rank) && row.rank > 0 && typeof row.tradable === 'boolean' && Number.isInteger(row.data_gaps) && row.data_gaps >= 0 && (row.percentile === null || (isNumber(row.percentile) && row.percentile >= 0 && row.percentile <= 1)), '排名列格式錯誤');
@@ -53,6 +54,8 @@ export function parsePaper(data, kind) {
     if (kind !== 'nav') requireValue(row.shares > 0, '模擬股數必須大於零');
     if (kind !== 'nav' && row.name !== undefined) requireValue(typeof row.name === 'string', '公司名稱格式錯誤');
     if (kind === 'holdings') requireValue(row.market_value > 0, '持股估值必須大於零');
+    if (kind === 'holdings' && ['cost_price', 'last_price', 'unrealized_return'].some(k => row[k] !== undefined)) requireValue(row.price_basis === 'signal_session_close' && row.market_value_basis === 'adjusted_ledger', '持股價格口徑缺失');
+    if (kind === 'holdings') for (const key of ['cost_price', 'last_price', 'unrealized_return']) if (row[key] !== undefined) requireValue(row[key] === null || (isNumber(row[key]) && (key === 'unrealized_return' || row[key] > 0)), '持股原始價格式錯誤');
     if (kind === 'trades') requireValue(row.price > 0 && ['BUY', 'SELL'].includes(row.side) && ['REBALANCE', 'T6_LAST_CLOSE'].includes(row.reason) && (row.signal_date === null || isDate(row.signal_date)), '交易紀錄格式錯誤');
   }
   return kind === 'nav' ? [...data.rows].sort((a, b) => a.date.localeCompare(b.date)) : data.rows;

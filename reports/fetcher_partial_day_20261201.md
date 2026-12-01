@@ -60,3 +60,11 @@ Semantics=YES（schema-safe整日替換）、Correctness gate=YES（無損轉換
 - Human 原有的未提交修改都保留。
 - 回滾方式見 `.artifacts/fetcher-fix-20261201/README.md`（`git apply -R`）。
 - 實機驗收以 2026-12-01 晚上 DataFetch 的日誌為準。
+
+## 事故與熱修（2026-12-01 23:45，協調者）
+
+- **事故**：套用後第一次 DataFetch，institutional_raw 的 12/1 被 schema 轉換整天拒收，日誌為 `missing column: buy_Dealer`。這兩個 Dealer 舊欄位在既有檔案中本來就是全空值；舊的 `_append_to_parquet` 會補空值寫入，修補版卻改成直接拒絕，造成**行為退步**。
+- **熱修**：欄位缺漏且該欄可為空值時，以 null 寫入，並記一行 INFO；不可為空值的欄位仍然拒絕。熱修前的版本備份為 `MarketMamba-ops/backup-fetcher-20261201/fetcher.after-patch.py`。熱修後 fetcher SHA 為 377da8d4a399c03b…，已同步到 `.artifacts/fetcher-fix-20261201/src/`。
+- **補資料**：原檔先備份到 `Data/processed_v6/_backup_before_refetch_20261201/`，再以 `_catch_up_generic` 補 12/1 法人共 1,867 筆，schema 與原檔相同，Date 仍是字串。
+- **參考線**：23:00 那一輪用的快照缺 12/1 法人，已停止；23:47 手動重跑。
+- **待辦**：補上「既有 schema 有、來源缺欄」的測試。

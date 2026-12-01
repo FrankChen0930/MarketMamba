@@ -1,6 +1,18 @@
+## 參考線個股視窗與公開摘要候選 — 2026-12-02
+
+[工程報告](../../reports/frontend_v3_20261202.md)與[公開資料契約](../../docs/operations/live-reference-data-contract.md)界定 `builder_frontend_v3b` 的未提交候選：latest／daily 的 close 僅在訊號日等於 FinMind prices_raw 全檔最新日才填入（向後還原序列最新日等於原始價，price_basis=signal_session_close）；歷史補發留空。持股現價用最新交易日，成本保留帳本成交價，未實現由帳本市值／成本計算，附除權息版本說明；不改 shares／NAV／排序／tradable／模型或來源 gate。
+
+視窗 K 線只讀指定 Render 的 Yahoo 原始行情，頁面單次非阻斷 health 暖機，提供30–60秒提示與重試，交易標記按 trades 日期。stocks 移除 OHLCV，只保留公開基本面／籌碼、市場別與排名歷史，持續清理名單外生成快照，排除營收／TEJ。前100名加兩帳本持股實測1017檔、1,589,886 bytes；當期2026-12-01 close 為1683/1683（100%），2330=2280。全部1030筆持股價格與報酬有值。
+
+主 checkout `/home/frank/projects/MarketMamba/.artifacts/frontend-v3-20261202/publish-dryrun-b/` 與同 namespace 的 `*-b` 驗證屬 DEVELOPMENT_ENGINEERING_ONLY／REFERENCE_ONLY。124 tests、build、離線前端檢查通過；lint 53 errors/2 warnings，較 HEAD 56/3 無新增。未呼叫外部行情、無真實瀏覽器視覺／手勢或 Render 冷啟動驗收；工程完成不等於 Human acceptance。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，未 commit／push／merge／部署，未變更正式 Data、模型、排程、production authority 或刷新外部 runtime observation。Next：協調者獨立審查及 Human acceptance。
+
 ## 參考線首頁與名稱 metadata 候選邊界 — 2026-12-01
 
 [工程報告](../../reports/frontend_v2_20261201.md)與[公開schema v2契約](../../docs/operations/live-reference-data-contract.md)描述 `builder_frontend_v2` 的相容展示欄位：名稱來源優先 repo 公開 mapping，再唯讀正式 stock_info；名稱非 PIT／universe 證據，不改排序、tradable、模型或來源 gate。publisher 可補舊私人結果的公開投影，但不改私人歷史；missing_name_count 僅為檔內缺名列數。最近換股事件日期只供日曆身份相符時估算，不是排程或 execution authority。
+
+### Inference cache retention 候選（2026-12-01）
+
+[操作文件](../../docs/operations/live-reference-nightly.md)、[實作](../../tools/live_reference.py)與[合成測試](../../tests/test_live_reference_cache_retention.py)界定 `builder_cache_retention` 的 branch-local 清理政策。只有新 matrix seal 經既有 verifier 與 refresh identity gate 通過後才可回收同 root 直接 inference caches；預設新＋前一 COMPLETE，最少 2，訓練矩陣／活躍鎖／近期 partial／root 外目錄保護。retention warning 不降級 matrix integrity gate；JSONL 只記工程清理事件，不是模型、PIT、execution 或 deployment authority。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未 repin machine authority map，未清理 operational cache 或修改 scheduler／runtime observation。
 
 102 項 Python／21 組前端離線檢查、build、lint新增診斷0及主 checkout `/home/frank/projects/MarketMamba/.artifacts/frontend-v2-20261201/publish-smoke/manifest.json` 綁的27檔公開投影僅屬工程證據；未發布、未驗證瀏覽器視覺、不代表Human acceptance或production更新。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不repin machine authority-map，不刷新runtime observation，不 supersede 模型／資料／歷史研究authority。
 

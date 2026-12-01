@@ -4,6 +4,15 @@ import { parseRanking, parseStatus, parsePaper, freshness } from '../src/api/ref
 import axios from 'axios';
 import { fetchReference } from '../src/api/reference.js';
 import { companyName, filterRanking, rebalanceEstimate } from '../src/api/referenceView.mjs';
+import { stockLinks, parseStock, loadQuote, loadStockChart, fetchRenderKline, warmRender, latestQuote, fetchRankHistory, fetchStockSnapshot, clearStockCache } from '../src/api/stockReference.mjs';
+
+assert.equal(stockLinks('6488', 'TPEX').tradingview, 'https://www.tradingview.com/symbols/TPEX-6488/');
+assert.equal(stockLinks('2330').yahoo, 'https://tw.stock.yahoo.com/quote/2330');
+assert.equal(stockLinks('2330').goodinfo, 'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=2330');
+assert.throws(() => stockLinks('../secret'));
+assert.equal(await loadQuote('2330', async () => { throw new Error('sleeping'); }), null);
+assert.deepEqual(latestQuote([{ date: '2026-11-27', open: 10, high: 10, low: 10, close: 10, volume: 1 }, { date: '2026-11-30', open: 12, high: 12, low: 12, close: 12, volume: 1 }]), { date: '2026-11-30', price: 12, change: .2 });
+assert.throws(() => parseStock({ schema_version: 2, stock_id: '2330', candles: [{close: NaN}] }, '2330'));
 
 const fixture = JSON.parse(await readFile(new URL('./fixtures/reference-v2.json', import.meta.url)));
 const calendar = JSON.parse(await readFile(new URL('../src/api/referenceCalendar.json', import.meta.url)));
@@ -128,6 +137,56 @@ axios.defaults.adapter = async config => {
 };
 async function asyncCheck(name, fn) { reset(); await fn(); checks++; console.log(`PASS ${name}`); }
 try {
+  await asyncCheck('個股快照解析、歷次排名跨視窗共用快取，刷新可失效', async () => {
+    clearStockCache();
+    const day = fixture.latest.date;
+    documents['stocks/index.json'] = { schema_version: 2, dates: [day] };
+    const first = await fetchRankHistory(fixture.latest.rows.stock_id[0], 'publication-1');
+    const second = await fetchRankHistory(fixture.latest.rows.stock_id[1], 'publication-1');
+    assert.equal(first.failed, 0); assert.equal(second.failed, 0);
+    assert.equal(first.rows.length, 1);
+    assert.equal(requested.filter(p => p === `daily/${day}.json`).length, 1);
+    clearStockCache();
+    await fetchRankHistory(fixture.latest.rows.stock_id[0], 'publication-1');
+    assert.equal(requested.filter(p => p === `daily/${day}.json`).length, 2);
+    failedPaths.add('stocks/2330.json');
+    assert.equal(await fetchStockSnapshot('2330', 'publication-1'), null);
+    assert.equal(await loadQuote('2330', async () => { throw new Error('Render sleeping'); }), null);
+    // Kline failure cannot invalidate status/ranking/paper loading.
+    assert.equal((await fetchReference()).latest.rows.length, 4);
+  });
+  await asyncCheck('股票 JSON 與原始收盤欄位可解析；錯誤身份、OHLC、未來日期拒絕', async () => {
+    const snapshot = { schema_version: 2, stock_id: '2330', market: 'TWSE', as_of: '2026-11-30',
+      rank_history: [{ date: '2026-11-30', rank: 1, percentile: 1 }],
+      fundamentals: { pe: 20, pb: 2, dividend_yield: 3 }, chips: { foreign_net_20d: null, trust_net_20d: null, margin_change_20d: null } };
+    assert.equal(parseStock(snapshot, '2330').market, 'TWSE');
+    assert.throws(() => parseStock(snapshot, '2454'));
+    assert.throws(() => parseStock({ ...snapshot, as_of: '2026-11-29' }, '2330'));
+    assert.throws(() => parseStock({ ...snapshot, candles: [] }, '2330'));
+    const ranked = structuredClone(fixture.latest);
+    ranked.price_basis = 'signal_session_close'; ranked.rows.close = ranked.rows.stock_id.map(() => 123);
+    assert.equal(parseRanking(ranked).rows[0].close, 123);
+    ranked.rows.close[0] = NaN;
+    assert.throws(() => parseRanking(ranked));
+    const h = structuredClone(fixture.holdings);
+    h.rows[0].cost_price = 10;
+    assert.throws(() => parsePaper(h, 'holdings'));
+    h.rows[0].price_basis = 'signal_session_close'; h.rows[0].market_value_basis = 'adjusted_ledger';
+    assert.equal(parsePaper(h, 'holdings')[0].cost_price, 10);
+  });
+  await asyncCheck('股票入口、外部連結安全屬性、手機全螢幕與關閉操作存在', async () => {
+    const modal = await readFile(new URL('../src/components/StockModal.jsx', import.meta.url), 'utf8');
+    const page = await readFile(new URL('../src/pages/Reference.jsx', import.meta.url), 'utf8');
+    const css = await readFile(new URL('../src/components/StockModal.css', import.meta.url), 'utf8');
+    for (const source of [modal, page]) {
+      assert.match(source, /target="_blank" rel="noopener noreferrer"/);
+    }
+    assert.match(modal, /showModal\(\)/); assert.match(modal, /aria-label="關閉股票視窗"/);
+    assert.match(modal, /onCancel=/);
+    assert.match(css, /max-width: 420px/); assert.match(css, /100dvh/);
+    assert.match(page, /caption="參考排名"/); assert.match(page, /onOpen=\{setSelectedStock\}/);
+    assert.doesNotMatch(modal, /confidence|alpha_5d|failureStop|targetPrice/);
+  });
   await asyncCheck('先讀 status，再讀完整公開包與每日檔', async () => {
     const data = await fetchReference();
     assert.equal(requested[0], 'status.json');
@@ -178,3 +237,26 @@ try {
   });
 } finally { axios.defaults.adapter = originalAdapter; }
 console.log(`${checks} checks passed; fixture source ${fixture.source_commit}; original ranking ${fixture.files.latest.original_rows} rows; calendar ${calendar.closures.length} closures`);
+
+// Render requests are isolated from VITE_API_URL/local proxy and never block
+// reference admission. Inject transport so these checks cannot wake a service.
+let healthCalls = 0;
+const health = async (url, config) => {
+  healthCalls++;
+  assert.equal(url, 'https://marketmamba-api.onrender.com/api/health');
+  assert.ok(config.timeout >= 60000);
+  throw new Error('sleeping');
+};
+await Promise.all([warmRender(health), warmRender(health)]);
+assert.equal(healthCalls, 1);
+for (const range of ['3mo', '6mo', '1y']) {
+  const chart = await loadStockChart('2330', (code, requestedRange) => fetchRenderKline(code, requestedRange, async (url, config) => {
+    assert.equal(url, 'https://marketmamba-api.onrender.com/api/market/kline/2330');
+    assert.equal(config.params.range, { '3mo': '6mo', '6mo': '1y', '1y': '2y' }[range]);
+    return { data: { candles: [{ date: '2026-11-30', open: 10, high: 12, low: 9, close: 11, volume: 1000 }] } };
+  }), range);
+  assert.equal(chart.remote.length, 1);
+}
+assert.equal((await loadStockChart('2330', async () => ({ candles: [] }))).quote, null);
+assert.equal((await loadStockChart('2330', async () => { throw new Error('sleep'); })).error, true);
+console.log('PASS Render 固定端點、單次非阻斷暖機、期間參數及失敗可重試狀態');

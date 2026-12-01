@@ -1,3 +1,19 @@
+# Inference cache 保留策略候選 — 2026-12-01
+
+`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`：指派 `builder_cache_retention` worktree 的候選，base `a16abef`。沒有清理現存 operational cache，亦未變更排程、正式 Data、模型或 production authority。
+
+`current_matrix()` 在新 matrix seal 寫入後再呼叫既有 `train.matrix()` 驗讀來源與所有封存 payload；refresh identity 驗證通過後才執行 retention。重用既有 cache 同樣先驗證。訓練來源完全相同而直接回傳訓練矩陣時不清理。
+
+預設保留剛完成的 inference cache 與另一份 COMPLETE（按 `matrix_complete.json` mtime 最新、同時以目錄名排序）；`LIVE_REFERENCE_KEEP_CACHES` 可指定整數，最小為 2。非法數值只 WARNING 並跳過清理。訓練矩陣由傳入 reference 與 root 的 `reference_model.json` 共同保護，不計入可回收的 COMPLETE 名額；缺損 reference metadata 會保守跳過。`rebuild/` 不在清理 namespace。
+
+僅清理同 root 的直接 `inference-data-*` 實體目錄，略過 symlink、活躍 `.run.lock`、不明 seal，以及沒有 seal 且目錄 mtime 在六小時內的 partial。較舊且未上鎖 partial 可回收；COMPLETE 活躍鎖也保護。GC 有獨立 nonblocking `.cache-retention.lock`，且候選目錄從取得 nonblocking exclusive lock 至刪除完成始終持鎖，不等待正在建置的快取。
+
+nightly stdout 記錄每個候選的目錄名、檔案 bytes（邏輯大小）、理由與動作；刪除前 `delete_attempt`，刪除後 `deleted` 或 `delete_failed`。每個事件另 append 一行 JSON 到同 root 的 `cache_retention.jsonl`，含 `observed_at`。清理或 audit 寫入失敗僅 WARNING，不改當晚矩陣回傳或來源 gate。受保護／刪除失敗的目錄可能使實際份數超過設定值；不是硬磁碟配額。
+
+取得候選鎖後再次比對目錄 identity 與 seal；掃描期間剛完成或換掉的目錄保守跳過。此政策只回收可重建的 inference cache（GENERATED）與過期 partial（TEMPORARY），不清理歷史報告、manifest authority、正式 predictions、模型、訓練矩陣或 retention audit；`cache_retention.jsonl` 是保留的清理事件紀錄。
+
+離線驗證為 `tests/test_live_reference_cache_retention.py` 的 13 項合成 tmp 測試，加上 runtime／incremental／F3C／F4 相關回歸，共 **76 passed、425 warnings（pandas deprecation）、17.09 秒**。AST 3 檔與 `git diff --check` 通過；knowledge impact 提醒 canonical knowledge 需 review，已同改 Current State／Authority Map；不改 GOVERNANCE 既有分類與 authority 規則。不讀寫主 checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/` 的實際 caches。完成工程不代表 Human acceptance 或已部署。
+
 # 增量 cache 工程候選 — 2026-12-01
 
 本節是指派 builder 的未整合 patch：`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。不代表正在執行的 nightly 已採用，不改排程／timeout／模型／production authority。[工程報告](../../reports/live_reference_incremental_20261201.md)記實驗及限制；完成工程不等於 Human acceptance。
