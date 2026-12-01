@@ -27,7 +27,7 @@ def source(root, *, blocked=False, count=2000):
 
 def test_columns_size_roundtrip_and_top30(tmp_path):
     root=tmp_path/'private'; original=source(root)
-    out=tmp_path/'out'; pub.build_package(root,out)
+    out=tmp_path/'out'; pub.build_package(root,out,names={})
     daily=out/'data/reference/daily/2026-11-27.json'
     value=json.loads(daily.read_text())
     assert daily.stat().st_size <= 150_000

@@ -22,6 +22,45 @@ import pandas as pd
 
 TAIPEI=ZoneInfo('Asia/Taipei')
 DEFAULT_ROOT=Path('/home/frank/projects/MarketMamba/.artifacts/live-reference')
+TICKER_MAPPING=Path(__file__).resolve().parents[1]/'app/backend/ticker_mapping.json'
+STOCK_INFO=Path('/home/frank/projects/MarketMamba/Data/processed_v6/stock_info.parquet')
+
+
+def clean_stock_name(value):
+    """Names are display-only metadata; never stringify null/NaN."""
+    return value.strip() if isinstance(value,str) and value.strip().lower() not in ('nan','none','null') else ''
+
+
+def load_stock_names(mapping_path=None, info_path=None):
+    """Public repo mapping first, existing read-only stock_info second.
+
+    Missing files are allowed. Corrupt sources raise rather than silently hide an
+    operational error. Names do not establish historical membership or PIT.
+    """
+    mapping_path=Path(mapping_path) if mapping_path is not None else TICKER_MAPPING
+    info_path=Path(info_path) if info_path is not None else STOCK_INFO
+    names={}
+    if mapping_path.exists():
+        mapping=json.loads(mapping_path.read_text())
+        for ticker,value in sorted(mapping.items()):
+            code=re.sub(r'\.(TW|TWO)$','',ticker)
+            name=clean_stock_name(value)
+            if name:names.setdefault(code,name)
+    if info_path.exists():
+        # Read only public identifier/name/date columns, never rewrite Data.
+        import pyarrow.parquet as pq
+        columns=pq.read_schema(info_path).names
+        name_column=next((c for c in ('stock_name','name','Name') if c in columns),None)
+        if name_column and 'stock_id' in columns:
+            selected=['stock_id',name_column]+(['date'] if 'date' in columns else [])
+            info=pd.read_parquet(info_path,columns=selected)
+            if 'date' in info:info=info.sort_values('date',kind='stable',na_position='first')
+            fallback={}
+            for code,value in zip(info.stock_id,info[name_column]):
+                name=clean_stock_name(value)
+                if name and isinstance(code,str):fallback[re.sub(r'\.(TW|TWO)$','',code)]=name
+            for code,name in fallback.items():names.setdefault(code,name)
+    return names
 
 
 def _sync_dir(path):
@@ -338,11 +377,7 @@ class ReferencePredictor:
         self.prices=pd.read_parquet(self.out/'source-snapshot/prices_raw.parquet')
         self.prices['Date']=pd.to_datetime(self.prices.Date)
         self.prices=self.prices.loc[self.prices.Date.isin(self.days)].copy()
-        info_path=self.out/'source-snapshot/stock_info.parquet'
-        self.names={}
-        if info_path.exists():
-            info=pd.read_parquet(info_path);name=next((c for c in ('stock_name','name','Name') if c in info),None)
-            if name:self.names=dict(zip(info.stock_id.astype(str),info[name].astype(str)))
+        self.names=load_stock_names()
 
     def __call__(self, day):
         from tools import live_reference_features as live
@@ -380,6 +415,7 @@ class ReferencePredictor:
             r['data_gaps']=len(r['missing_sources'])
             r['lineage']=dict(matrix_dir=str(self.out),base_row=int(rows[original_position]),lagus_source_session=gate['lagus_source_session'])
             payload['rows'].append(r)
+        payload['missing_name_count']=sum(not r['name'] for r in payload['rows'])
         payload['generated_at']=datetime.now(TAIPEI).isoformat()
         payload['late']=self.backfill or is_late(payload['generated_at'],next_day)
         payload['backfill']=self.backfill

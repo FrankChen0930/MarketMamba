@@ -1,3 +1,9 @@
+## 參考線中心首頁／名稱補齊候選 — 2026-12-01
+
+[工程報告](../../reports/frontend_v2_20261201.md)：指派 `builder_frontend_v2`、base `1144ced` 的未提交候選，將首頁／主導覽聚焦參考線與靜態研究紀錄，保留舊路由並加共用停更註記，移除首頁／頁框 v62 與行情 API。名稱先採 repo 公開 ticker mapping，缺項唯讀正式 stock_info；推論與 publisher 補名，持股／交易新增 name，各投影記缺名數，schema v2 相容新增，不覆寫私人日結果／ledger。前端打包公開名稱 fallback，加入前十名、KPI、NAV／基準面積折線、持股權重、搜尋／可交易篩選、系統淺色與手機資料卡。換股日只以最近 ledger event／身份匹配日曆估算，缺證據未知，非成交承諾。
+
+102 項 CPU Python 回歸、21 組前端離線檢查通過；build 通過，lint HEAD 58 errors／3 warnings、本候選 56／3，新增診斷0。既有 current 私人結果的獨立副本只跑 publish 自驗：27檔／21日，最新1,685列與持股／交易缺名0，最大每日61,862 bytes。證據在主 checkout `/home/frank/projects/MarketMamba/.artifacts/frontend-v2-20261201/`。Chromium 缺 libnss3.so，手機／深淺色真實瀏覽器驗證仍待完成。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；無commit／push／merge／release／部署／GPU／資料取得／排程／production改動，正式Data唯讀；本輪禁commit，dirty候選保留交接。Human提供前一版已上線背景，本輪未外部觀測或刷新 observed_at；下一步獨立審查、可用瀏覽器驗證與Human acceptance。
+
 ## 參考線前端頁候選 — 2026-12-01
 
 [工程報告](../../reports/frontend_reference_page_20261201.md)：指派 `builder_frontend_reference` detached worktree（base `b640b2f`）新增 `/reference`，首頁主要入口／主導覽連入，V6.2／V6.1／Conviction 保留並明示最後資料 2026-08-24。僅讀公開 `live-results/data/reference` schema v2，狀態先行、欄式排名前50／展開全部、NAV／基準／持股／交易與 policy；BLOCKED 與最新成功日分開，日曆身份匹配才判定 >3 已收盤交易日過期。參考線非 PIT 認證、模擬非可執行，不推定公開網站已更新。16 組離線檢查與4個既有前端測試檔通過，build 通過，lint 與 HEAD 同為58 errors／3 warnings、無新增；本機預覽 `/reference` HTTP 200，未完成瀏覽器互動驗證（Chromium缺系統函式庫）。日曆2026／2027僅有官方休市，公開資料未含臨時休市／observed補班日；跨檔無原子版本身份。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未commit／push／merge／部署／改後端／Data／排程／模型／GPU，production authority與runtime observation不變。Next：獨立審查與Human acceptance後另行決定整合／部署。

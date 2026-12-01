@@ -5,6 +5,13 @@
   min-height: 100vh;
 }
 
+.legacy-notice { padding: var(--space-4); margin-bottom: var(--space-5); border-left: 3px solid var(--accent-amber); background: var(--bg-panel); color: var(--text-secondary); line-height: 1.8; }
+.page-content { min-width: 0; }
+@media (max-width: 640px) {
+  .nav-tabs .nav-tab span:not(.tab-icon) { display: inline !important; }
+  .nav-tabs .nav-tab { padding-inline: var(--space-2); font-size: 12px; }
+}
+
 /* ── Top Navigation Bar ─────────────────────── */
 .topbar {
   position: sticky;
@@ -15,7 +22,7 @@
   gap: 0;
   height: 52px;
   padding: 0 20px;
-  background: rgba(13, 17, 23, 0.95);
+  background: var(--bg-base);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }

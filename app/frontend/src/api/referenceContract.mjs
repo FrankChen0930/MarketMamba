@@ -11,6 +11,7 @@ export function parseStatus(data) {
   requireValue(['OK', 'BLOCKED'].includes(data.reference_status) && Array.isArray(data.reasons) && data.reasons.every(r => typeof r === 'string'), '狀態資料格式錯誤');
   requireValue(data.latest_signal_date === null || isDate(data.latest_signal_date), '訊號日期格式錯誤');
   requireValue(typeof data.paper_status === 'string' && (data.paper_as_of === null || isDate(data.paper_as_of)), '模擬狀態格式錯誤');
+  if (data.last_rebalance_date !== undefined) requireValue(data.last_rebalance_date === null || isDate(data.last_rebalance_date), '換股事件日期格式錯誤');
   const policy = data.policy;
   requireValue(policy && ['initial_capital', 'top_n', 'rebalance_sessions', 'commission', 'sell_tax', 'slippage'].every(k => isNumber(policy[k]) && policy[k] >= 0), '模擬政策缺失');
   requireValue(typeof policy.fractional_shares === 'boolean' && typeof policy.missing_price_policy === 'string' && typeof policy.evidence_class === 'string', '模擬政策旗標缺失');
@@ -50,6 +51,7 @@ export function parsePaper(data, kind) {
     if (kind !== 'holdings') requireValue(isDate(row.date), '模擬日期格式錯誤');
     if (kind !== 'nav') requireValue(['strategy', 'benchmark'].includes(row.book) && typeof row.stock_id === 'string', '模擬帳本格式錯誤');
     if (kind !== 'nav') requireValue(row.shares > 0, '模擬股數必須大於零');
+    if (kind !== 'nav' && row.name !== undefined) requireValue(typeof row.name === 'string', '公司名稱格式錯誤');
     if (kind === 'holdings') requireValue(row.market_value > 0, '持股估值必須大於零');
     if (kind === 'trades') requireValue(row.price > 0 && ['BUY', 'SELL'].includes(row.side) && ['REBALANCE', 'T6_LAST_CLOSE'].includes(row.reason) && (row.signal_date === null || isDate(row.signal_date)), '交易紀錄格式錯誤');
   }

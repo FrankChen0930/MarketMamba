@@ -38,6 +38,12 @@ The assigned `builder_frontend_reference` worktree adds `/reference` and a Home 
 
 This is `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`, with local build, offline checks and HTTP preview evidence only. Browser interaction remains unverified because installed Chromium lacks a system library. No backend, runtime observation, production authority or deployment changed. See [candidate report](../../reports/frontend_reference_page_20261201.md).
 
+## 參考線中心首頁候選 — 2026-12-01
+
+`builder_frontend_v2` 的 [工程報告](../../reports/frontend_v2_20261201.md) 記錄首頁共用公開 reference consumer，主導覽僅首頁／參考線／靜態研究紀錄，舊路由保留且頁首停更，首頁及頁框不再讀停更 Render／v62 行情。名稱在推論／publish 優先 repo 公開表、再唯讀正式 stock_info，前端僅打包公開名稱後備；schema v2 相容新增持股／交易 name、逐檔缺名計數及最近 ledger 換股事件日。名稱是展示 metadata，不證明歷史 PIT／universe。KPI、前十名、NAV／基準、權重、搜尋／可交易篩選與深淺／手機樣式使用既有依賴與 tokens；預估換股日缺事件／日曆身份不符即未知。
+
+102 項 CPU Python、21 組離線前端檢查與 build 通過，lint無新增診斷；真實私人結果副本僅跑publish，27檔／21日、最新1,685列及持股／交易缺名0。這些僅為工程候選證據；Chromium 缺系統函式庫，真實瀏覽器版面／互動未驗證。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未改部署、排程、production authority或runtime observation，正式Data唯讀。Human提供前版已上線背景不等於本候選已部署。
+
 ## Evidence Classes
 
 - Checked-in route/component: implementation capability.
