@@ -1,3 +1,9 @@
+## 參考線首頁與名稱 metadata 候選邊界 — 2026-12-01
+
+[工程報告](../../reports/frontend_v2_20261201.md)與[公開schema v2契約](../../docs/operations/live-reference-data-contract.md)描述 `builder_frontend_v2` 的相容展示欄位：名稱來源優先 repo 公開 mapping，再唯讀正式 stock_info；名稱非 PIT／universe 證據，不改排序、tradable、模型或來源 gate。publisher 可補舊私人結果的公開投影，但不改私人歷史；missing_name_count 僅為檔內缺名列數。最近換股事件日期只供日曆身份相符時估算，不是排程或 execution authority。
+
+102 項 Python／21 組前端離線檢查、build、lint新增診斷0及主 checkout `/home/frank/projects/MarketMamba/.artifacts/frontend-v2-20261201/publish-smoke/manifest.json` 綁的27檔公開投影僅屬工程證據；未發布、未驗證瀏覽器視覺、不代表Human acceptance或production更新。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不repin machine authority-map，不刷新runtime observation，不 supersede 模型／資料／歷史研究authority。
+
 ## DataFetch 部分日候選的證據邊界 — 2026-12-01
 
 [報告](../../reports/fetcher_partial_day_20261201.md)與主 checkout `/home/frank/projects/MarketMamba/.artifacts/fetcher-fix-20261201/` 的 baseline-identity.json／production.patch／manifest.json 綁正式 dirty working-tree bytes 與隔離候選；schema-templates.json 只綁六個 parquet 的唯讀 schema metadata，不含正式資料列。schema-tests-final.log／schema-validation.json 記錄124項工程測試與apply --check；margin／daytrade／generic 六來源寫回須保持既有 Arrow schema，無損轉換失敗跳過該日。本次證據取代候選初輪69測試的目前驗證狀態，原測試log保留為歷史；不能證明正式執行、資料內容正確、完整 universe、source PIT 或交易就緒。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未修改正式程式／Data／排程／machine authority，schema observation 不刷新 scheduler／deployment observed_at，未 supersede production 或歷史 artifact authority。

@@ -3,11 +3,59 @@ import { readFile } from 'node:fs/promises';
 import { parseRanking, parseStatus, parsePaper, freshness } from '../src/api/referenceContract.mjs';
 import axios from 'axios';
 import { fetchReference } from '../src/api/reference.js';
+import { companyName, filterRanking, rebalanceEstimate } from '../src/api/referenceView.mjs';
 
 const fixture = JSON.parse(await readFile(new URL('./fixtures/reference-v2.json', import.meta.url)));
 const calendar = JSON.parse(await readFile(new URL('../src/api/referenceCalendar.json', import.meta.url)));
+const publicNames = JSON.parse(await readFile(new URL('../../backend/ticker_mapping.json', import.meta.url)));
+const bundledNames = JSON.parse(await readFile(new URL('../src/api/referenceNames.json', import.meta.url)));
 let checks = 0;
 function check(name, fn) { fn(); checks++; console.log(`PASS ${name}`); }
+check('打包名稱只含 repo 公開對照，且與產生器來源一致', () => {
+  const expected = {};
+  for (const [ticker, value] of Object.entries(publicNames).sort(([a], [b]) => a.localeCompare(b, 'en'))) {
+    if (typeof value === 'string' && value.trim()) expected[ticker.replace(/\.(TW|TWO)$/, '')] ??= value.trim();
+  }
+  assert.deepEqual(bundledNames, expected);
+});
+check('公司名稱後備：空白與缺值用公開表，未知保留空，JSON 名稱優先', () => {
+  assert.equal(companyName({ stock_id: '2330', name: '' }), '台積電');
+  assert.equal(companyName({ stock_id: '2330', name: '  ' }), '台積電');
+  assert.equal(companyName({ stock_id: '2330' }), '台積電');
+  assert.equal(companyName({ stock_id: '2330', name: '公開名稱' }), '公開名稱');
+  assert.equal(companyName({ stock_id: 'UNKNOWN' }), '');
+  const named = structuredClone(fixture.holdings);
+  named.rows[0].name = '公司名稱';
+  assert.equal(parsePaper(named, 'holdings')[0].name, '公司名稱');
+  named.rows[0].name = null;
+  assert.throws(() => parsePaper(named, 'holdings'));
+});
+check('搜尋同時支援代號與後備公司名稱，可交易篩選不改排序', () => {
+  const rows = [{ stock_id: '2330', name: '', tradable: true }, { stock_id: '2454', name: '', tradable: false }];
+  assert.deepEqual(filterRanking(rows, '台積', true), [rows[0]]);
+  assert.deepEqual(filterRanking(rows, '2454', true), []);
+  assert.deepEqual(filterRanking(rows, '聯發', false), [rows[1]]);
+});
+check('換股只採有身份日曆與 ledger event；舊 v2／跨未知年份保守未知', () => {
+  const status = { ...fixture.status, last_rebalance_date: '2026-11-30', paper_as_of: '2026-11-30' };
+  const due = rebalanceEstimate(status, fixture.latest, calendar);
+  assert.equal(due.remaining, 20);
+  assert.equal(due.date, '2026-12-29');
+  assert.equal(rebalanceEstimate({ ...status, paper_as_of: '2026-12-01' }, fixture.latest, calendar).remaining, 19);
+  assert.equal(rebalanceEstimate({ ...status, paper_as_of: '2026-12-29' }, fixture.latest, calendar).date, null);
+  assert.equal(rebalanceEstimate({ ...status, last_rebalance_date: null }, fixture.latest, calendar).date, null);
+  assert.equal(rebalanceEstimate(status, { ...fixture.latest, calendar_source: null }, calendar).date, null);
+  assert.equal(rebalanceEstimate({ ...status, last_rebalance_date: '2027-12-31' }, fixture.latest, calendar).date, null);
+});
+const homeSource = await readFile(new URL('../src/pages/Home.jsx', import.meta.url), 'utf8');
+const shellSource = await readFile(new URL('../src/components/AppLayout.jsx', import.meta.url), 'utf8');
+const referenceSource = await readFile(new URL('../src/pages/Reference.jsx', import.meta.url), 'utf8');
+check('首頁與共用頁框不呼叫停更 API，主導覽只留三頁', () => {
+  assert.doesNotMatch(homeSource + shellSource + referenceSource, /api\/(v62|market)|fetchV62|fetchMarket|fetchTicker/);
+  assert.match(homeSource, /<Reference overview/);
+  for (const path of ['/breadth', '/conviction', '/legacy', '/quant', '/market']) assert.ok(!shellSource.includes(`to: '${path}'`));
+  for (const path of ['/', '/reference', '/research']) assert.ok(shellSource.includes(`to: '${path}'`));
+});
 check('真實 v2 欄式排名與每日檔', () => {
   const ranking = parseRanking(fixture.latest);
   assert.equal(ranking.rows[0].stock_id, '3081');

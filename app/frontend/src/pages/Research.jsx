@@ -159,6 +159,7 @@ export default function Research() {
 
       <header style={{ marginBottom: 18 }}>
         <h1 style={{ margin: '0 0 6px', fontSize: 26 }}>研究紀錄</h1>
+        <p className="reference-note">靜態歷史研究紀錄，保留假設、設計與被推翻的結論；不代表目前模型、即時行情或交易績效。</p>
         <p style={{ margin: 0, color: '#94a3b8', fontSize: 14, lineHeight: 1.7 }}>
           從資料層到風控層，每一個實驗的問題、設計、
           <strong style={{ color: '#facc15' }}>跑之前就定死的判定門檻</strong>、結果與誠實備註。

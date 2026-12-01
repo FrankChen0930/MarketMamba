@@ -7,15 +7,15 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
-from tools.live_reference import DEFAULT_ROOT, public_projection, exclusive, read_daily
+from tools.live_reference import DEFAULT_ROOT, public_projection, exclusive, read_daily, load_stock_names, clean_stock_name
 from tools.live_reference_paper import _write_changed
 
 PUBLISH_ROOT=DEFAULT_ROOT/'publish'
 COLUMNS=('stock_id','name','rank','percentile','tradable','data_gaps')
 DAILY_LIMIT=150_000
 NAV_FIELDS=('date','nav','benchmark_nav','return_since_inception','benchmark_return_since_inception')
-HOLDING_FIELDS=('book','stock_id','shares')
-TRADE_FIELDS=('book','date','stock_id','side','shares','price','notional','commission','tax','reason','signal_date')
+HOLDING_FIELDS=('book','stock_id','name','shares')
+TRADE_FIELDS=('book','date','stock_id','name','side','shares','price','notional','commission','tax','reason','signal_date')
 POLICY_FIELDS=('initial_capital','top_n','rebalance_sessions','fractional_shares','commission','sell_tax','slippage',
                'amount_proxy','missing_price_policy','evidence_class')
 
@@ -24,10 +24,14 @@ def project(value, fields):
     return {key:value[key] for key in fields if key in value}
 
 
-def compact_projection(payload, *, latest=False):
+def named_row(row, names):
+    return {**row,'name':clean_stock_name(names.get(row['stock_id'])) or clean_stock_name(row.get('name'))}
+
+
+def compact_projection(payload, *, latest=False, names=None):
     """V2 public format; private daily/v1 projections remain unchanged."""
     value=public_projection(payload) if payload else {}
-    rows=value.get('rows',[])
+    rows=[named_row(row,names or {}) for row in value.get('rows',[])]
     rows=sorted(rows,key=lambda r:(r['rank'],r['stock_id']))
     result=dict(schema_version=2,
                 date=payload['date'] if payload else None,
@@ -36,6 +40,7 @@ def compact_projection(payload, *, latest=False):
                 late=payload.get('late') if payload else None,
                 amount_proxy='adjusted_close_x_volume',
                 calendar_source=value.get('calendar_source'),
+                missing_name_count=sum(not r['name'] for r in rows),
                 rows={key:[round(r[key],4) if key=='percentile' and r[key] is not None else r[key]
                            for r in rows] for key in COLUMNS})
     if latest:
@@ -74,30 +79,34 @@ def write_compact(path, value):
         if os.path.exists(tmp):os.unlink(tmp)
 
 
-def build_package(root, out):
+def build_package(root, out, *, names=None):
     root=Path(root);out=Path(out)
+    names=load_stock_names() if names is None else names
     with exclusive(root):
         days=read_daily(root)
         successful=[d for d in days if d['status']=='OK']
         directory=out/'data/reference'
         for payload in days:
-            write_compact(directory/'daily'/f"{payload['date']}.json",compact_projection(payload))
-        latest=compact_projection(successful[-1] if successful else None, latest=True)
+            write_compact(directory/'daily'/f"{payload['date']}.json",compact_projection(payload,names=names))
+        latest=compact_projection(successful[-1] if successful else None, latest=True,names=names)
         write_compact(directory/'latest.json',latest)
         ledger_path=root/'paper/ledger.json'
         ledger=json.loads(ledger_path.read_text()) if ledger_path.exists() else {}
         for name,fields in [('nav',NAV_FIELDS),('holdings',HOLDING_FIELDS),('trades',TRADE_FIELDS)]:
-            rows=[project(r,fields) for r in ledger.get(name,[])]
+            rows=[project(named_row(r,names) if name!='nav' else r,fields) for r in ledger.get(name,[])]
             if name=='holdings':
                 for row,private in zip(rows,ledger.get(name,[])):
                     row['market_value']=private['shares']*private['last_close']
-            _write_changed(directory/'paper'/f'{name}.json',{'schema_version':2,'rows':rows})
+            wrapper={'schema_version':2,'rows':rows}
+            if name!='nav':wrapper['missing_name_count']=sum(not r['name'] for r in rows)
+            _write_changed(directory/'paper'/f'{name}.json',wrapper)
         status=dict(schema_version=2,reference_status=days[-1]['status'] if days else 'BLOCKED',
                     reasons=public_reasons(days[-1]) if days and days[-1]['status']=='BLOCKED' else ([] if days else ['NO_SIGNALS']),
                     latest_signal_date=successful[-1]['date'] if successful else None,
                     paper_status=ledger.get('status','BLOCKED_NO_LEDGER'),
                     paper_as_of=ledger.get('as_of'),paper_start_date=ledger.get('start_date'),
                     pending_open=ledger.get('pending_open'),signal_count=len(successful),
+                    last_rebalance_date=max((r['date'] for r in ledger.get('events',[]) if r.get('reason')=='REBALANCE'),default=None),
                     late_signal_count=sum(bool(s.get('late')) for s in successful),
                     evidence_class='REFERENCE_ONLY_CURRENT_VINTAGE_NOT_PIT_CERTIFIED',
                     amount_proxy='adjusted_close_x_volume',
@@ -150,6 +159,10 @@ def validate_package(package):
         value=json.loads(p.read_text())
         jsonschema.Draft202012Validator({**schema,'$ref':'#/$defs/'+kind},
                                        format_checker=jsonschema.FormatChecker()).validate(value)
+        if 'missing_name_count' in value:
+            names=value['rows']['name'] if daily or kind=='latest' else [r.get('name','') for r in value['rows']]
+            if value['missing_name_count']!=sum(not clean_stock_name(n) for n in names):
+                raise ValueError('STOP missing name count mismatch')
         if daily or kind=='latest':
             if len({len(a) for a in value['rows'].values()})!=1:raise ValueError('STOP column lengths')
             if daily and p.stat().st_size>DAILY_LIMIT:raise ValueError('STOP daily size')
