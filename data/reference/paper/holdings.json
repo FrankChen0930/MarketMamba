@@ -4,6182 +4,7213 @@
     {
       "book": "strategy",
       "stock_id": "2327",
+      "name": "國巨*",
       "shares": 92.24035582868147,
       "market_value": 34405.65272409819
     },
     {
       "book": "strategy",
       "stock_id": "2351",
+      "name": "順德",
       "shares": 283.00126192544394,
       "market_value": 34809.155216829604
     },
     {
       "book": "strategy",
       "stock_id": "2455",
+      "name": "全新",
       "shares": 110.10810687496578,
       "market_value": 34739.1077190517
     },
     {
       "book": "strategy",
       "stock_id": "2486",
+      "name": "一詮",
       "shares": 240.09132329414922,
       "market_value": 34693.19621600456
     },
     {
       "book": "strategy",
       "stock_id": "3026",
+      "name": "禾伸堂",
       "shares": 89.38883945225717,
       "market_value": 34682.86970747578
     },
     {
       "book": "strategy",
       "stock_id": "3037",
+      "name": "欣興",
       "shares": 46.8347158820277,
       "market_value": 33252.64827623967
     },
     {
       "book": "strategy",
       "stock_id": "3081",
+      "name": "聯亞",
       "shares": 22.93286088016529,
       "market_value": 35087.277146652894
     },
     {
       "book": "strategy",
       "stock_id": "3163",
+      "name": "波若威",
       "shares": 88.55565453059832,
       "market_value": 34625.260921463945
     },
     {
       "book": "strategy",
       "stock_id": "3189",
+      "name": "景碩",
       "shares": 58.85424473670737,
       "market_value": 34076.60770255357
     },
     {
       "book": "strategy",
       "stock_id": "3234",
+      "name": "光環",
       "shares": 307.89489144666356,
       "market_value": 33868.43805913299
     },
     {
       "book": "strategy",
       "stock_id": "3264",
+      "name": "欣銓",
       "shares": 209.13615268075262,
       "market_value": 34298.32903964343
     },
     {
       "book": "strategy",
       "stock_id": "3363",
+      "name": "上詮",
       "shares": 122.25238336852817,
       "market_value": 35025.307835083324
     },
     {
       "book": "strategy",
       "stock_id": "3450",
+      "name": "聯鈞",
       "shares": 113.68426761107578,
       "market_value": 34389.490952350425
     },
     {
       "book": "strategy",
       "stock_id": "3532",
+      "name": "台勝科",
       "shares": 175.47571649730696,
       "market_value": 35182.88115771004
     },
     {
       "book": "strategy",
       "stock_id": "3583",
+      "name": "辛耘",
       "shares": 79.36192906023787,
       "market_value": 34284.35335402276
     },
     {
       "book": "strategy",
       "stock_id": "4971",
+      "name": "IET-KY",
       "shares": 109.02507631553989,
       "market_value": 34997.0494972883
     },
     {
       "book": "strategy",
       "stock_id": "4979",
+      "name": "華星光",
       "shares": 117.08678970506924,
       "market_value": 34657.68975270049
     },
     {
       "book": "strategy",
       "stock_id": "6182",
+      "name": "合晶",
       "shares": 503.0657949146316,
       "market_value": 34711.539849109584
     },
     {
       "book": "strategy",
       "stock_id": "6187",
+      "name": "萬潤",
       "shares": 45.61405799209831,
       "market_value": 34757.91218997891
     },
     {
       "book": "strategy",
       "stock_id": "6274",
+      "name": "台燿",
       "shares": 41.617832636094704,
       "market_value": 33294.26610887576
     },
     {
       "book": "strategy",
       "stock_id": "6451",
+      "name": "訊芯-KY",
       "shares": 166.26324138119833,
       "market_value": 35330.93879350465
     },
     {
       "book": "strategy",
       "stock_id": "6488",
+      "name": "環球晶",
       "shares": 62.03852290343222,
       "market_value": 34865.64987172891
     },
     {
       "book": "strategy",
       "stock_id": "6531",
+      "name": "愛普*",
       "shares": 61.126191684264086,
       "market_value": 33680.53161802951
     },
     {
       "book": "strategy",
       "stock_id": "6683",
+      "name": "雍智科技",
       "shares": 45.86572176033058,
       "market_value": 35133.142868413226
     },
     {
       "book": "strategy",
       "stock_id": "6727",
+      "name": "亞泰金屬",
       "shares": 123.15795657866543,
       "market_value": 34853.70171176232
     },
     {
       "book": "strategy",
       "stock_id": "7751",
+      "name": "竑騰",
       "shares": 39.352246480757,
       "market_value": 36518.8847341425
     },
     {
       "book": "strategy",
       "stock_id": "8021",
+      "name": "尖點",
       "shares": 118.547765690694,
       "market_value": 33549.017690466404
     },
     {
       "book": "strategy",
       "stock_id": "8028",
+      "name": "昇陽半導體",
       "shares": 205.89875093646853,
       "market_value": 34179.19265545378
     },
     {
       "book": "strategy",
       "stock_id": "8046",
+      "name": "南電",
       "shares": 43.581452524560504,
       "market_value": 32555.345035846698
     },
     {
       "book": "strategy",
       "stock_id": "8358",
+      "name": "金居",
       "shares": 120.48060969652055,
       "market_value": 34577.934982901395
     },
     {
       "book": "benchmark",
       "stock_id": "1101",
+      "name": "台泥",
       "shares": 39.274782018477566,
       "market_value": 1003.4706506078211
     },
     {
       "book": "benchmark",
       "stock_id": "1102",
+      "name": "亞泥",
       "shares": 29.77849099364746,
       "market_value": 976.734481872451
     },
     {
       "book": "benchmark",
       "stock_id": "1104",
+      "name": "環泥",
       "shares": 39.120762677929015,
       "market_value": 987.7992576177077
     },
     {
       "book": "benchmark",
       "stock_id": "1201",
+      "name": "味全",
       "shares": 88.67372873663909,
       "market_value": 988.7120415871829
     },
     {
       "book": "benchmark",
       "stock_id": "1210",
+      "name": "大成",
       "shares": 19.295540301080482,
       "market_value": 978.2839079861094
     },
     {
       "book": "benchmark",
       "stock_id": "1215",
+      "name": "卜蜂",
       "shares": 9.685237362011552,
       "market_value": 978.2089735631668
     },
     {
       "book": "benchmark",
       "stock_id": "1216",
+      "name": "統一",
       "shares": 12.789480106246025,
       "market_value": 992.4636367294936
     },
     {
       "book": "benchmark",
       "stock_id": "1218",
+      "name": "泰山",
       "shares": 85.62913999588966,
       "market_value": 980.4536366204743
     },
     {
       "book": "benchmark",
       "stock_id": "1227",
+      "name": "佳格",
       "shares": 42.00334519103957,
       "market_value": 982.8782614473214
     },
     {
       "book": "benchmark",
       "stock_id": "1229",
+      "name": "聯華",
       "shares": 24.81540869041133,
       "market_value": 996.3386967853236
     },
     {
       "book": "benchmark",
       "stock_id": "1231",
+      "name": "聯華食",
       "shares": 14.110035238297032,
       "market_value": 1001.8125019190893
     },
     {
       "book": "benchmark",
       "stock_id": "1232",
+      "name": "大統益",
       "shares": 6.176962528094054,
       "market_value": 991.4024857590957
     },
     {
       "book": "benchmark",
       "stock_id": "1301",
+      "name": "台塑",
       "shares": 16.220804037190078,
       "market_value": 1013.8002523243799
     },
     {
       "book": "benchmark",
       "stock_id": "1303",
+      "name": "南亞",
       "shares": 3.8891986287999605,
       "market_value": 1007.3024448591898
     },
     {
       "book": "benchmark",
       "stock_id": "1304",
+      "name": "台聚",
       "shares": 97.80190852366896,
       "market_value": 1002.4695623676068
     },
     {
       "book": "benchmark",
       "stock_id": "1307",
+      "name": "三芳",
       "shares": 38.891986866405674,
       "market_value": 999.524092138857
     },
     {
       "book": "benchmark",
       "stock_id": "1308",
+      "name": "亞聚",
       "shares": 88.67372873663909,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "1309",
+      "name": "台達化",
       "shares": 95.4621499038421,
       "market_value": 983.2601622175338
     },
     {
       "book": "benchmark",
       "stock_id": "1312",
+      "name": "國喬",
       "shares": 95.92110431521031,
       "market_value": 1002.3755217984491
     },
     {
       "book": "benchmark",
       "stock_id": "1313",
+      "name": "聯成",
       "shares": 95.4621499038421,
       "market_value": 988.033287920686
     },
     {
       "book": "benchmark",
       "stock_id": "1319",
+      "name": "東陽",
       "shares": 14.84493294033229,
       "market_value": 994.6105070022635
     },
     {
       "book": "benchmark",
       "stock_id": "1326",
+      "name": "台化",
       "shares": 15.562862278225165,
       "market_value": 1020.9237417045275
     },
     {
       "book": "benchmark",
       "stock_id": "1342",
+      "name": "八貫",
       "shares": 10.635175008861529,
       "market_value": 993.325362055656
     },
     {
       "book": "benchmark",
       "stock_id": "1402",
+      "name": "遠東新",
       "shares": 37.36252508546237,
       "market_value": 978.8981857444586
     },
     {
       "book": "benchmark",
       "stock_id": "1409",
+      "name": "新纖",
       "shares": 46.50719873216844,
       "market_value": 983.6272354442741
     },
     {
       "book": "benchmark",
       "stock_id": "1416",
+      "name": "廣豐",
       "shares": 71.51107253955874,
       "market_value": 1040.4861190902343
     },
     {
       "book": "benchmark",
       "stock_id": "1434",
+      "name": "福懋",
       "shares": 61.01403211083692,
       "market_value": 973.1738005303458
     },
     {
       "book": "benchmark",
       "stock_id": "1440",
+      "name": "南紡",
       "shares": 88.28136561494298,
       "market_value": 997.57944828719
     },
     {
       "book": "benchmark",
       "stock_id": "1476",
+      "name": "儒鴻",
       "shares": 2.628667847924084,
       "market_value": 988.3791108194556
     },
     {
       "book": "benchmark",
       "stock_id": "1477",
+      "name": "聚陽",
       "shares": 4.191510286920966,
       "market_value": 991.2921828568085
     },
     {
       "book": "benchmark",
       "stock_id": "1503",
+      "name": "士電",
       "shares": 6.082801513946279,
       "market_value": 1021.9106543429749
     },
     {
       "book": "benchmark",
       "stock_id": "1504",
+      "name": "東元",
       "shares": 17.052640141661364,
       "market_value": 1021.4531705057796
     },
     {
       "book": "benchmark",
       "stock_id": "1513",
+      "name": "中興電",
       "shares": 7.100209596350106,
       "market_value": 1022.4301818744152
     },
     {
       "book": "benchmark",
       "stock_id": "1514",
+      "name": "亞力",
       "shares": 12.691850733504035,
       "market_value": 1036.924166194825
     },
     {
       "book": "benchmark",
       "stock_id": "1515",
+      "name": "力山",
       "shares": 42.27031492213324,
       "market_value": 991.2389171737154
     },
     {
       "book": "benchmark",
       "stock_id": "1519",
+      "name": "華城",
       "shares": 1.9637390714314762,
       "market_value": 1044.7091860015453
     },
     {
       "book": "benchmark",
       "stock_id": "1522",
+      "name": "堤維西",
       "shares": 46.50719873216844,
       "market_value": 995.2540351273162
     },
     {
       "book": "benchmark",
       "stock_id": "1524",
+      "name": "耿鼎",
       "shares": 40.717528501517954,
       "market_value": 1066.7992778047794
     },
     {
       "book": "benchmark",
       "stock_id": "1528",
+      "name": "恩德",
       "shares": 48.662412111570234,
       "market_value": 1058.4074634266526
     },
     {
       "book": "benchmark",
       "stock_id": "1532",
+      "name": "勤美",
       "shares": 48.662412111570234,
       "market_value": 992.7131885127957
     },
     {
       "book": "benchmark",
       "stock_id": "1536",
+      "name": "和大",
       "shares": 30.50701605541846,
       "market_value": 1066.2202344118814
     },
     {
       "book": "benchmark",
       "stock_id": "1537",
+      "name": "廣隆",
       "shares": 8.98720223682153,
       "market_value": 1015.5538527608328
     },
     {
       "book": "benchmark",
       "stock_id": "1558",
+      "name": "伸興",
       "shares": 9.985780110611598,
       "market_value": 994.5836837798239
     },
     {
       "book": "benchmark",
       "stock_id": "1560",
+      "name": "中砂",
       "shares": 1.4605848437586968,
       "market_value": 1051.6210875062618
     },
     {
       "book": "benchmark",
       "stock_id": "1565",
+      "name": "精華",
       "shares": 12.019029497436023,
       "market_value": 989.1661643181518
     },
     {
       "book": "benchmark",
       "stock_id": "1569",
+      "name": "濱川",
       "shares": 13.212972824995893,
       "market_value": 1079.4998394793713
     },
     {
       "book": "benchmark",
       "stock_id": "1582",
+      "name": "信錦",
       "shares": 16.99453893222122,
       "market_value": 1002.6777970010521
     },
     {
       "book": "benchmark",
       "stock_id": "1584",
+      "name": "精剛",
       "shares": 62.15448571385042,
       "market_value": 1000.6872437030464
     },
     {
       "book": "benchmark",
       "stock_id": "1590",
+      "name": "亞德客-KY",
       "shares": 0.9926163664549152,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "1595",
+      "name": "川寶",
       "shares": 19.370474724023104,
       "market_value": 1030.5092700965286
     },
     {
       "book": "benchmark",
       "stock_id": "1597",
+      "name": "直得",
       "shares": 9.877024240467227,
       "market_value": 1046.964569489526
     },
     {
       "book": "benchmark",
       "stock_id": "1605",
+      "name": "華新",
       "shares": 33.53208229536773,
       "market_value": 1016.0220679666937
     },
     {
       "book": "benchmark",
       "stock_id": "1608",
+      "name": "華榮",
       "shares": 36.408009568457786,
       "market_value": 1001.2202631325891
     },
     {
       "book": "benchmark",
       "stock_id": "1609",
+      "name": "大亞",
       "shares": 36.078823220620926,
       "market_value": 1004.7952404572716
     },
     {
       "book": "benchmark",
       "stock_id": "1612",
+      "name": "宏泰",
       "shares": 35.00278765919964,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "1615",
+      "name": "大山",
       "shares": 24.54069891367909,
       "market_value": 992.6712897813866
     },
     {
       "book": "benchmark",
       "stock_id": "1617",
+      "name": "榮星",
       "shares": 62.93876493867233,
       "market_value": 1079.399794688997
     },
     {
       "book": "benchmark",
       "stock_id": "1618",
+      "name": "合機",
       "shares": 32.70752289466196,
       "market_value": 1005.7563290108553
     },
     {
       "book": "benchmark",
       "stock_id": "1623",
+      "name": "大東電",
       "shares": 7.886003543772251,
       "market_value": 1064.6104784092538
     },
     {
       "book": "benchmark",
       "stock_id": "1702",
+      "name": "南僑",
       "shares": 36.94738697359962,
       "market_value": 990.1899427038506
     },
     {
       "book": "benchmark",
       "stock_id": "1707",
+      "name": "葡萄王",
       "shares": 12.955577250482984,
       "market_value": 974.2593696990363
     },
     {
       "book": "benchmark",
       "stock_id": "1708",
+      "name": "東鹼",
       "shares": 21.757458701994267,
       "market_value": 1018.2490506537081
     },
     {
       "book": "benchmark",
       "stock_id": "1709",
+      "name": "和益",
       "shares": 25.546209162033307,
       "market_value": 1049.9491575791471
     },
     {
       "book": "benchmark",
       "stock_id": "1710",
+      "name": "東聯",
       "shares": 66.72772314478213,
       "market_value": 1000.915847171732
     },
     {
       "book": "benchmark",
       "stock_id": "1711",
+      "name": "永光",
       "shares": 33.363861572391066,
       "market_value": 1027.6069109750385
     },
     {
       "book": "benchmark",
       "stock_id": "1712",
+      "name": "興農",
       "shares": 25.255175906004805,
       "market_value": 998.8421878143199
     },
     {
       "book": "benchmark",
       "stock_id": "1714",
+      "name": "和桐",
       "shares": 75.57420171983522,
       "market_value": 1001.3581727878166
     },
     {
       "book": "benchmark",
       "stock_id": "1717",
+      "name": "長興",
       "shares": 18.204004784228893,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "1720",
+      "name": "生達",
       "shares": 18.78680747558537,
       "market_value": 995.7007962060246
     },
     {
       "book": "benchmark",
       "stock_id": "1721",
+      "name": "三晃",
       "shares": 70.2520747666697,
       "market_value": 1053.7811215000454
     },
     {
       "book": "benchmark",
       "stock_id": "1722",
+      "name": "台肥",
       "shares": 25.911154500965967,
       "market_value": 956.1216406229282
     },
     {
       "book": "benchmark",
       "stock_id": "1723",
+      "name": "中碳",
       "shares": 14.713560521902163,
       "market_value": 982.8658877652878
     },
     {
       "book": "benchmark",
       "stock_id": "1727",
+      "name": "中華化",
       "shares": 14.520807752564458,
       "market_value": 1030.9773504320765
     },
     {
       "book": "benchmark",
       "stock_id": "1736",
+      "name": "喬山",
       "shares": 9.455729367651088,
       "market_value": 973.9401248680621
     },
     {
       "book": "benchmark",
       "stock_id": "1773",
+      "name": "勝一",
       "shares": 7.125567487765641,
       "market_value": 979.7655295677757
     },
     {
       "book": "benchmark",
       "stock_id": "1785",
+      "name": "光洋科",
       "shares": 12.285461647530092,
       "market_value": 1035.6644543790403
     },
     {
       "book": "benchmark",
       "stock_id": "1786",
+      "name": "科妍",
       "shares": 24.480477258581345,
       "market_value": 1006.1475779734494
     },
     {
       "book": "benchmark",
       "stock_id": "1789",
+      "name": "神隆",
       "shares": 56.20165905843323,
       "market_value": 969.4786187579732
     },
     {
       "book": "benchmark",
       "stock_id": "1795",
+      "name": "美時",
       "shares": 9.638448775721642,
       "market_value": 1026.4947946143548
     },
     {
       "book": "benchmark",
       "stock_id": "1802",
+      "name": "台玻",
       "shares": 16.96563709576435,
       "market_value": 1051.8694999373897
     },
     {
       "book": "benchmark",
       "stock_id": "1809",
+      "name": "中釉",
       "shares": 31.174357758974683,
       "market_value": 1045.8996790294532
     },
     {
       "book": "benchmark",
       "stock_id": "1810",
+      "name": "和成",
       "shares": 56.04379163175334,
       "market_value": 1014.3926499137453
     },
     {
       "book": "benchmark",
       "stock_id": "1815",
+      "name": "富喬",
       "shares": 9.19428062937502,
       "market_value": 1043.5508514340647
     },
     {
       "book": "benchmark",
       "stock_id": "1904",
+      "name": "正隆",
       "shares": 49.50766586465834,
       "market_value": 992.6286628150483
     },
     {
       "book": "benchmark",
       "stock_id": "1905",
+      "name": "華紙",
       "shares": 97.80190852366896,
       "market_value": 992.6893342067726
     },
     {
       "book": "benchmark",
       "stock_id": "1907",
+      "name": "永豐餘",
       "shares": 38.66587123205071,
       "market_value": 964.7135167393839
     },
     {
       "book": "benchmark",
       "stock_id": "2002",
+      "name": "中鋼",
       "shares": 57.00453990212513,
       "market_value": 1051.7338046852212
     },
     {
       "book": "benchmark",
       "stock_id": "2006",
+      "name": "東和鋼鐵",
       "shares": 11.975743238176733,
       "market_value": 979.6158334299248
     },
     {
       "book": "benchmark",
       "stock_id": "2009",
+      "name": "第一銅",
       "shares": 33.08721263379635,
       "market_value": 1010.8143207189385
     },
     {
       "book": "benchmark",
       "stock_id": "2010",
+      "name": "春源",
       "shares": 46.50719873216844,
       "market_value": 1002.2300971960531
     },
     {
       "book": "benchmark",
       "stock_id": "2014",
+      "name": "中鴻",
       "shares": 75.28901496507093,
       "market_value": 1001.3439133956834
     },
     {
       "book": "benchmark",
       "stock_id": "2015",
+      "name": "豐興",
       "shares": 15.587178879487341,
       "market_value": 960.1701951922728
     },
     {
       "book": "benchmark",
       "stock_id": "2020",
+      "name": "美亞",
       "shares": 45.34452037669045,
       "market_value": 988.5105096167282
     },
     {
       "book": "benchmark",
       "stock_id": "2023",
+      "name": "燁輝",
       "shares": 71.25567487765642,
       "market_value": 940.5748947941233
     },
     {
       "book": "benchmark",
       "stock_id": "2027",
+      "name": "大成鋼",
       "shares": 22.367252968988996,
       "market_value": 1006.5263836045049
     },
     {
       "book": "benchmark",
       "stock_id": "2030",
+      "name": "彰源",
       "shares": 45.865721760330565,
       "market_value": 1054.911600487603
     },
     {
       "book": "benchmark",
       "stock_id": "2031",
+      "name": "新光鋼",
       "shares": 24.420550441860286,
       "market_value": 1004.9056879453535
     },
     {
       "book": "benchmark",
       "stock_id": "2033",
+      "name": "佳大",
       "shares": 15.069176650674736,
       "market_value": 1002.1002472698699
     },
     {
       "book": "benchmark",
       "stock_id": "2034",
+      "name": "允強",
       "shares": 47.61715570206125,
       "market_value": 1030.9114027851226
     },
     {
       "book": "benchmark",
       "stock_id": "2049",
+      "name": "上銀",
       "shares": 3.5564329707208193,
       "market_value": 1070.4863241869666
     },
     {
       "book": "benchmark",
       "stock_id": "2059",
+      "name": "川湖",
       "shares": 0.1304025422597634,
       "market_value": 991.7113338855006
     },
     {
       "book": "benchmark",
       "stock_id": "2061",
+      "name": "風青",
       "shares": 19.598809791390558,
       "market_value": 1011.2985553303423
     },
     {
       "book": "benchmark",
       "stock_id": "2069",
+      "name": "運錩",
       "shares": 45.34452037669045,
       "market_value": 1047.458437999111
     },
     {
       "book": "benchmark",
       "stock_id": "2072",
+      "name": "世紀風電",
       "shares": 13.480803355232293,
       "market_value": 977.3582432543412
     },
     {
       "book": "benchmark",
       "stock_id": "2101",
+      "name": "南港",
       "shares": 37.64450748253547,
       "market_value": 1006.9905751578237
     },
     {
       "book": "benchmark",
       "stock_id": "2103",
+      "name": "台橡",
       "shares": 49.63081738082266,
       "market_value": 992.6163476164533
     },
     {
       "book": "benchmark",
       "stock_id": "2105",
+      "name": "正新",
       "shares": 34.28108024776617,
       "market_value": 1016.4340162690726
     },
     {
       "book": "benchmark",
       "stock_id": "2106",
+      "name": "建大",
       "shares": 72.81601913691557,
       "market_value": 983.0162583483602
     },
     {
       "book": "benchmark",
       "stock_id": "2108",
+      "name": "南帝",
       "shares": 40.63460200769576,
       "market_value": 991.4842734869061
     },
     {
       "book": "benchmark",
       "stock_id": "2201",
+      "name": "裕隆",
       "shares": 40.88440425751444,
       "market_value": 991.4468032447252
     },
     {
       "book": "benchmark",
       "stock_id": "2204",
+      "name": "中華",
       "shares": 20.031716135947317,
       "market_value": 988.5651607430269
     },
     {
       "book": "benchmark",
       "stock_id": "2206",
+      "name": "三陽工業",
       "shares": 15.685211827373013,
       "market_value": 974.0516305461302
     },
     {
       "book": "benchmark",
       "stock_id": "2207",
+      "name": "和泰車",
       "shares": 1.8371628881900366,
       "market_value": 1032.4855431628005
     },
     {
       "book": "benchmark",
       "stock_id": "2208",
+      "name": "台船",
       "shares": 61.57897538926915,
       "market_value": 985.2636062283063
     },
     {
       "book": "benchmark",
       "stock_id": "2211",
+      "name": "長榮鋼",
       "shares": 12.469743103589874,
       "market_value": 982.615794617518
     },
     {
       "book": "benchmark",
       "stock_id": "2221",
+      "name": "大甲",
       "shares": 8.599822830061981,
       "market_value": 1040.5785624374998
     },
     {
       "book": "benchmark",
       "stock_id": "2231",
+      "name": "為升",
       "shares": 12.740477770195877,
       "market_value": 1040.8969949441505
     },
     {
       "book": "benchmark",
       "stock_id": "2233",
+      "name": "宇隆",
       "shares": 10.843254872686847,
       "market_value": 1018.1816490907888
     },
     {
       "book": "benchmark",
       "stock_id": "2236",
+      "name": "百達-KY",
       "shares": 12.270349456839545,
       "market_value": 1039.2985615481746
     },
     {
       "book": "benchmark",
       "stock_id": "2241",
+      "name": "艾姆勒",
       "shares": 37.43262523702076,
       "market_value": 1036.8837476243016
     },
     {
       "book": "benchmark",
       "stock_id": "2247",
+      "name": "汎德永業",
       "shares": 4.866241211157023,
       "market_value": 1002.4456894983467
     },
     {
       "book": "benchmark",
       "stock_id": "2254",
+      "name": "巨鎧精密-創",
       "shares": 8.98720223682153,
       "market_value": 1002.0730494056005
     },
     {
       "book": "benchmark",
       "stock_id": "2258",
+      "name": "鴻華先進-創",
       "shares": 36.01369750219924,
       "market_value": 979.57259953609
     },
     {
       "book": "benchmark",
       "stock_id": "2301",
+      "name": "光寶科",
       "shares": 4.866241211157023,
       "market_value": 1024.3437749485533
     },
     {
       "book": "benchmark",
       "stock_id": "2302",
+      "name": "麗正",
       "shares": 30.88481336998243,
       "market_value": 1030.008478762429
     },
     {
       "book": "benchmark",
       "stock_id": "2303",
+      "name": "聯電",
       "shares": 11.059639490449348,
       "market_value": 1013.0629604494897
     },
     {
       "book": "benchmark",
       "stock_id": "2305",
+      "name": "全友",
       "shares": 31.71953653695084,
       "market_value": 1048.3306583461394
     },
     {
       "book": "benchmark",
       "stock_id": "2308",
+      "name": "台達電",
       "shares": 0.845406312107788,
       "market_value": 984.8983536055731
     },
     {
       "book": "benchmark",
       "stock_id": "2312",
+      "name": "金寶",
       "shares": 43.18525678845548,
       "market_value": 1042.923934967332
     },
     {
       "book": "benchmark",
       "stock_id": "2313",
+      "name": "華通",
       "shares": 5.168805431539844,
       "market_value": 1046.6830998868184
     },
     {
       "book": "benchmark",
       "stock_id": "2316",
+      "name": "楠梓電",
       "shares": 8.14350570030359,
       "market_value": 1046.4404824890114
     },
     {
       "book": "benchmark",
       "stock_id": "2317",
+      "name": "鴻海",
       "shares": 4.433686436831955,
       "market_value": 1008.6636643792698
     },
     {
       "book": "benchmark",
       "stock_id": "2324",
+      "name": "仁寶",
       "shares": 36.47456798439657,
       "market_value": 982.9896350073745
     },
     {
       "book": "benchmark",
       "stock_id": "2327",
+      "name": "國巨*",
       "shares": 2.7672106748604435,
       "market_value": 1032.1695817229454
     },
     {
       "book": "benchmark",
       "stock_id": "2328",
+      "name": "廣宇",
       "shares": 26.286677950778557,
       "market_value": 1026.494753922759
     },
     {
       "book": "benchmark",
       "stock_id": "2329",
+      "name": "華泰",
       "shares": 30.7420469902271,
       "market_value": 1006.8020389299375
     },
     {
       "book": "benchmark",
       "stock_id": "2330",
+      "name": "台積電",
       "shares": 0.44835031383693924,
       "market_value": 1022.2387155482214
     },
     {
       "book": "benchmark",
       "stock_id": "2331",
+      "name": "精英",
       "shares": 69.76079964904709,
       "market_value": 1018.5077014877206
     },
     {
       "book": "benchmark",
       "stock_id": "2332",
+      "name": "友訊",
       "shares": 60.459360502253936,
       "market_value": 1021.7631694246758
     },
     {
       "book": "benchmark",
       "stock_id": "2337",
+      "name": "旺宏",
       "shares": 14.648744062252561,
       "market_value": 1026.876936411695
     },
     {
       "book": "benchmark",
       "stock_id": "2338",
+      "name": "光罩",
       "shares": 27.749080031052067,
       "market_value": 1011.4539883027157
     },
     {
       "book": "benchmark",
       "stock_id": "2340",
+      "name": "台亞",
       "shares": 32.28412493859567,
       "market_value": 1055.690910122911
     },
     {
       "book": "benchmark",
       "stock_id": "2342",
+      "name": "茂矽",
       "shares": 33.41974658420664,
       "market_value": 1037.683105942373
     },
     {
       "book": "benchmark",
       "stock_id": "2344",
+      "name": "華邦電",
       "shares": 9.02786831029131,
       "market_value": 1029.1769873732094
     },
     {
       "book": "benchmark",
       "stock_id": "2345",
+      "name": "智邦",
       "shares": 0.5868114401689352,
       "market_value": 950.634533073675
     },
     {
       "book": "benchmark",
       "stock_id": "2347",
+      "name": "聯強",
       "shares": 13.740764039310355,
       "market_value": 1012.6942677636891
     },
     {
       "book": "benchmark",
       "stock_id": "2348",
+      "name": "海悅",
       "shares": 19.184220159369037,
       "market_value": 1018.682061189699
     },
     {
       "book": "benchmark",
       "stock_id": "2351",
+      "name": "順德",
       "shares": 8.490037857763317,
       "market_value": 1044.274656504888
     },
     {
       "book": "benchmark",
       "stock_id": "2352",
+      "name": "佳世達",
       "shares": 39.274782018477566,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "2353",
+      "name": "宏碁",
       "shares": 35.6915714152659,
       "market_value": 995.7948288706646
     },
     {
       "book": "benchmark",
       "stock_id": "2354",
+      "name": "鴻準",
       "shares": 21.180031435357815,
       "market_value": 998.6385144952842
     },
     {
       "book": "benchmark",
       "stock_id": "2355",
+      "name": "敬鵬",
       "shares": 16.115984227724546,
       "market_value": 1049.1505486338276
     },
     {
       "book": "benchmark",
       "stock_id": "2356",
+      "name": "英業達",
       "shares": 23.500104366502548,
       "market_value": 996.4044609980216
     },
     {
       "book": "benchmark",
       "stock_id": "2357",
+      "name": "華碩",
       "shares": 1.2180457244043832,
       "market_value": 996.3614025627854
     },
     {
       "book": "benchmark",
       "stock_id": "2359",
+      "name": "所羅門",
       "shares": 13.023230654818052,
       "market_value": 1075.7188322160982
     },
     {
       "book": "benchmark",
       "stock_id": "2360",
+      "name": "致茂",
       "shares": 0.8490037857763317,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "2362",
+      "name": "藍天",
       "shares": 26.496133010818046,
       "market_value": 977.7073485290763
     },
     {
       "book": "benchmark",
       "stock_id": "2363",
+      "name": "矽統",
       "shares": 23.145695675283495,
       "market_value": 1011.4669186686531
     },
     {
       "book": "benchmark",
       "stock_id": "2364",
+      "name": "倫飛",
       "shares": 22.143828305917648,
       "market_value": 999.7938818009823
     },
     {
       "book": "benchmark",
       "stock_id": "2365",
+      "name": "昆盈",
       "shares": 49.02110219101344,
       "market_value": 1039.2474038496177
     },
     {
       "book": "benchmark",
       "stock_id": "2367",
+      "name": "燿華",
       "shares": 28.30012619254439,
       "market_value": 1061.2547322204146
     },
     {
       "book": "benchmark",
       "stock_id": "2368",
+      "name": "金像電",
       "shares": 1.0086748718778462,
       "market_value": 1028.848369315403
     },
     {
       "book": "benchmark",
       "stock_id": "2369",
+      "name": "菱生",
       "shares": 44.73450593797799,
       "market_value": 1022.1834777476569
     },
     {
       "book": "benchmark",
       "stock_id": "2371",
+      "name": "大同",
       "shares": 39.35224588857985,
       "market_value": 1013.3203316309312
     },
     {
       "book": "benchmark",
       "stock_id": "2374",
+      "name": "佳能",
       "shares": 22.392356125055034,
       "market_value": 1030.0483817525317
     },
     {
       "book": "benchmark",
       "stock_id": "2375",
+      "name": "凱美",
       "shares": 11.69495208202847,
       "market_value": 1044.3592566153038
     },
     {
       "book": "benchmark",
       "stock_id": "2376",
+      "name": "技嘉",
       "shares": 3.681104975229483,
       "market_value": 995.7388957995752
     },
     {
       "book": "benchmark",
       "stock_id": "2377",
+      "name": "微星",
       "shares": 7.500597355542781,
       "market_value": 990.0788509316471
     },
     {
       "book": "benchmark",
       "stock_id": "2379",
+      "name": "瑞昱",
       "shares": 1.316067873729802,
       "market_value": 968.6259550651342
     },
     {
       "book": "benchmark",
       "stock_id": "2382",
+      "name": "廣達",
       "shares": 3.5187987593904406,
       "market_value": 976.4666557308473
     },
     {
       "book": "benchmark",
       "stock_id": "2383",
+      "name": "台光電",
       "shares": 0.2581059374611099,
       "market_value": 1023.3900420333007
     },
     {
       "book": "benchmark",
       "stock_id": "2385",
+      "name": "群光",
       "shares": 10.076560083708989,
       "market_value": 983.4722487943868
     },
     {
       "book": "benchmark",
       "stock_id": "2387",
+      "name": "精元",
       "shares": 37.292689655595886,
       "market_value": 999.4440543179055
     },
     {
       "book": "benchmark",
       "stock_id": "2388",
+      "name": "威盛",
       "shares": 21.04597924416823,
       "market_value": 1032.3052658696438
     },
     {
       "book": "benchmark",
       "stock_id": "2392",
+      "name": "正崴",
       "shares": 33.70200795374642,
       "market_value": 1006.0049502756264
     },
     {
       "book": "benchmark",
       "stock_id": "2393",
+      "name": "億光",
       "shares": 16.38061450397957,
       "market_value": 981.1988337832103
     },
     {
       "book": "benchmark",
       "stock_id": "2395",
+      "name": "研華",
       "shares": 1.6142062270019253,
       "market_value": 995.9652420601878
     },
     {
       "book": "benchmark",
       "stock_id": "2397",
+      "name": "友通",
       "shares": 18.857834017247992,
       "market_value": 1014.5514557405564
     },
     {
       "book": "benchmark",
       "stock_id": "2399",
+      "name": "映泰",
       "shares": 31.66918883451396,
       "market_value": 1032.4155076818079
     },
     {
       "book": "benchmark",
       "stock_id": "2401",
+      "name": "凌陽",
       "shares": 47.84553621273699,
       "market_value": 1016.717644520661
     },
     {
       "book": "benchmark",
       "stock_id": "2402",
+      "name": "毅嘉",
       "shares": 24.390694647186876,
       "market_value": 1032.9458810911178
     },
     {
       "book": "benchmark",
       "stock_id": "2404",
+      "name": "漢唐",
       "shares": 1.048979440890841,
       "market_value": 1036.391687600151
     },
     {
       "book": "benchmark",
       "stock_id": "2405",
+      "name": "輔信",
       "shares": 82.10530696361143,
       "market_value": 1005.79001030424
     },
     {
       "book": "benchmark",
       "stock_id": "2406",
+      "name": "國碩",
       "shares": 39.50809696186891,
       "market_value": 1048.9399441953335
     },
     {
       "book": "benchmark",
       "stock_id": "2408",
+      "name": "南亞科",
       "shares": 3.0047573743590057,
       "market_value": 1017.1103712205235
     },
     {
       "book": "benchmark",
       "stock_id": "2409",
+      "name": "友達",
       "shares": 38.148354219488795,
       "market_value": 999.4869096554909
     },
     {
       "book": "benchmark",
       "stock_id": "2412",
+      "name": "中華電",
       "shares": 5.973529630462215,
       "market_value": 985.6323890262655
     },
     {
       "book": "benchmark",
       "stock_id": "2413",
+      "name": "環科",
       "shares": 18.78680747558537,
       "market_value": 1115.9363927161642
     },
     {
       "book": "benchmark",
       "stock_id": "2417",
+      "name": "圓剛",
       "shares": 35.375156783620106,
       "market_value": 1025.8795467249831
     },
     {
       "book": "benchmark",
       "stock_id": "2419",
+      "name": "仲琦",
       "shares": 42.81456999794483,
       "market_value": 1029.6903757856485
     },
     {
       "book": "benchmark",
       "stock_id": "2420",
+      "name": "新巨",
       "shares": 20.65381913136239,
       "market_value": 994.481422690326
     },
     {
       "book": "benchmark",
       "stock_id": "2421",
+      "name": "建準",
       "shares": 8.012686331624016,
       "market_value": 1001.585791453002
     },
     {
       "book": "benchmark",
       "stock_id": "2425",
+      "name": "承啟",
       "shares": 42.99911273627027,
       "market_value": 1029.8287828393925
     },
     {
       "book": "benchmark",
       "stock_id": "2426",
+      "name": "鼎元",
       "shares": 16.326996288055796,
       "market_value": 1046.5604371513573
     },
     {
       "book": "benchmark",
       "stock_id": "2427",
+      "name": "三商電",
       "shares": 56.68064924234307,
       "market_value": 1011.7496105977756
     },
     {
       "book": "benchmark",
       "stock_id": "2428",
+      "name": "興勤",
       "shares": 6.415301918245594,
       "market_value": 1023.2406559601721
     },
     {
       "book": "benchmark",
       "stock_id": "2436",
+      "name": "偉詮電",
       "shares": 20.86986326798393,
       "market_value": 1009.0578571621389
     },
     {
       "book": "benchmark",
       "stock_id": "2439",
+      "name": "美律",
       "shares": 16.089991101406287,
       "market_value": 1008.8424543338632
     },
     {
       "book": "benchmark",
       "stock_id": "2441",
+      "name": "超豐",
       "shares": 9.985780110611598,
       "market_value": 1008.5637911717714
     },
     {
       "book": "benchmark",
       "stock_id": "2442",
+      "name": "新美齊",
       "shares": 87.50697207617988,
       "market_value": 984.4534358570236
     },
     {
       "book": "benchmark",
       "stock_id": "2444",
+      "name": "兆勁",
       "shares": 89.06959511391668,
       "market_value": 1002.0329450315626
     },
     {
       "book": "benchmark",
       "stock_id": "2449",
+      "name": "京元電子",
       "shares": 5.168805431539844,
       "market_value": 1005.3326564344997
     },
     {
       "book": "benchmark",
       "stock_id": "2451",
+      "name": "創見",
       "shares": 4.0968355165798345,
       "market_value": 1011.9183725952191
     },
     {
       "book": "benchmark",
       "stock_id": "2453",
+      "name": "凌群",
       "shares": 17.289071665453637,
       "market_value": 1054.633371592672
     },
     {
       "book": "benchmark",
       "stock_id": "2454",
+      "name": "聯發科",
       "shares": 0.2571081052286572,
       "market_value": 1027.1468803884854
     },
     {
       "book": "benchmark",
       "stock_id": "2455",
+      "name": "全新",
       "shares": 3.303243206248973,
       "market_value": 1042.173231571551
     },
     {
       "book": "benchmark",
       "stock_id": "2457",
+      "name": "飛宏",
       "shares": 65.20127031706107,
       "market_value": 1023.6599315417035
     },
     {
       "book": "benchmark",
       "stock_id": "2458",
+      "name": "義隆",
       "shares": 9.152105030157704,
       "market_value": 960.971028166559
     },
     {
       "book": "benchmark",
       "stock_id": "2464",
+      "name": "盟立",
       "shares": 7.0750315481360975,
       "market_value": 1050.6421848982104
     },
     {
       "book": "benchmark",
       "stock_id": "2465",
+      "name": "麗臺",
       "shares": 8.906959359707052,
       "market_value": 1077.7420825245533
     },
     {
       "book": "benchmark",
       "stock_id": "2466",
+      "name": "冠西電",
       "shares": 2.509633832169031,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "2467",
+      "name": "志聖",
       "shares": 3.9120762677929015,
       "market_value": 1024.9639821617402
     },
     {
       "book": "benchmark",
       "stock_id": "2468",
+      "name": "華經",
       "shares": 16.064081687585077,
       "market_value": 1073.08070575437
     },
     {
       "book": "benchmark",
       "stock_id": "2471",
+      "name": "資通",
       "shares": 15.466348035460307,
       "market_value": 1019.2323591366085
     },
     {
       "book": "benchmark",
       "stock_id": "2472",
+      "name": "立隆電",
       "shares": 7.000557531839929,
       "market_value": 1043.0830722441494
     },
     {
       "book": "benchmark",
       "stock_id": "2474",
+      "name": "可成",
       "shares": 5.000398237028521,
       "market_value": 995.0792491686757
     },
     {
       "book": "benchmark",
       "stock_id": "2476",
+      "name": "鉅祥",
       "shares": 11.146139087007708,
       "market_value": 1029.9032686471708
     },
     {
       "book": "benchmark",
       "stock_id": "2478",
+      "name": "大毅",
       "shares": 11.323262946255596,
       "market_value": 1007.770402216748
     },
     {
       "book": "benchmark",
       "stock_id": "2480",
+      "name": "敦陽科",
       "shares": 5.604378922961741,
       "market_value": 997.57944828719
     },
     {
       "book": "benchmark",
       "stock_id": "2481",
+      "name": "強茂",
       "shares": 10.55639627817132,
       "market_value": 1036.6380823008587
     },
     {
       "book": "benchmark",
       "stock_id": "2483",
+      "name": "百容",
       "shares": 39.35224588857985,
       "market_value": 1040.866933776318
     },
     {
       "book": "benchmark",
       "stock_id": "2484",
+      "name": "希華",
       "shares": 18.71631261851038,
       "market_value": 1040.6269530303505
     },
     {
       "book": "benchmark",
       "stock_id": "2485",
+      "name": "兆赫",
       "shares": 33.19732025340217,
       "market_value": 1052.355077360394
     },
     {
       "book": "benchmark",
       "stock_id": "2486",
+      "name": "一詮",
       "shares": 7.202739698824475,
       "market_value": 1040.7958864801367
     },
     {
       "book": "benchmark",
       "stock_id": "2489",
+      "name": "瑞軒",
       "shares": 34.941487738894196,
       "market_value": 1037.7622125033972
     },
     {
       "book": "benchmark",
       "stock_id": "2491",
+      "name": "吉祥全",
       "shares": 35.62783743882821,
       "market_value": 1017.1747316966625
     },
     {
       "book": "benchmark",
       "stock_id": "2492",
+      "name": "華新科",
       "shares": 4.483503138369393,
       "market_value": 1026.722218686591
     },
     {
       "book": "benchmark",
       "stock_id": "2493",
+      "name": "揚博",
       "shares": 7.500597355542781,
       "market_value": 1038.8327337426751
     },
     {
       "book": "benchmark",
       "stock_id": "2495",
+      "name": "普安",
       "shares": 38.516581582243234,
       "market_value": 1030.3185573250064
     },
     {
       "book": "benchmark",
       "stock_id": "2497",
+      "name": "怡利電",
       "shares": 31.223143175769078,
       "market_value": 988.2124696024074
     },
     {
       "book": "benchmark",
       "stock_id": "2498",
+      "name": "宏達電",
       "shares": 30.41400827717185,
       "market_value": 999.1001254970015
     },
     {
       "book": "benchmark",
       "stock_id": "2501",
+      "name": "國建",
       "shares": 45.760526752279866,
       "market_value": 972.4111934859471
     },
     {
       "book": "benchmark",
       "stock_id": "2504",
+      "name": "國產",
       "shares": 30.553733588541878,
       "market_value": 988.4132349680322
     },
     {
       "book": "benchmark",
       "stock_id": "2516",
+      "name": "新建",
       "shares": 61.96145494725283,
       "market_value": 963.5006362479912
     },
     {
       "book": "benchmark",
       "stock_id": "2520",
+      "name": "冠德",
       "shares": 30.647602816265906,
       "market_value": 983.7880036376049
     },
     {
       "book": "benchmark",
       "stock_id": "2527",
+      "name": "宏璟",
       "shares": 25.877547808824698,
       "market_value": 1004.0488352393961
     },
     {
       "book": "benchmark",
       "stock_id": "2528",
+      "name": "皇普",
       "shares": 59.02837105353411,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "2530",
+      "name": "華建",
       "shares": 54.21627548744879,
       "market_value": 986.7362552353036
     },
     {
       "book": "benchmark",
       "stock_id": "2535",
+      "name": "達欣工",
       "shares": 11.532710384823005,
       "market_value": 1009.1121586720129
     },
     {
       "book": "benchmark",
       "stock_id": "2539",
+      "name": "櫻花建",
       "shares": 33.03243122799486,
       "market_value": 969.5018691425217
     },
     {
       "book": "benchmark",
       "stock_id": "2540",
+      "name": "愛山林",
       "shares": 21.338597824324914,
       "market_value": 976.2408504628648
     },
     {
       "book": "benchmark",
       "stock_id": "2542",
+      "name": "興富發",
       "shares": 26.460992787773332,
       "market_value": 998.9024777384433
     },
     {
       "book": "benchmark",
       "stock_id": "2543",
+      "name": "皇昌",
       "shares": 40.22497899098441,
       "market_value": 1033.7819907575229
     },
     {
       "book": "benchmark",
       "stock_id": "2545",
+      "name": "皇翔",
       "shares": 31.71953653695084,
       "market_value": 994.4074825334518
     },
     {
       "book": "benchmark",
       "stock_id": "2546",
+      "name": "根基",
       "shares": 10.950378320484536,
       "market_value": 985.5340488436082
     },
     {
       "book": "benchmark",
       "stock_id": "2548",
+      "name": "華固",
       "shares": 10.60126954796433,
       "market_value": 1001.8199722826292
     },
     {
       "book": "benchmark",
       "stock_id": "2597",
+      "name": "潤弘",
       "shares": 5.195726293162447,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "2603",
+      "name": "長榮",
       "shares": 4.006343165812008,
       "market_value": 1019.614335699156
     },
     {
       "book": "benchmark",
       "stock_id": "2605",
+      "name": "新興",
       "shares": 32.441608074380156,
       "market_value": 1012.1781966716436
     },
     {
       "book": "benchmark",
       "stock_id": "2606",
+      "name": "裕民",
       "shares": 14.84493294033229,
       "market_value": 1002.0329734724296
     },
     {
       "book": "benchmark",
       "stock_id": "2607",
+      "name": "榮運",
       "shares": 17.942076900442924,
       "market_value": 979.637371386747
     },
     {
       "book": "benchmark",
       "stock_id": "2609",
+      "name": "陽明",
       "shares": 17.813918719414104,
       "market_value": 992.235286262307
     },
     {
       "book": "benchmark",
       "stock_id": "2610",
+      "name": "華航",
       "shares": 45.447809276230664,
       "market_value": 1038.482459298834
     },
     {
       "book": "benchmark",
       "stock_id": "2611",
+      "name": "志信",
       "shares": 68.79858264049585,
       "market_value": 983.8197448813789
     },
     {
       "book": "benchmark",
       "stock_id": "2612",
+      "name": "中航",
       "shares": 18.893550429958804,
       "market_value": 1012.6942742165219
     },
     {
       "book": "benchmark",
       "stock_id": "2614",
+      "name": "東森",
       "shares": 86.74603898149478,
       "market_value": 988.9048112980527
     },
     {
       "book": "benchmark",
       "stock_id": "2615",
+      "name": "萬海",
       "shares": 9.828368948642265,
       "market_value": 953.3517880182997
     },
     {
       "book": "benchmark",
       "stock_id": "2617",
+      "name": "台航",
       "shares": 35.6915714152659,
       "market_value": 994.0102775304092
     },
     {
       "book": "benchmark",
       "stock_id": "2618",
+      "name": "長榮航",
       "shares": 21.315800524569553,
       "market_value": 1064.7242524649143
     },
     {
       "book": "benchmark",
       "stock_id": "2630",
+      "name": "亞航",
       "shares": 33.588532749534444,
       "market_value": 982.4645829238825
     },
     {
       "book": "benchmark",
       "stock_id": "2633",
+      "name": "台灣高鐵",
       "shares": 38.816319792711596,
       "market_value": 983.9937215524899
     },
     {
       "book": "benchmark",
       "stock_id": "2634",
+      "name": "漢翔",
       "shares": 20.400397078909087,
       "market_value": 1000.639461156223
     },
     {
       "book": "benchmark",
       "stock_id": "2636",
+      "name": "台驊控股",
       "shares": 14.251134975531283,
       "market_value": 996.1543565351429
     },
     {
       "book": "benchmark",
       "stock_id": "2637",
+      "name": "慧洋-KY",
       "shares": 11.297615105431538,
       "market_value": 996.4496178214764
     },
     {
       "book": "benchmark",
       "stock_id": "2640",
+      "name": "大車隊",
       "shares": 6.951773158795747,
       "market_value": 994.1035617077919
     },
     {
       "book": "benchmark",
       "stock_id": "2641",
+      "name": "正德",
       "shares": 65.84682992777307,
       "market_value": 1007.4565104542141
     },
     {
       "book": "benchmark",
       "stock_id": "2645",
+      "name": "長榮航太",
       "shares": 6.196145641535341,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "2646",
+      "name": "星宇航空",
       "shares": 53.34649238433402,
       "market_value": 1000.2467322062629
     },
     {
       "book": "benchmark",
       "stock_id": "2707",
+      "name": "晶華",
       "shares": 5.937972906471368,
       "market_value": 985.7035024742472
     },
     {
       "book": "benchmark",
       "stock_id": "2723",
+      "name": "美食-KY",
       "shares": 15.538621428462605,
       "market_value": 999.1334052702548
     },
     {
       "book": "benchmark",
       "stock_id": "2727",
+      "name": "王品",
       "shares": 4.346751408658779,
       "market_value": 991.0593211742016
     },
     {
       "book": "benchmark",
       "stock_id": "2729",
+      "name": "瓦城",
       "shares": 7.125567487765641,
       "market_value": 983.3283133116585
     },
     {
       "book": "benchmark",
       "stock_id": "2731",
+      "name": "雄獅",
       "shares": 7.733174017730153,
       "market_value": 1005.31262230492
     },
     {
       "book": "benchmark",
       "stock_id": "2753",
+      "name": "八方雲集",
       "shares": 5.733215220041321,
       "market_value": 1000.4460558972105
     },
     {
       "book": "benchmark",
       "stock_id": "2801",
+      "name": "彰銀",
       "shares": 38.368440318738074,
       "market_value": 989.9057309506454
     },
     {
       "book": "benchmark",
       "stock_id": "2812",
+      "name": "台中銀",
       "shares": 61.20119601104275,
       "market_value": 982.2791492844291
     },
     {
       "book": "benchmark",
       "stock_id": "2816",
+      "name": "旺旺保",
       "shares": 27.21908340393355,
       "market_value": 1011.1889899891565
     },
     {
       "book": "benchmark",
       "stock_id": "2820",
+      "name": "華票",
       "shares": 62.348715517949366,
       "market_value": 985.1097170756738
     },
     {
       "book": "benchmark",
       "stock_id": "2832",
+      "name": "台產",
       "shares": 19.370474724023104,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "2834",
+      "name": "臺企銀",
       "shares": 60.0951461061874,
       "market_value": 988.5651992957406
     },
     {
       "book": "benchmark",
       "stock_id": "2836",
+      "name": "高雄銀",
       "shares": 86.74603898149478,
       "market_value": 993.2421297926213
     },
     {
       "book": "benchmark",
       "stock_id": "2838",
+      "name": "聯邦銀",
       "shares": 51.5544924351789,
       "market_value": 984.6908251783951
     },
     {
       "book": "benchmark",
       "stock_id": "2845",
+      "name": "遠東銀",
       "shares": 81.10401892827852,
       "market_value": 981.358659970898
     },
     {
       "book": "benchmark",
       "stock_id": "2850",
+      "name": "新產",
       "shares": 6.138950450998091,
       "market_value": 963.8152208067003
     },
     {
       "book": "benchmark",
       "stock_id": "2851",
+      "name": "中再保",
       "shares": 23.780200956956765,
       "market_value": 994.0123818579393
     },
     {
       "book": "benchmark",
       "stock_id": "2852",
+      "name": "第一保",
       "shares": 35.31254684202442,
       "market_value": 992.2825797315537
     },
     {
       "book": "benchmark",
       "stock_id": "2855",
+      "name": "統一證",
       "shares": 21.78121102412522,
       "market_value": 1018.271615377854
     },
     {
       "book": "benchmark",
       "stock_id": "2880",
+      "name": "華南金",
       "shares": 23.25359936608422,
       "market_value": 1053.3880335425267
     },
     {
       "book": "benchmark",
       "stock_id": "2881",
+      "name": "富邦金",
       "shares": 6.976080057952377,
       "market_value": 983.6272881712852
     },
     {
       "book": "benchmark",
       "stock_id": "2882",
+      "name": "國泰金",
       "shares": 9.592110079684518,
       "market_value": 1002.3755033270322
     },
     {
       "book": "benchmark",
       "stock_id": "2883",
+      "name": "凱基金",
       "shares": 32.179982202812575,
       "market_value": 986.3164422405164
     },
     {
       "book": "benchmark",
       "stock_id": "2884",
+      "name": "玉山金",
       "shares": 24.272006942173558,
       "market_value": 959.9578560448925
     },
     {
       "book": "benchmark",
       "stock_id": "2885",
+      "name": "元大金",
       "shares": 15.538621428462605,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "2886",
+      "name": "兆豐金",
       "shares": 21.11279255634264,
       "market_value": 1011.3027956643773
     },
     {
       "book": "benchmark",
       "stock_id": "2887",
+      "name": "台新新光金",
       "shares": 28.02189581587667,
       "market_value": 975.1619530134983
     },
     {
       "book": "benchmark",
       "stock_id": "2889",
+      "name": "國票金",
       "shares": 66.95164253873924,
       "market_value": 974.1464117086683
     },
     {
       "book": "benchmark",
       "stock_id": "2890",
+      "name": "永豐金",
       "shares": 27.749080031052067,
       "market_value": 976.7676382639007
     },
     {
       "book": "benchmark",
       "stock_id": "2891",
+      "name": "中信金",
       "shares": 14.150063096272195,
       "market_value": 973.5243842060926
     },
     {
       "book": "benchmark",
       "stock_id": "2892",
+      "name": "第一金",
       "shares": 27.633780898974884,
       "market_value": 987.907667138352
     },
     {
       "book": "benchmark",
       "stock_id": "2897",
+      "name": "王道銀行",
       "shares": 97.32482422314047,
       "market_value": 982.9807617801928
     },
     {
       "book": "benchmark",
       "stock_id": "2903",
+      "name": "遠百",
       "shares": 49.38511933709574,
       "market_value": 987.7023867419148
     },
     {
       "book": "benchmark",
       "stock_id": "2905",
+      "name": "三商",
       "shares": 74.44622960344573,
       "market_value": 967.8009848447945
     },
     {
       "book": "benchmark",
       "stock_id": "2908",
+      "name": "特力",
       "shares": 45.65580919317532,
       "market_value": 1002.1450466228164
     },
     {
       "book": "benchmark",
       "stock_id": "2912",
+      "name": "統一超",
       "shares": 4.773107408072678,
       "market_value": 992.8063408791171
     },
     {
       "book": "benchmark",
       "stock_id": "2915",
+      "name": "潤泰全",
       "shares": 19.258290791121617,
       "market_value": 982.1728303472024
     },
     {
       "book": "benchmark",
       "stock_id": "3003",
+      "name": "健和興",
       "shares": 22.26739877847917,
       "market_value": 995.3527423866959
     },
     {
       "book": "benchmark",
       "stock_id": "3004",
+      "name": "豐達科",
       "shares": 7.9806355862975185,
       "market_value": 1037.4826262186773
     },
     {
       "book": "benchmark",
       "stock_id": "3005",
+      "name": "神基",
       "shares": 9.780190669482254,
       "market_value": 987.7992576177077
     },
     {
       "book": "benchmark",
       "stock_id": "3006",
+      "name": "晶豪科",
       "shares": 5.222929048624031,
       "market_value": 1057.6431323463662
     },
     {
       "book": "benchmark",
       "stock_id": "3010",
+      "name": "華立",
       "shares": 8.98720223682153,
       "market_value": 993.085847168779
     },
     {
       "book": "benchmark",
       "stock_id": "3013",
+      "name": "晟銘電",
       "shares": 16.168224245572343,
       "market_value": 1029.9158967783344
     },
     {
       "book": "benchmark",
       "stock_id": "3014",
+      "name": "聯陽",
       "shares": 7.9806355862975185,
       "market_value": 1005.5600838734873
     },
     {
       "book": "benchmark",
       "stock_id": "3015",
+      "name": "全漢",
       "shares": 24.51055109550672,
       "market_value": 1008.6092149802345
     },
     {
       "book": "benchmark",
       "stock_id": "3016",
+      "name": "嘉晶",
       "shares": 11.059639490449348,
       "market_value": 1039.6061121022387
     },
     {
       "book": "benchmark",
       "stock_id": "3017",
+      "name": "奇鋐",
       "shares": 0.3410528028332273,
       "market_value": 1029.9794645563466
     },
     {
       "book": "benchmark",
       "stock_id": "3019",
+      "name": "亞光",
       "shares": 8.712484264516942,
       "market_value": 1067.2793224033253
     },
     {
       "book": "benchmark",
       "stock_id": "3022",
+      "name": "威強電",
       "shares": 14.56320362463051,
       "market_value": 996.1231501464122
     },
     {
       "book": "benchmark",
       "stock_id": "3023",
+      "name": "信邦",
       "shares": 3.681104975229483,
       "market_value": 995.7388957995752
     },
     {
       "book": "benchmark",
       "stock_id": "3026",
+      "name": "禾伸堂",
       "shares": 2.6816651835677145,
       "market_value": 1040.4860912242732
     },
     {
       "book": "benchmark",
       "stock_id": "3028",
+      "name": "增你強",
       "shares": 18.507966976739766,
       "market_value": 1016.0874152639295
     },
     {
       "book": "benchmark",
       "stock_id": "3029",
+      "name": "零壹",
       "shares": 8.78924624041577,
       "market_value": 1081.0772875711395
     },
     {
       "book": "benchmark",
       "stock_id": "3030",
+      "name": "德律",
       "shares": 4.56558099902604,
       "market_value": 1022.6901437818331
     },
     {
       "book": "benchmark",
       "stock_id": "3031",
+      "name": "佰鴻",
       "shares": 43.37301949074739,
       "market_value": 1058.3016590287425
     },
     {
       "book": "benchmark",
       "stock_id": "3032",
+      "name": "偉訓",
       "shares": 18.646344827797943,
       "market_value": 1016.2257931149879
     },
     {
       "book": "benchmark",
       "stock_id": "3033",
+      "name": "威健",
       "shares": 28.260041638750444,
       "market_value": 1014.5355379525423
     },
     {
       "book": "benchmark",
       "stock_id": "3034",
+      "name": "聯詠",
       "shares": 2.202162137499315,
       "market_value": 1005.2870157684373
     },
     {
       "book": "benchmark",
       "stock_id": "3035",
+      "name": "智原",
       "shares": 5.783069265432984,
       "market_value": 1009.1455868180558
     },
     {
       "book": "benchmark",
       "stock_id": "3036",
+      "name": "文曄",
       "shares": 5.668065047086306,
       "market_value": 989.0773507165604
     },
     {
       "book": "benchmark",
       "stock_id": "3037",
+      "name": "欣興",
       "shares": 1.4050414764608308,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3040",
+      "name": "遠見",
       "shares": 44.73450593797799,
       "market_value": 1022.1834777476569
     },
     {
       "book": "benchmark",
       "stock_id": "3041",
+      "name": "揚智",
       "shares": 56.68064924234307,
       "market_value": 1006.0815240515896
     },
     {
       "book": "benchmark",
       "stock_id": "3042",
+      "name": "晶技",
       "shares": 7.824152535585803,
       "market_value": 1032.788134697326
     },
     {
       "book": "benchmark",
       "stock_id": "3044",
+      "name": "健鼎",
       "shares": 2.0153120167417975,
       "market_value": 1023.7785045048331
     },
     {
       "book": "benchmark",
       "stock_id": "3045",
+      "name": "台灣大",
       "shares": 7.9488402253959345,
       "market_value": 989.6306080617939
     },
     {
       "book": "benchmark",
       "stock_id": "3047",
+      "name": "訊舟",
       "shares": 86.74603898149478,
       "market_value": 1010.5913210434264
     },
     {
       "book": "benchmark",
       "stock_id": "3048",
+      "name": "益登",
       "shares": 25.159632027657956,
       "market_value": 1022.7390803148477
     },
     {
       "book": "benchmark",
       "stock_id": "3051",
+      "name": "力特",
       "shares": 59.02837105353411,
       "market_value": 1012.3365410505734
     },
     {
       "book": "benchmark",
       "stock_id": "3054",
+      "name": "立萬利",
       "shares": 16.51621561399743,
       "market_value": 1002.5343003705166
     },
     {
       "book": "benchmark",
       "stock_id": "3055",
+      "name": "蔚華科",
       "shares": 9.19428062937502,
       "market_value": 1043.5508514340647
     },
     {
       "book": "benchmark",
       "stock_id": "3056",
+      "name": "富華新",
       "shares": 82.44457990389078,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3059",
+      "name": "華晶科",
       "shares": 29.254530584341964,
       "market_value": 1018.0576420156648
     },
     {
       "book": "benchmark",
       "stock_id": "3060",
+      "name": "銘異",
       "shares": 44.63442645460883,
       "market_value": 1055.6041686248163
     },
     {
       "book": "benchmark",
       "stock_id": "3062",
+      "name": "建漢",
       "shares": 60.276706602698944,
       "market_value": 1060.87005920124
     },
     {
       "book": "benchmark",
       "stock_id": "3078",
+      "name": "僑威",
       "shares": 29.12640724926102,
       "market_value": 968.453041037929
     },
     {
       "book": "benchmark",
       "stock_id": "3081",
+      "name": "聯亞",
       "shares": 0.6879858264049585,
       "market_value": 1052.6183143995866
     },
     {
       "book": "benchmark",
       "stock_id": "3088",
+      "name": "艾訊",
       "shares": 9.975794482871898,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "3090",
+      "name": "日電貿",
       "shares": 8.94690088149946,
       "market_value": 1042.313952694687
     },
     {
       "book": "benchmark",
       "stock_id": "3093",
+      "name": "港建*",
       "shares": 33.142173941676205,
       "market_value": 1075.463569692865
     },
     {
       "book": "benchmark",
       "stock_id": "3094",
+      "name": "聯傑",
       "shares": 27.071356569736817,
       "market_value": 1015.1758713651307
     },
     {
       "book": "benchmark",
       "stock_id": "3105",
+      "name": "穩懋",
       "shares": 2.0869862934878447,
       "market_value": 1019.4928043688121
     },
     {
       "book": "benchmark",
       "stock_id": "3114",
+      "name": "好德",
       "shares": 34.578143330907274,
       "market_value": 1014.8685199526434
     },
     {
       "book": "benchmark",
       "stock_id": "3130",
+      "name": "一零四",
       "shares": 4.902110310993561,
       "market_value": 992.6773379761961
     },
     {
       "book": "benchmark",
       "stock_id": "3131",
+      "name": "弘塑",
       "shares": 0.6628434872340132,
       "market_value": 1063.8637970105913
     },
     {
       "book": "benchmark",
       "stock_id": "3135",
+      "name": "凌航",
       "shares": 9.323172413898972,
       "market_value": 1020.8873793219374
     },
     {
       "book": "benchmark",
       "stock_id": "3138",
+      "name": "耀登",
       "shares": 12.106546478326043,
       "market_value": 1023.0031774185506
     },
     {
       "book": "benchmark",
       "stock_id": "3141",
+      "name": "晶宏",
       "shares": 16.35376144733098,
       "market_value": 1022.1100904581864
     },
     {
       "book": "benchmark",
       "stock_id": "3147",
+      "name": "大綜",
       "shares": 3.7858802591544207,
       "market_value": 1041.1170712674657
     },
     {
       "book": "benchmark",
       "stock_id": "3152",
+      "name": "璟德",
       "shares": 5.209292158157649,
       "market_value": 1018.4166169198204
     },
     {
       "book": "benchmark",
       "stock_id": "3162",
+      "name": "精確",
       "shares": 19.71500945395073,
       "market_value": 1046.8669719220668
     },
     {
       "book": "benchmark",
       "stock_id": "3163",
+      "name": "波若威",
       "shares": 2.6566696359179494,
       "market_value": 1038.7578276439183
     },
     {
       "book": "benchmark",
       "stock_id": "3167",
+      "name": "大量",
       "shares": 1.6012511208462117,
       "market_value": 1031.2057218249604
     },
     {
       "book": "benchmark",
       "stock_id": "3169",
+      "name": "亞信",
       "shares": 10.784642684185837,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3189",
+      "name": "景碩",
       "shares": 1.765627342101221,
       "market_value": 1022.298231076607
     },
     {
       "book": "benchmark",
       "stock_id": "3207",
+      "name": "耀勝",
       "shares": 37.36252508546237,
       "market_value": 991.9750125136816
     },
     {
       "book": "benchmark",
       "stock_id": "3209",
+      "name": "全科",
       "shares": 23.500104366502548,
       "market_value": 1019.9045653645242
     },
     {
       "book": "benchmark",
       "stock_id": "3211",
+      "name": "順達",
       "shares": 5.222929048624031,
       "market_value": 1031.528487103246
     },
     {
       "book": "benchmark",
       "stock_id": "3213",
+      "name": "茂訊",
       "shares": 9.323172413898972,
       "market_value": 997.57944828719
     },
     {
       "book": "benchmark",
       "stock_id": "3217",
+      "name": "優群",
       "shares": 9.975794482871898,
       "market_value": 1027.5068317358055
     },
     {
       "book": "benchmark",
       "stock_id": "3218",
+      "name": "大學光",
       "shares": 8.012686331624016,
       "market_value": 1013.604820950438
     },
     {
       "book": "benchmark",
       "stock_id": "3219",
+      "name": "倚強科",
       "shares": 11.91851236152453,
       "market_value": 990.4283590564818
     },
     {
       "book": "benchmark",
       "stock_id": "3221",
+      "name": "台嘉碩",
       "shares": 27.108137743724395,
       "market_value": 1073.4822132877505
     },
     {
       "book": "benchmark",
       "stock_id": "3227",
+      "name": "原相",
       "shares": 5.2366375238172695,
       "market_value": 984.4878544776467
     },
     {
       "book": "benchmark",
       "stock_id": "3228",
+      "name": "金麗科",
       "shares": 10.500836297759893,
       "market_value": 1028.0318895736982
     },
     {
       "book": "benchmark",
       "stock_id": "3229",
+      "name": "晟鈦",
       "shares": 32.179982202812575,
       "market_value": 1021.7144349392993
     },
     {
       "book": "benchmark",
       "stock_id": "3230",
+      "name": "錦明",
       "shares": 54.812055300489575,
       "market_value": 1046.9102771484906
     },
     {
       "book": "benchmark",
       "stock_id": "3231",
+      "name": "緯創",
       "shares": 5.99146815788102,
       "market_value": 1000.5751823661303
     },
     {
       "book": "benchmark",
       "stock_id": "3234",
+      "name": "光環",
       "shares": 9.236846743399905,
       "market_value": 1016.0531417739895
     },
     {
       "book": "benchmark",
       "stock_id": "3236",
+      "name": "千如",
       "shares": 30.321562371433355,
       "market_value": 1067.3190186079703
     },
     {
       "book": "benchmark",
       "stock_id": "3260",
+      "name": "威剛",
       "shares": 3.6013698494122375,
       "market_value": 1015.586297534251
     },
     {
       "book": "benchmark",
       "stock_id": "3264",
+      "name": "欣銓",
       "shares": 6.274084580422577,
       "market_value": 1028.9498711893027
     },
     {
       "book": "benchmark",
       "stock_id": "3265",
+      "name": "台星科",
       "shares": 8.14350570030359,
       "market_value": 1046.4404824890114
     },
     {
       "book": "benchmark",
       "stock_id": "3287",
+      "name": "廣寰科",
       "shares": 25.844028179327648,
       "market_value": 1097.0790159298874
     },
     {
       "book": "benchmark",
       "stock_id": "3289",
+      "name": "宜特",
       "shares": 9.877024240467227,
       "market_value": 1032.1490331288253
     },
     {
       "book": "benchmark",
       "stock_id": "3290",
+      "name": "東浦",
       "shares": 23.611347888454198,
       "market_value": 1001.1211864985157
     },
     {
       "book": "benchmark",
       "stock_id": "3293",
+      "name": "鈊象",
       "shares": 1.2659637668619161,
       "market_value": 1025.4306511581522
     },
     {
       "book": "benchmark",
       "stock_id": "3294",
+      "name": "英濟",
       "shares": 45.760526752279866,
       "market_value": 1059.3561768590232
     },
     {
       "book": "benchmark",
       "stock_id": "3303",
+      "name": "岱稜",
       "shares": 20.29663107460811,
       "market_value": 1010.7722120303833
     },
     {
       "book": "benchmark",
       "stock_id": "3305",
+      "name": "昇貿",
       "shares": 10.086748563155036,
       "market_value": 1064.1519734128563
     },
     {
       "book": "benchmark",
       "stock_id": "3306",
+      "name": "鼎天",
       "shares": 25.448454818152033,
       "market_value": 1021.7554997800645
     },
     {
       "book": "benchmark",
       "stock_id": "3311",
+      "name": "閎暉",
       "shares": 28.99940128016323,
       "market_value": 1032.3786413242362
     },
     {
       "book": "benchmark",
       "stock_id": "3312",
+      "name": "弘憶股",
       "shares": 28.957312806807355,
       "market_value": 1033.776089295699
     },
     {
       "book": "benchmark",
       "stock_id": "3317",
+      "name": "尼克森",
       "shares": 24.331206055785117,
       "market_value": 1019.4775708638705
     },
     {
       "book": "benchmark",
       "stock_id": "3321",
+      "name": "同泰",
       "shares": 68.09416206573728,
       "market_value": 1004.3888904696249
     },
     {
       "book": "benchmark",
       "stock_id": "3324",
+      "name": "雙鴻",
       "shares": 1.1777797500439078,
       "market_value": 1027.0239420382875
     },
     {
       "book": "benchmark",
       "stock_id": "3338",
+      "name": "泰碩",
       "shares": 22.98570076529479,
       "market_value": 1001.0272507918902
     },
     {
       "book": "benchmark",
       "stock_id": "3339",
+      "name": "泰谷",
       "shares": 39.43001890790146,
       "market_value": 1088.268536899439
     },
     {
       "book": "benchmark",
       "stock_id": "3354",
+      "name": "律勝",
       "shares": 34.10528028332273,
       "market_value": 992.4636692548233
     },
     {
       "book": "benchmark",
       "stock_id": "3357",
+      "name": "臺慶科",
       "shares": 6.394740053123012,
       "market_value": 1042.3426286590511
     },
     {
       "book": "benchmark",
       "stock_id": "3362",
+      "name": "先進光",
       "shares": 10.878729350997133,
       "market_value": 1053.0610343757699
     },
     {
       "book": "benchmark",
       "stock_id": "3363",
+      "name": "上詮",
       "shares": 3.6675715010558445,
       "market_value": 1050.7592350524994
     },
     {
       "book": "benchmark",
       "stock_id": "3374",
+      "name": "精材",
       "shares": 2.8748687270524202,
       "market_value": 1042.1399135565023
     },
     {
       "book": "benchmark",
       "stock_id": "3376",
+      "name": "新日興",
       "shares": 11.45326596743383,
       "market_value": 1025.0673040853278
     },
     {
       "book": "benchmark",
       "stock_id": "3379",
+      "name": "彬台",
       "shares": 42.45018928881659,
       "market_value": 1084.6023039423396
     },
     {
       "book": "benchmark",
       "stock_id": "3380",
+      "name": "明泰",
       "shares": 36.01369750219924,
       "market_value": 1020.9883379254838
     },
     {
       "book": "benchmark",
       "stock_id": "3388",
+      "name": "崇越電",
       "shares": 14.88924549682373,
       "market_value": 1013.9575956145103
     },
     {
       "book": "benchmark",
       "stock_id": "3402",
+      "name": "漢科",
       "shares": 9.546214816145357,
       "market_value": 1021.4449853275531
     },
     {
       "book": "benchmark",
       "stock_id": "3406",
+      "name": "玉晶光",
       "shares": 1.3535677724385207,
       "market_value": 1053.075726957169
     },
     {
       "book": "benchmark",
       "stock_id": "3413",
+      "name": "京鼎",
       "shares": 4.2722888577609845,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3416",
+      "name": "融程電",
       "shares": 7.281601812315255,
       "market_value": 997.57944828719
     },
     {
       "book": "benchmark",
       "stock_id": "3430",
+      "name": "奇鈦科",
       "shares": 13.75971652809917,
       "market_value": 1014.0910661295865
     },
     {
       "book": "benchmark",
       "stock_id": "3441",
+      "name": "聯一光",
       "shares": 6.120119314645336,
       "market_value": 1015.9398062311259
     },
     {
       "book": "benchmark",
       "stock_id": "3443",
+      "name": "創意",
       "shares": 0.1871631235060394,
       "market_value": 1047.1776760162904
     },
     {
       "book": "benchmark",
       "stock_id": "3444",
+      "name": "利機",
       "shares": 16.038254598890234,
       "market_value": 1010.4100397300847
     },
     {
       "book": "benchmark",
       "stock_id": "3450",
+      "name": "聯鈞",
       "shares": 3.410528028332273,
       "market_value": 1031.6847285705126
     },
     {
       "book": "benchmark",
       "stock_id": "3455",
+      "name": "由田",
       "shares": 7.444622748411865,
       "market_value": 1034.8025620292492
     },
     {
       "book": "benchmark",
       "stock_id": "3466",
+      "name": "德晉",
       "shares": 39.43001890790146,
       "market_value": 1027.1519624681162
     },
     {
       "book": "benchmark",
       "stock_id": "3467",
+      "name": "台灣精材",
       "shares": 19.951588965743795,
       "market_value": 1015.5359088000679
     },
     {
       "book": "benchmark",
       "stock_id": "3479",
+      "name": "安勤",
       "shares": 10.623849116895448,
       "market_value": 1005.0161102476021
     },
     {
       "book": "benchmark",
       "stock_id": "3481",
+      "name": "群創",
       "shares": 29.470590642710263,
       "market_value": 1044.7324607683552
     },
     {
       "book": "benchmark",
       "stock_id": "3483",
+      "name": "力致",
       "shares": 19.11071712082126,
       "market_value": 1014.7790499549687
     },
     {
       "book": "benchmark",
       "stock_id": "3490",
+      "name": "單井",
       "shares": 38.74094944804621,
       "market_value": 1040.19450745854
     },
     {
       "book": "benchmark",
       "stock_id": "3491",
+      "name": "昇達科",
       "shares": 0.6435996440562516,
       "market_value": 1045.8494215914088
     },
     {
       "book": "benchmark",
       "stock_id": "3498",
+      "name": "陽程",
       "shares": 6.695164082464362,
       "market_value": 1014.3173584933508
     },
     {
       "book": "benchmark",
       "stock_id": "3504",
+      "name": "揚明光",
       "shares": 20.526326740902856,
       "market_value": 963.7110561457337
     },
     {
       "book": "benchmark",
       "stock_id": "3515",
+      "name": "華擎",
       "shares": 5.783069265432984,
       "market_value": 1023.6032599816382
     },
     {
       "book": "benchmark",
       "stock_id": "3518",
+      "name": "柏騰",
       "shares": 36.47456798439657,
       "market_value": 1065.0574129722668
     },
     {
       "book": "benchmark",
       "stock_id": "3526",
+      "name": "凡甲",
       "shares": 4.950766492740396,
       "market_value": 1005.0055980263004
     },
     {
       "book": "benchmark",
       "stock_id": "3528",
+      "name": "安馳",
       "shares": 16.93683229955237,
       "market_value": 1016.2099379731422
     },
     {
       "book": "benchmark",
       "stock_id": "3529",
+      "name": "力旺",
       "shares": 0.5115792042498409,
       "market_value": 1048.737368712174
     },
     {
       "book": "benchmark",
       "stock_id": "3532",
+      "name": "台勝科",
       "shares": 5.264271494919208,
       "market_value": 1055.4864347313012
     },
     {
       "book": "benchmark",
       "stock_id": "3533",
+      "name": "嘉澤",
       "shares": 0.6157897828933271,
       "market_value": 969.8689080569901
     },
     {
       "book": "benchmark",
       "stock_id": "3535",
+      "name": "晶彩科",
       "shares": 17.563018691667423,
       "market_value": 1060.806355775752
     },
     {
       "book": "benchmark",
       "stock_id": "3537",
+      "name": "堡達",
       "shares": 22.544168322874345,
       "market_value": 1015.6147657456538
     },
     {
       "book": "benchmark",
       "stock_id": "3543",
+      "name": "州巧",
       "shares": 23.41735877979445,
       "market_value": 1004.6047273852357
     },
     {
       "book": "benchmark",
       "stock_id": "3545",
+      "name": "敦泰",
       "shares": 25.255175906004805,
       "market_value": 987.4773393884477
     },
     {
       "book": "benchmark",
       "stock_id": "3546",
+      "name": "宇峻",
       "shares": 14.230805563504648,
       "market_value": 1001.8487333852132
     },
     {
       "book": "benchmark",
       "stock_id": "3548",
+      "name": "兆利",
       "shares": 20.031716135947317,
       "market_value": 1027.627022491111
     },
     {
       "book": "benchmark",
       "stock_id": "3550",
+      "name": "聯穎",
       "shares": 61.20119601104275,
       "market_value": 1015.9398771297131
     },
     {
       "book": "benchmark",
       "stock_id": "3551",
+      "name": "世禾",
       "shares": 6.027670382399939,
       "market_value": 1000.5932834783898
     },
     {
       "book": "benchmark",
       "stock_id": "3555",
+      "name": "博士旺",
       "shares": 7.824152535585803,
       "market_value": 1017.1398296261544
     },
     {
       "book": "benchmark",
       "stock_id": "3556",
+      "name": "禾瑞亞",
       "shares": 18.751493119942403,
       "market_value": 1001.3297612174321
     },
     {
       "book": "benchmark",
       "stock_id": "3558",
+      "name": "神準",
       "shares": 10.612547322204147,
       "market_value": 993.3344131648461
     },
     {
       "book": "benchmark",
       "stock_id": "3563",
+      "name": "牧德",
       "shares": 1.9037775730671564,
       "market_value": 1037.5587773216002
     },
     {
       "book": "benchmark",
       "stock_id": "3564",
+      "name": "其陽",
       "shares": 22.569670386151536,
       "market_value": 1029.176935169926
     },
     {
       "book": "benchmark",
       "stock_id": "3570",
+      "name": "大塚",
       "shares": 6.274084580422577,
       "market_value": 1028.9498711893027
     },
     {
       "book": "benchmark",
       "stock_id": "3576",
+      "name": "聯合再生",
       "shares": 68.32735768646378,
       "market_value": 1076.1558835618046
     },
     {
       "book": "benchmark",
       "stock_id": "3577",
+      "name": "泓格",
       "shares": 13.42637156545297,
       "market_value": 982.810357617123
     },
     {
       "book": "benchmark",
       "stock_id": "3580",
+      "name": "友威科",
       "shares": 13.283348449480306,
       "market_value": 1041.414538708037
     },
     {
       "book": "benchmark",
       "stock_id": "3581",
+      "name": "博磊",
       "shares": 15.685211827373013,
       "market_value": 1052.4776896829953
     },
     {
       "book": "benchmark",
       "stock_id": "3583",
+      "name": "辛耘",
       "shares": 2.3808578718071356,
       "market_value": 1028.5306006206827
     },
     {
       "book": "benchmark",
       "stock_id": "3587",
+      "name": "閎康",
       "shares": 6.10140335343847,
       "market_value": 1015.8836583475053
     },
     {
       "book": "benchmark",
       "stock_id": "3592",
+      "name": "瑞鼎",
       "shares": 4.975458594948578,
       "market_value": 1000.0671775846643
     },
     {
       "book": "benchmark",
       "stock_id": "3594",
+      "name": "磐儀",
       "shares": 26.25209074439973,
       "market_value": 1029.0819772092252
     },
     {
       "book": "benchmark",
       "stock_id": "3596",
+      "name": "智易",
       "shares": 7.125567487765641,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3597",
+      "name": "映興",
       "shares": 30.647602816265906,
       "market_value": 1035.8889518075223
     },
     {
       "book": "benchmark",
       "stock_id": "3605",
+      "name": "宏致",
       "shares": 10.68072196991115,
       "market_value": 1018.9408922270121
     },
     {
       "book": "benchmark",
       "stock_id": "3615",
+      "name": "安可",
       "shares": 38.0755503525897,
       "market_value": 1043.270065136288
     },
     {
       "book": "benchmark",
       "stock_id": "3617",
+      "name": "碩天",
       "shares": 4.130763761023561,
       "market_value": 999.6448301677017
     },
     {
       "book": "benchmark",
       "stock_id": "3622",
+      "name": "洋華",
       "shares": 24.631591315733083,
       "market_value": 1025.9058158851085
     },
     {
       "book": "benchmark",
       "stock_id": "3624",
+      "name": "光頡",
       "shares": 10.179382125379488,
       "market_value": 1002.6691393498796
     },
     {
       "book": "benchmark",
       "stock_id": "3630",
+      "name": "新鉅科",
       "shares": 50.896909636304066,
       "market_value": 1017.9381927260813
     },
     {
       "book": "benchmark",
       "stock_id": "3631",
+      "name": "晟楠",
       "shares": 28.260041638750444,
       "market_value": 1020.1874600374896
     },
     {
       "book": "benchmark",
       "stock_id": "3645",
+      "name": "達邁",
       "shares": 21.54599275864963,
       "market_value": 1012.6616596565325
     },
     {
       "book": "benchmark",
       "stock_id": "3653",
+      "name": "健策",
       "shares": 0.19184220159369034,
       "market_value": 999.4978703031267
     },
     {
       "book": "benchmark",
       "stock_id": "3661",
+      "name": "世芯-KY",
       "shares": 0.2625209074439973,
       "market_value": 1036.9575844037893
     },
     {
       "book": "benchmark",
       "stock_id": "3663",
+      "name": "鑫科",
       "shares": 24.12525961546347,
       "market_value": 1044.623722943456
     },
     {
       "book": "benchmark",
       "stock_id": "3665",
+      "name": "貿聯-KY",
       "shares": 0.5636042080718587,
       "market_value": 1028.577679731142
     },
     {
       "book": "benchmark",
       "stock_id": "3673",
+      "name": "TPK-KY",
       "shares": 19.560381338964508,
       "market_value": 1040.6123021562985
     },
     {
       "book": "benchmark",
       "stock_id": "3675",
+      "name": "德微",
       "shares": 4.963081832274576,
       "market_value": 1000.0609892033272
     },
     {
       "book": "benchmark",
       "stock_id": "3680",
+      "name": "家登",
       "shares": 2.7330943788690134,
       "market_value": 1022.177297697011
     },
     {
       "book": "benchmark",
       "stock_id": "3685",
+      "name": "元創精密",
       "shares": 32.815113842275075,
       "market_value": 1055.0059601010337
     },
     {
       "book": "benchmark",
       "stock_id": "3689",
+      "name": "湧德",
       "shares": 11.374908586096419,
       "market_value": 1032.841734331021
     },
     {
       "book": "benchmark",
       "stock_id": "3691",
+      "name": "碩禾",
       "shares": 7.9806355862975185,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3693",
+      "name": "營邦",
       "shares": 2.095755143460483,
       "market_value": 1047.8775717302415
     },
     {
       "book": "benchmark",
       "stock_id": "3694",
+      "name": "海華",
       "shares": 28.02189581587667,
       "market_value": 1031.2057446452516
     },
     {
       "book": "benchmark",
       "stock_id": "3701",
+      "name": "大眾控",
       "shares": 16.62632413811983,
       "market_value": 1062.4221377956144
     },
     {
       "book": "benchmark",
       "stock_id": "3702",
+      "name": "大聯大",
       "shares": 12.423155795451146,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3703",
+      "name": "欣陸",
       "shares": 47.61715570206125,
       "market_value": 1004.7220034779957
     },
     {
       "book": "benchmark",
       "stock_id": "3704",
+      "name": "合勤控",
       "shares": 29.5579095788797,
       "market_value": 1031.5710894046922
     },
     {
       "book": "benchmark",
       "stock_id": "3705",
+      "name": "永信",
       "shares": 17.718995769195573,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "3706",
+      "name": "神達",
       "shares": 16.654080515443734,
       "market_value": 995.9140021174802
     },
     {
       "book": "benchmark",
       "stock_id": "3707",
+      "name": "漢磊",
       "shares": 20.761279170172504,
       "market_value": 1030.7975424782628
     },
     {
       "book": "benchmark",
       "stock_id": "3708",
+      "name": "上緯投控",
       "shares": 11.559436998963935,
       "market_value": 1035.7255374688675
     },
     {
       "book": "benchmark",
       "stock_id": "3709",
+      "name": "鑫聯大投控",
       "shares": 20.07202078417411,
       "market_value": 1031.7018989340224
     },
     {
       "book": "benchmark",
       "stock_id": "3711",
+      "name": "日月光投控",
       "shares": 1.8507967500689977,
       "market_value": 1041.9985702888457
     },
     {
       "book": "benchmark",
       "stock_id": "3715",
+      "name": "定穎投控",
       "shares": 6.903664001987472,
       "market_value": 1056.2605923040833
     },
     {
       "book": "benchmark",
       "stock_id": "3717",
+      "name": "聯嘉投控",
       "shares": 52.22928944310456,
       "market_value": 1034.1398911256847
     },
     {
       "book": "benchmark",
       "stock_id": "4104",
+      "name": "佳醫",
       "shares": 14.110035238297032,
       "market_value": 989.1134486744168
     },
     {
       "book": "benchmark",
       "stock_id": "4105",
+      "name": "東洋",
       "shares": 12.423155795451146,
       "market_value": 996.3370568827191
     },
     {
       "book": "benchmark",
       "stock_id": "4114",
+      "name": "健喬",
       "shares": 40.22497899098441,
       "market_value": 999.5907432705743
     },
     {
       "book": "benchmark",
       "stock_id": "4123",
+      "name": "晟德",
       "shares": 40.14404156834822,
       "market_value": 1009.6226301302212
     },
     {
       "book": "benchmark",
       "stock_id": "4128",
+      "name": "中天",
       "shares": 86.37051357691097,
       "market_value": 1006.2164502232765
     },
     {
       "book": "benchmark",
       "stock_id": "4129",
+      "name": "聯合",
       "shares": 15.114840125563484,
       "market_value": 999.0909092363306
     },
     {
       "book": "benchmark",
       "stock_id": "4137",
+      "name": "麗豐-KY",
       "shares": 13.44446751100335,
       "market_value": 985.4795095858043
     },
     {
       "book": "benchmark",
       "stock_id": "4142",
+      "name": "國光生",
       "shares": 64.35996440562515,
       "market_value": 1010.4514288926258
     },
     {
       "book": "benchmark",
       "stock_id": "4147",
+      "name": "中裕",
       "shares": 17.909864176356336,
       "market_value": 958.177733435064
     },
     {
       "book": "benchmark",
       "stock_id": "4162",
+      "name": "智擎",
       "shares": 20.782905172649787,
       "market_value": 990.3054631889589
     },
     {
       "book": "benchmark",
       "stock_id": "4167",
+      "name": "松瑞藥",
       "shares": 60.459360502253936,
       "market_value": 991.5334891735488
     },
     {
       "book": "benchmark",
       "stock_id": "4169",
+      "name": "泰宗",
       "shares": 9.638448775721642,
       "market_value": 987.9409995114682
     },
     {
       "book": "benchmark",
       "stock_id": "4303",
+      "name": "信立",
       "shares": 42.90664293708343,
       "market_value": 1004.015428360167
     },
     {
       "book": "benchmark",
       "stock_id": "4306",
+      "name": "炎洲",
       "shares": 79.17296968929355,
       "market_value": 981.7447939451489
     },
     {
       "book": "benchmark",
       "stock_id": "4441",
+      "name": "振大環球",
       "shares": 5.766355192411503,
       "market_value": 1011.9953362682187
     },
     {
       "book": "benchmark",
       "stock_id": "4506",
+      "name": "崇友",
       "shares": 9.110314596230044,
       "market_value": 983.9139763928447
     },
     {
       "book": "benchmark",
       "stock_id": "4510",
+      "name": "高鋒",
       "shares": 34.399291320247926,
       "market_value": 1092.1774994178716
     },
     {
       "book": "benchmark",
       "stock_id": "4526",
+      "name": "東台",
       "shares": 29.514185526767054,
       "market_value": 1041.8507265773405
     },
     {
       "book": "benchmark",
       "stock_id": "4532",
+      "name": "瑞智",
       "shares": 47.73107495192105,
       "market_value": 990.4198052523618
     },
     {
       "book": "benchmark",
       "stock_id": "4533",
+      "name": "協易機",
       "shares": 35.94880894728612,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "4536",
+      "name": "拓凱",
       "shares": 7.586155500282812,
       "market_value": 986.2002150367656
     },
     {
       "book": "benchmark",
       "stock_id": "4540",
+      "name": "全球傳動",
       "shares": 22.021621745879777,
       "market_value": 1059.239972374489
     },
     {
       "book": "benchmark",
       "stock_id": "4541",
+      "name": "晟田",
       "shares": 22.932860880165283,
       "market_value": 1002.1660379596071
     },
     {
       "book": "benchmark",
       "stock_id": "4542",
+      "name": "科嶠",
       "shares": 6.394740053123012,
       "market_value": 1080.7110689777892
     },
     {
       "book": "benchmark",
       "stock_id": "4551",
+      "name": "智伸科",
       "shares": 7.9488402253959345,
       "market_value": 1025.4003890760755
     },
     {
       "book": "benchmark",
       "stock_id": "4556",
+      "name": "旭然",
       "shares": 13.42637156545297,
       "market_value": 1063.368587009841
     },
     {
       "book": "benchmark",
       "stock_id": "4561",
+      "name": "健椿",
       "shares": 25.57896021249205,
       "market_value": 1066.6426603761163
     },
     {
       "book": "benchmark",
       "stock_id": "4562",
+      "name": "穎漢",
       "shares": 45.24169990040216,
       "market_value": 1054.1315731626926
     },
     {
       "book": "benchmark",
       "stock_id": "4563",
+      "name": "百德",
       "shares": 23.38990416405694,
       "market_value": 1057.2236860604544
     },
     {
       "book": "benchmark",
       "stock_id": "4566",
+      "name": "時碩工業",
       "shares": 16.35376144733098,
       "market_value": 1048.2760838200563
     },
     {
       "book": "benchmark",
       "stock_id": "4571",
+      "name": "鈞興-KY",
       "shares": 6.5415045789323925,
       "market_value": 1049.911484918649
     },
     {
       "book": "benchmark",
       "stock_id": "4576",
+      "name": "大銀微系統",
       "shares": 5.668065047086306,
       "market_value": 1082.6004239934844
     },
     {
       "book": "benchmark",
       "stock_id": "4577",
+      "name": "達航科技",
       "shares": 14.822873745191218,
       "market_value": 1050.9417711519677
     },
     {
       "book": "benchmark",
       "stock_id": "4583",
+      "name": "台灣精銳",
       "shares": 2.8021894614808707,
       "market_value": 1039.612290209403
     },
     {
       "book": "benchmark",
       "stock_id": "4585",
+      "name": "達明",
       "shares": 5.195726293162447,
       "market_value": 1039.1452586324895
     },
     {
       "book": "benchmark",
       "stock_id": "4590",
+      "name": "富田-創",
       "shares": 15.611571587884539,
       "market_value": 996.0182553963497
     },
     {
       "book": "benchmark",
       "stock_id": "4707",
+      "name": "磐亞",
       "shares": 43.4675126415734,
       "market_value": 1012.7930113855799
     },
     {
       "book": "benchmark",
       "stock_id": "4716",
+      "name": "大立",
       "shares": 77.33174246410142,
       "market_value": 1005.3126520333185
     },
     {
       "book": "benchmark",
       "stock_id": "4720",
+      "name": "德淵",
       "shares": 45.97140153058958,
       "market_value": 1009.0722986698372
     },
     {
       "book": "benchmark",
       "stock_id": "4721",
+      "name": "美琪瑪",
       "shares": 17.75052374990418,
       "market_value": 1013.5548790343788
     },
     {
       "book": "benchmark",
       "stock_id": "4722",
+      "name": "國精化",
       "shares": 10.391452586324894,
       "market_value": 1007.9709008735147
     },
     {
       "book": "benchmark",
       "stock_id": "4736",
+      "name": "泰博",
       "shares": 8.244458250307355,
       "market_value": 981.0905317865753
     },
     {
       "book": "benchmark",
       "stock_id": "4739",
+      "name": "康普",
       "shares": 15.300299002760687,
       "market_value": 999.1095715730798
     },
     {
       "book": "benchmark",
       "stock_id": "4741",
+      "name": "泓瀚",
       "shares": 25.611795346519656,
       "market_value": 1024.4718138607864
     },
     {
       "book": "benchmark",
       "stock_id": "4743",
+      "name": "合一",
       "shares": 25.978630433514212,
       "market_value": 1000.1772716902972
     },
     {
       "book": "benchmark",
       "stock_id": "4746",
+      "name": "台耀",
       "shares": 24.601219902747992,
       "market_value": 991.4291433115028
     },
     {
       "book": "benchmark",
       "stock_id": "4747",
+      "name": "強生",
       "shares": 74.16947676088436,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "4749",
+      "name": "新應材",
       "shares": 1.6353761447330981,
       "market_value": 1054.8176133528482
     },
     {
       "book": "benchmark",
       "stock_id": "4755",
+      "name": "三福化",
       "shares": 8.828136710506104,
       "market_value": 1010.8216533529489
     },
     {
       "book": "benchmark",
       "stock_id": "4760",
+      "name": "勤凱",
       "shares": 4.727864683825544,
       "market_value": 1047.222027467358
     },
     {
       "book": "benchmark",
       "stock_id": "4763",
+      "name": "材料*-KY",
       "shares": 28.748686638434652,
       "market_value": 993.2671014244099
     },
     {
       "book": "benchmark",
       "stock_id": "4764",
+      "name": "雙鍵",
       "shares": 11.208757845923483,
       "market_value": 1049.1397172752309
     },
     {
       "book": "benchmark",
       "stock_id": "4766",
+      "name": "南寶",
       "shares": 3.4222279529577695,
       "market_value": 994.1572203342321
     },
     {
       "book": "benchmark",
       "stock_id": "4768",
+      "name": "晶呈科技",
       "shares": 4.071752850151795,
       "market_value": 1032.18934751348
     },
     {
       "book": "benchmark",
       "stock_id": "4770",
+      "name": "上品",
       "shares": 3.9903177931487592,
       "market_value": 1005.5600838734873
     },
     {
       "book": "benchmark",
       "stock_id": "4771",
+      "name": "望隼",
       "shares": 5.99146815788102,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "4772",
+      "name": "台特化",
       "shares": 5.392321342092918,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "4807",
+      "name": "日成-KY",
       "shares": 29.5579095788797,
       "market_value": 957.6763154574929
     },
     {
       "book": "benchmark",
       "stock_id": "4903",
+      "name": "聯光通",
       "shares": 26.92522183075584,
       "market_value": 1060.8537812164082
     },
     {
       "book": "benchmark",
       "stock_id": "4904",
+      "name": "遠傳",
       "shares": 9.455729367651088,
       "market_value": 992.8515836033642
     },
     {
       "book": "benchmark",
       "stock_id": "4906",
+      "name": "正文",
       "shares": 32.388943928506265,
       "market_value": 1015.393404514073
     },
     {
       "book": "benchmark",
       "stock_id": "4908",
+      "name": "前鼎",
       "shares": 7.335143002111689,
       "market_value": 1041.5903062998598
     },
     {
       "book": "benchmark",
       "stock_id": "4909",
+      "name": "新復興",
       "shares": 33.30816103088747,
       "market_value": 1055.868730091243
     },
     {
       "book": "benchmark",
       "stock_id": "4912",
+      "name": "聯德控股-KY",
       "shares": 12.756770936288559,
       "market_value": 1015.4389470632816
     },
     {
       "book": "benchmark",
       "stock_id": "4915",
+      "name": "致伸",
       "shares": 22.646525892511193,
       "market_value": 1014.5643427065734
     },
     {
       "book": "benchmark",
       "stock_id": "4916",
+      "name": "事欣科",
       "shares": 9.985780110611598,
       "market_value": 1093.44292211197
     },
     {
       "book": "benchmark",
       "stock_id": "4919",
+      "name": "新唐",
       "shares": 10.855053664022767,
       "market_value": 999.7504258929995
     },
     {
       "book": "benchmark",
       "stock_id": "4923",
+      "name": "力士",
       "shares": 22.698053036858923,
       "market_value": 1040.7056971055013
     },
     {
       "book": "benchmark",
       "stock_id": "4927",
+      "name": "泰鼎-KY",
       "shares": 22.90653193486766,
       "market_value": 1047.9738360201954
     },
     {
       "book": "benchmark",
       "stock_id": "4931",
+      "name": "新盛力",
       "shares": 6.951773158795747,
       "market_value": 1032.3383140811684
     },
     {
       "book": "benchmark",
       "stock_id": "4938",
+      "name": "和碩",
       "shares": 11.519393370258536,
       "market_value": 986.0600549169313
     },
     {
       "book": "benchmark",
       "stock_id": "4939",
+      "name": "亞電",
       "shares": 21.616022000081426,
       "market_value": 1058.1042933957017
     },
     {
       "book": "benchmark",
       "stock_id": "4949",
+      "name": "有成精密",
       "shares": 15.91035783331021,
       "market_value": 1002.3525434985432
     },
     {
       "book": "benchmark",
       "stock_id": "4951",
+      "name": "精拓科",
       "shares": 14.050414764608307,
       "market_value": 1013.0348830890274
     },
     {
       "book": "benchmark",
       "stock_id": "4953",
+      "name": "緯軟",
       "shares": 9.828368948642265,
       "market_value": 1017.2361861844744
     },
     {
       "book": "benchmark",
       "stock_id": "4956",
+      "name": "光鋐",
       "shares": 32.97783300122942,
       "market_value": 1015.7172312777762
     },
     {
       "book": "benchmark",
       "stock_id": "4958",
+      "name": "臻鼎-KY",
       "shares": 2.7071355448770413,
       "market_value": 1031.4186425981527
     },
     {
       "book": "benchmark",
       "stock_id": "4960",
+      "name": "誠美材",
       "shares": 41.565810345299575,
       "market_value": 1032.9104029367927
     },
     {
       "book": "benchmark",
       "stock_id": "4961",
+      "name": "天鈺",
       "shares": 5.668065047086306,
       "market_value": 991.9113832401035
     },
     {
       "book": "benchmark",
       "stock_id": "4966",
+      "name": "譜瑞-KY",
       "shares": 2.5777246725767182,
       "market_value": 991.1351366057481
     },
     {
       "book": "benchmark",
       "stock_id": "4967",
+      "name": "十銓",
       "shares": 4.156581034529958,
       "market_value": 993.4228672526599
     },
     {
       "book": "benchmark",
       "stock_id": "4968",
+      "name": "立積",
       "shares": 14.150063096272195,
       "market_value": 1032.9546060278703
     },
     {
       "book": "benchmark",
       "stock_id": "4971",
+      "name": "IET-KY",
       "shares": 3.2707522894661962,
       "market_value": 1049.911484918649
     },
     {
       "book": "benchmark",
       "stock_id": "4973",
+      "name": "廣穎",
       "shares": 9.50075665035419,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "4976",
+      "name": "佳凌",
       "shares": 35.31254684202442,
       "market_value": 1011.704453553332
     },
     {
       "book": "benchmark",
       "stock_id": "4977",
+      "name": "眾達-KY",
       "shares": 7.472505230615654,
       "market_value": 1061.0957427474227
     },
     {
       "book": "benchmark",
       "stock_id": "4979",
+      "name": "華星光",
       "shares": 3.512603691152077,
       "market_value": 1039.7306925810146
     },
     {
       "book": "benchmark",
       "stock_id": "4989",
+      "name": "榮科",
       "shares": 22.19309079766864,
       "market_value": 1053.0621752813615
     },
     {
       "book": "benchmark",
       "stock_id": "4991",
+      "name": "環宇-KY",
       "shares": 3.8891986287999605,
       "market_value": 1044.2498318327894
     },
     {
       "book": "benchmark",
       "stock_id": "5009",
+      "name": "榮剛",
       "shares": 33.64517575452971,
       "market_value": 962.2520394141657
     },
     {
       "book": "benchmark",
       "stock_id": "5013",
+      "name": "強新",
       "shares": 22.569670386151536,
       "market_value": 1015.6351673768191
     },
     {
       "book": "benchmark",
       "stock_id": "5202",
+      "name": "力新",
       "shares": 61.96145494725283,
       "market_value": 1059.5409032344428
     },
     {
       "book": "benchmark",
       "stock_id": "5203",
+      "name": "訊連",
       "shares": 19.332935616025356,
       "market_value": 999.5127860983703
     },
     {
       "book": "benchmark",
       "stock_id": "5209",
+      "name": "新鼎",
       "shares": 5.025589160136977,
       "market_value": 977.477091646642
     },
     {
       "book": "benchmark",
       "stock_id": "5222",
+      "name": "全訊",
       "shares": 13.040254225976337,
       "market_value": 1014.5318185766567
     },
     {
       "book": "benchmark",
       "stock_id": "5225",
+      "name": "東科-KY",
       "shares": 27.256270215217423,
       "market_value": 1004.3935158409943
     },
     {
       "book": "benchmark",
       "stock_id": "5228",
+      "name": "鈺鎧",
       "shares": 30.229680251126968,
       "market_value": 1074.665109864148
     },
     {
       "book": "benchmark",
       "stock_id": "5230",
+      "name": "雷笛克光學",
       "shares": 33.81625248431152,
       "market_value": 1088.883355794584
     },
     {
       "book": "benchmark",
       "stock_id": "5234",
+      "name": "達興材料",
       "shares": 4.2906642937083435,
       "market_value": 1006.1607768746065
     },
     {
       "book": "benchmark",
       "stock_id": "5243",
+      "name": "乙盛-KY",
       "shares": 12.989315216757106,
       "market_value": 1041.7430407436757
     },
     {
       "book": "benchmark",
       "stock_id": "5258",
+      "name": "虹堡",
       "shares": 24.908351243214824,
       "market_value": 981.3890769897918
     },
     {
       "book": "benchmark",
       "stock_id": "5263",
+      "name": "智崴",
       "shares": 13.797778785334863,
       "market_value": 1004.4783376798572
     },
     {
       "book": "benchmark",
       "stock_id": "5269",
+      "name": "祥碩",
       "shares": 0.8562913719203346,
       "market_value": 984.7350777083848
     },
     {
       "book": "benchmark",
       "stock_id": "5274",
+      "name": "信驊",
       "shares": 0.0945125010219981,
       "market_value": 998.0520107922999
     },
     {
       "book": "benchmark",
       "stock_id": "5284",
+      "name": "jpp-KY",
       "shares": 5.250418148879946,
       "market_value": 1031.7071662549095
     },
     {
       "book": "benchmark",
       "stock_id": "5285",
+      "name": "界霖",
       "shares": 15.418539340662099,
       "market_value": 1000.6632267357942
     },
     {
       "book": "benchmark",
       "stock_id": "5287",
+      "name": "數字",
       "shares": 8.244458250307355,
       "market_value": 981.0905317865753
     },
     {
       "book": "benchmark",
       "stock_id": "5288",
+      "name": "豐祥-KY",
       "shares": 6.415301918245594,
       "market_value": 1003.9947502054354
     },
     {
       "book": "benchmark",
       "stock_id": "5289",
+      "name": "宜鼎",
       "shares": 1.2195347778572003,
       "market_value": 1035.385026400763
     },
     {
       "book": "benchmark",
       "stock_id": "5291",
+      "name": "邑昇",
       "shares": 23.500104366502548,
       "market_value": 1029.3045533236548
     },
     {
       "book": "benchmark",
       "stock_id": "5292",
+      "name": "華懋",
       "shares": 4.694491521351481,
       "market_value": 969.4124991590809
     },
     {
       "book": "benchmark",
       "stock_id": "5299",
+      "name": "杰力",
       "shares": 13.740764039310355,
       "market_value": 989.3350108303455
     },
     {
       "book": "benchmark",
       "stock_id": "5306",
+      "name": "桂盟",
       "shares": 11.99013803940129,
       "market_value": 983.1913192309057
     },
     {
       "book": "benchmark",
       "stock_id": "5309",
+      "name": "系統電",
       "shares": 24.75383293232917,
       "market_value": 1063.1771433292138
     },
     {
       "book": "benchmark",
       "stock_id": "5314",
+      "name": "世紀*",
       "shares": 49.38511933709574,
       "market_value": 1037.0875060790104
     },
     {
       "book": "benchmark",
       "stock_id": "5321",
+      "name": "美而快",
       "shares": 23.500104366502548,
       "market_value": 969.3793051182301
     },
     {
       "book": "benchmark",
       "stock_id": "5328",
+      "name": "華容",
       "shares": 29.5579095788797,
       "market_value": 1067.0404906957663
     },
     {
       "book": "benchmark",
       "stock_id": "5340",
+      "name": "建榮",
       "shares": 14.541974788286916,
       "market_value": 1061.564159544945
     },
     {
       "book": "benchmark",
       "stock_id": "5347",
+      "name": "世界",
       "shares": 8.012686331624016,
       "market_value": 1029.630193613686
     },
     {
       "book": "benchmark",
       "stock_id": "5351",
+      "name": "鈺創",
       "shares": 10.511901288169666,
       "market_value": 989.1698951768772
     },
     {
       "book": "benchmark",
       "stock_id": "5381",
+      "name": "光譜",
       "shares": 54.06934455477256,
       "market_value": 1024.6141205645763
     },
     {
       "book": "benchmark",
       "stock_id": "5386",
+      "name": "青雲",
       "shares": 7.255123260270471,
       "market_value": 1022.9723796981365
     },
     {
       "book": "benchmark",
       "stock_id": "5388",
+      "name": "中磊",
       "shares": 14.170162310585768,
       "market_value": 991.9113617410038
     },
     {
       "book": "benchmark",
       "stock_id": "5392",
+      "name": "能率",
       "shares": 36.67571398183238,
       "market_value": 1037.9226777045071
     },
     {
       "book": "benchmark",
       "stock_id": "5410",
+      "name": "國眾",
       "shares": 32.179982202812575,
       "market_value": 1007.2334183966556
     },
     {
       "book": "benchmark",
       "stock_id": "5425",
+      "name": "台半",
       "shares": 14.499700640081615,
       "market_value": 1013.5290968664923
     },
     {
       "book": "benchmark",
       "stock_id": "5426",
+      "name": "振發",
       "shares": 43.946229725060675,
       "market_value": 1015.1579234130578
     },
     {
       "book": "benchmark",
       "stock_id": "5432",
+      "name": "新門",
       "shares": 8.14350570030359,
       "market_value": 1062.7274938896185
     },
     {
       "book": "benchmark",
       "stock_id": "5434",
+      "name": "崇越",
       "shares": 2.2672260188345223,
       "market_value": 994.1786092589381
     },
     {
       "book": "benchmark",
       "stock_id": "5439",
+      "name": "高技",
       "shares": 7.644286960055094,
       "market_value": 1031.9787396074378
     },
     {
       "book": "benchmark",
       "stock_id": "5443",
+      "name": "均豪",
       "shares": 13.684217111203452,
       "market_value": 1042.7373021127867
     },
     {
       "book": "benchmark",
       "stock_id": "5452",
+      "name": "佶優",
       "shares": 47.84553621273699,
       "market_value": 1011.9330726477637
     },
     {
       "book": "benchmark",
       "stock_id": "5457",
+      "name": "宣德",
       "shares": 32.76122900795914,
       "market_value": 1036.8928856044897
     },
     {
       "book": "benchmark",
       "stock_id": "5464",
+      "name": "霖宏",
       "shares": 31.028908271876613,
       "market_value": 1041.019848848282
     },
     {
       "book": "benchmark",
       "stock_id": "5465",
+      "name": "富驊",
       "shares": 37.292689655595886,
       "market_value": 980.7977094901075
     },
     {
       "book": "benchmark",
       "stock_id": "5469",
+      "name": "瀚宇博",
       "shares": 13.932674155681054,
       "market_value": 985.0400202875034
     },
     {
       "book": "benchmark",
       "stock_id": "5471",
+      "name": "松翰",
       "shares": 26.460992787773332,
       "market_value": 1017.42519287802
     },
     {
       "book": "benchmark",
       "stock_id": "5474",
+      "name": "聰泰",
       "shares": 8.712484264516942,
       "market_value": 1001.9356904194483
     },
     {
       "book": "benchmark",
       "stock_id": "5475",
+      "name": "德宏",
       "shares": 6.606486412497946,
       "market_value": 1043.8248531746756
     },
     {
       "book": "benchmark",
       "stock_id": "5478",
+      "name": "智冠",
       "shares": 10.242088630995923,
       "market_value": 988.3615528911066
     },
     {
       "book": "benchmark",
       "stock_id": "5483",
+      "name": "中美晶",
       "shares": 6.856216139430859,
       "market_value": 1021.576204775198
     },
     {
       "book": "benchmark",
       "stock_id": "5490",
+      "name": "同亨",
       "shares": 38.516581582243234,
       "market_value": 1012.9860662271774
     },
     {
       "book": "benchmark",
       "stock_id": "5498",
+      "name": "凱崴",
       "shares": 26.080508451952674,
       "market_value": 1054.9565867793344
     },
     {
       "book": "benchmark",
       "stock_id": "5508",
+      "name": "永信建",
       "shares": 21.616022000081426,
       "market_value": 992.1754427871695
     },
     {
       "book": "benchmark",
       "stock_id": "5511",
+      "name": "德昌",
       "shares": 14.050414764608307,
       "market_value": 969.4786187579732
     },
     {
       "book": "benchmark",
       "stock_id": "5515",
+      "name": "建國",
       "shares": 23.472457606757406,
       "market_value": 994.0585438300482
     },
     {
       "book": "benchmark",
       "stock_id": "5521",
+      "name": "工信",
       "shares": 88.67372873663909,
       "market_value": 1010.8804737713426
     },
     {
       "book": "benchmark",
       "stock_id": "5522",
+      "name": "遠雄",
       "shares": 15.660587697631234,
       "market_value": 999.1454831607925
     },
     {
       "book": "benchmark",
       "stock_id": "5530",
+      "name": "龍巖",
       "shares": 23.639322991749236,
       "market_value": 1007.0351233777732
     },
     {
       "book": "benchmark",
       "stock_id": "5534",
+      "name": "長虹",
       "shares": 15.490363736813208,
       "market_value": 1020.8149938924097
     },
     {
       "book": "benchmark",
       "stock_id": "5536",
+      "name": "聖暉*",
       "shares": 1.570991257145181,
       "market_value": 1035.2832384586743
     },
     {
       "book": "benchmark",
       "stock_id": "5607",
+      "name": "遠雄港",
       "shares": 20.891716194496123,
       "market_value": 999.6685880284105
     },
     {
       "book": "benchmark",
       "stock_id": "5608",
+      "name": "四維航",
       "shares": 69.03664093113385,
       "market_value": 1004.4831387156918
     },
     {
       "book": "benchmark",
       "stock_id": "5609",
+      "name": "中菲行",
       "shares": 12.989315216757106,
       "market_value": 994.9815257834722
     },
     {
       "book": "benchmark",
       "stock_id": "5864",
+      "name": "致和證",
       "shares": 41.65258524045049,
       "market_value": 1014.2404664941698
     },
     {
       "book": "benchmark",
       "stock_id": "5871",
+      "name": "中租-KY",
       "shares": 9.975794482871898,
       "market_value": 982.6157565628819
     },
     {
       "book": "benchmark",
       "stock_id": "5876",
+      "name": "上海商銀",
       "shares": 19.598809791390558,
       "market_value": 1040.6967700174282
     },
     {
       "book": "benchmark",
       "stock_id": "5880",
+      "name": "合庫金",
       "shares": 37.08473838044218,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "5904",
+      "name": "寶雅",
       "shares": 14.395085199954922,
       "market_value": 996.1398519065668
     },
     {
       "book": "benchmark",
       "stock_id": "6005",
+      "name": "群益證",
       "shares": 41.22228995194539,
       "market_value": 995.5182866144255
     },
     {
       "book": "benchmark",
       "stock_id": "6015",
+      "name": "宏遠證",
       "shares": 70.75031356724021,
       "market_value": 1004.6544391602596
     },
     {
       "book": "benchmark",
       "stock_id": "6016",
+      "name": "康和證",
       "shares": 58.3379781305858,
       "market_value": 1029.665291750667
     },
     {
       "book": "benchmark",
       "stock_id": "6023",
+      "name": "元大期",
       "shares": 12.438646960684885,
       "market_value": 1034.8953891692445
     },
     {
       "book": "benchmark",
       "stock_id": "6024",
+      "name": "群益期",
       "shares": 18.17084554755337,
       "market_value": 993.9452653144243
     },
     {
       "book": "benchmark",
       "stock_id": "6026",
+      "name": "福邦證",
       "shares": 69.76079964904709,
       "market_value": 1004.5554883346449
     },
     {
       "book": "benchmark",
       "stock_id": "6104",
+      "name": "創惟",
       "shares": 15.160781185716678,
       "market_value": 1020.3206200657648
     },
     {
       "book": "benchmark",
       "stock_id": "6112",
+      "name": "邁達特",
       "shares": 23.36251593590175,
       "market_value": 1041.9681750928478
     },
     {
       "book": "benchmark",
       "stock_id": "6116",
+      "name": "彩晶",
       "shares": 86.37051357691097,
       "market_value": 1010.5349923759902
     },
     {
       "book": "benchmark",
       "stock_id": "6117",
+      "name": "迎廣",
       "shares": 19.184220159369037,
       "market_value": 1018.682061189699
     },
     {
       "book": "benchmark",
       "stock_id": "6121",
+      "name": "新普",
       "shares": 3.5187987593904406,
       "market_value": 990.5418507684091
     },
     {
       "book": "benchmark",
       "stock_id": "6122",
+      "name": "擎邦",
       "shares": 19.872100261473715,
       "market_value": 1041.2980840236412
     },
     {
       "book": "benchmark",
       "stock_id": "6125",
+      "name": "廣運",
       "shares": 30.694752254990455,
       "market_value": 1077.38575731369
     },
     {
       "book": "benchmark",
       "stock_id": "6126",
+      "name": "信音",
       "shares": 42.36006287071563,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "6127",
+      "name": "九豪",
       "shares": 27.18200075065311,
       "market_value": 1053.302529087808
     },
     {
       "book": "benchmark",
       "stock_id": "6133",
+      "name": "金橋",
       "shares": 56.20165905843323,
       "market_value": 1031.3004651614813
     },
     {
       "book": "benchmark",
       "stock_id": "6134",
+      "name": "萬旭",
       "shares": 39.586484844646776,
       "market_value": 1017.3726907095132
     },
     {
       "book": "benchmark",
       "stock_id": "6138",
+      "name": "茂達",
       "shares": 5.182230900193194,
       "market_value": 1026.0817182382525
     },
     {
       "book": "benchmark",
       "stock_id": "6139",
+      "name": "亞翔",
       "shares": 1.6380614914403775,
       "market_value": 1023.788432150236
     },
     {
       "book": "benchmark",
       "stock_id": "6140",
+      "name": "訊達",
       "shares": 33.53208229536773,
       "market_value": 1061.2903918569143
     },
     {
       "book": "benchmark",
       "stock_id": "6141",
+      "name": "柏承",
       "shares": 31.770046509761173,
       "market_value": 1016.6414883123575
     },
     {
       "book": "benchmark",
       "stock_id": "6143",
+      "name": "振曜",
       "shares": 16.70987329210332,
       "market_value": 1012.6182960042181
     },
     {
       "book": "benchmark",
       "stock_id": "6146",
+      "name": "耕興",
       "shares": 5.012962051694421,
       "market_value": 1022.644258545662
     },
     {
       "book": "benchmark",
       "stock_id": "6147",
+      "name": "頎邦",
       "shares": 7.255123260270471,
       "market_value": 1012.0896948077308
     },
     {
       "book": "benchmark",
       "stock_id": "6148",
+      "name": "驊宏資",
       "shares": 22.119278980898695,
       "market_value": 1053.9836771911641
     },
     {
       "book": "benchmark",
       "stock_id": "6150",
+      "name": "撼訊",
       "shares": 13.913242548773171,
       "market_value": 1043.493191157988
     },
     {
       "book": "benchmark",
       "stock_id": "6152",
+      "name": "百一",
       "shares": 59.55698198729492,
       "market_value": 1036.291463859746
     },
     {
       "book": "benchmark",
       "stock_id": "6153",
+      "name": "嘉聯益",
       "shares": 70.75031356724021,
       "market_value": 994.0419191142764
     },
     {
       "book": "benchmark",
       "stock_id": "6155",
+      "name": "鈞寶",
       "shares": 22.672260188345223,
       "market_value": 1044.0575643757359
     },
     {
       "book": "benchmark",
       "stock_id": "6156",
+      "name": "松上",
       "shares": 51.027083745154236,
       "market_value": 1043.5039015189795
     },
     {
       "book": "benchmark",
       "stock_id": "6163",
+      "name": "華電網",
       "shares": 27.55744274205883,
       "market_value": 1044.4271219733503
     },
     {
       "book": "benchmark",
       "stock_id": "6165",
+      "name": "浪凡",
       "shares": 28.624949554243805,
       "market_value": 1000.4420087599243
     },
     {
       "book": "benchmark",
       "stock_id": "6166",
+      "name": "凌華",
       "shares": 12.062629807731735,
       "market_value": 1020.4984633279925
     },
     {
       "book": "benchmark",
       "stock_id": "6168",
+      "name": "宏齊",
       "shares": 42.540700035446115,
       "market_value": 1023.1038033965007
     },
     {
       "book": "benchmark",
       "stock_id": "6170",
+      "name": "統振",
       "shares": 20.421279006091886,
       "market_value": 986.3477604140387
     },
     {
       "book": "benchmark",
       "stock_id": "6174",
+      "name": "安碁",
       "shares": 28.6660767286687,
       "market_value": 1046.3118005964075
     },
     {
       "book": "benchmark",
       "stock_id": "6175",
+      "name": "立敦",
       "shares": 21.13515746106662,
       "market_value": 1041.9632467057388
     },
     {
       "book": "benchmark",
       "stock_id": "6176",
+      "name": "瑞儀",
       "shares": 13.126045372199865,
       "market_value": 996.2668637787256
     },
     {
       "book": "benchmark",
       "stock_id": "6177",
+      "name": "達麗",
       "shares": 23.172577606654205,
       "market_value": 998.7380594882488
     },
     {
       "book": "benchmark",
       "stock_id": "6179",
+      "name": "亞通",
       "shares": 37.715668034495984,
       "market_value": 1014.5514557405564
     },
     {
       "book": "benchmark",
       "stock_id": "6180",
+      "name": "橘子",
       "shares": 25.71081102842737,
       "market_value": 992.4372664657122
     },
     {
       "book": "benchmark",
       "stock_id": "6182",
+      "name": "合晶",
       "shares": 15.091973847438947,
       "market_value": 1041.3461954732873
     },
     {
       "book": "benchmark",
       "stock_id": "6186",
+      "name": "新潤",
       "shares": 36.811049234128745,
       "market_value": 1021.5066162470727
     },
     {
       "book": "benchmark",
       "stock_id": "6187",
+      "name": "萬潤",
       "shares": 1.368421739762949,
       "market_value": 1042.737365699367
     },
     {
       "book": "benchmark",
       "stock_id": "6188",
+      "name": "廣明",
       "shares": 23.41735877979445,
       "market_value": 1078.3693539435076
     },
     {
       "book": "benchmark",
       "stock_id": "6189",
+      "name": "豐藝",
       "shares": 24.69255966854787,
       "market_value": 993.8755266590517
     },
     {
       "book": "benchmark",
       "stock_id": "6190",
+      "name": "萬泰科",
       "shares": 13.836053667119726,
       "market_value": 1018.3335287878695
     },
     {
       "book": "benchmark",
       "stock_id": "6191",
+      "name": "精成科",
       "shares": 13.778721371029414,
       "market_value": 996.2015971747472
     },
     {
       "book": "benchmark",
       "stock_id": "6192",
+      "name": "巨路",
       "shares": 10.284324209146286,
       "market_value": 999.6362817437522
     },
     {
       "book": "benchmark",
       "stock_id": "6196",
+      "name": "帆宣",
       "shares": 2.8748687270524202,
       "market_value": 1053.639388464712
     },
     {
       "book": "benchmark",
       "stock_id": "6197",
+      "name": "佳必琪",
       "shares": 4.672503270665994,
       "market_value": 1006.9244548285218
     },
     {
       "book": "benchmark",
       "stock_id": "6199",
+      "name": "天品",
       "shares": 5.766355192411503,
       "market_value": 1003.3458034796015
     },
     {
       "book": "benchmark",
       "stock_id": "6202",
+      "name": "盛群",
       "shares": 24.18374420090157,
       "market_value": 1016.9264251971786
     },
     {
       "book": "benchmark",
       "stock_id": "6204",
+      "name": "艾華",
       "shares": 15.91035783331021,
       "market_value": 1015.0808176265517
     },
     {
       "book": "benchmark",
       "stock_id": "6205",
+      "name": "詮欣",
       "shares": 20.696668724001757,
       "market_value": 1034.8334362000878
     },
     {
       "book": "benchmark",
       "stock_id": "6206",
+      "name": "飛捷",
       "shares": 8.828136710506104,
       "market_value": 993.1653799319367
     },
     {
       "book": "benchmark",
       "stock_id": "6207",
+      "name": "雷科",
       "shares": 12.062629807731735,
       "market_value": 1015.6733929987873
     },
     {
       "book": "benchmark",
       "stock_id": "6208",
+      "name": "日揚",
       "shares": 15.562862278225165,
       "market_value": 991.3543389964647
     },
     {
       "book": "benchmark",
       "stock_id": "6209",
+      "name": "今國光",
       "shares": 15.885023254880586,
       "market_value": 1018.2299663992237
     },
     {
       "book": "benchmark",
       "stock_id": "6213",
+      "name": "聯茂",
       "shares": 2.272390542795421,
       "market_value": 1015.7585726295532
     },
     {
       "book": "benchmark",
       "stock_id": "6214",
+      "name": "精誠",
       "shares": 5.766355192411503,
       "market_value": 1014.8785138644245
     },
     {
       "book": "benchmark",
       "stock_id": "6215",
+      "name": "和椿",
       "shares": 14.956214301798108,
       "market_value": 1052.9175096679587
     },
     {
       "book": "benchmark",
       "stock_id": "6217",
+      "name": "中探針",
       "shares": 10.511901288169666,
       "market_value": 1051.1901288169665
     },
     {
       "book": "benchmark",
       "stock_id": "6218",
+      "name": "豪勉",
       "shares": 31.973699483756185,
       "market_value": 1066.3228289952751
     },
     {
       "book": "benchmark",
       "stock_id": "6221",
+      "name": "晉泰",
       "shares": 32.60063515853054,
       "market_value": 1085.6011259067561
     },
     {
       "book": "benchmark",
       "stock_id": "6223",
+      "name": "旺矽",
       "shares": 0.23922768544057313,
       "market_value": 1033.463601103276
     },
     {
       "book": "benchmark",
       "stock_id": "6224",
+      "name": "聚鼎",
       "shares": 19.408159896355798,
       "market_value": 1048.040634403213
     },
     {
       "book": "benchmark",
       "stock_id": "6226",
+      "name": "光鼎",
       "shares": 39.120762677929015,
       "market_value": 1028.8760285827598
     },
     {
       "book": "benchmark",
       "stock_id": "6227",
+      "name": "茂綸",
       "shares": 10.986557431265169,
       "market_value": 1026.144480844323
     },
     {
       "book": "benchmark",
       "stock_id": "6231",
+      "name": "系微",
       "shares": 6.215448275932647,
       "market_value": 1016.2257931149877
     },
     {
       "book": "benchmark",
       "stock_id": "6233",
+      "name": "旺玖",
       "shares": 37.36252508546237,
       "market_value": 956.4806564405089
     },
     {
       "book": "benchmark",
       "stock_id": "6234",
+      "name": "高僑",
       "shares": 24.038058994872046,
       "market_value": 1058.87648038453
     },
     {
       "book": "benchmark",
       "stock_id": "6235",
+      "name": "華孚",
       "shares": 37.85880204346122,
       "market_value": 1014.6158658807869
     },
     {
       "book": "benchmark",
       "stock_id": "6239",
+      "name": "力成",
       "shares": 4.739094766209928,
       "market_value": 1026.0140168844493
     },
     {
       "book": "benchmark",
       "stock_id": "6244",
+      "name": "茂迪",
       "shares": 56.20165905843323,
       "market_value": 1022.8702377419478
     },
     {
       "book": "benchmark",
       "stock_id": "6245",
+      "name": "立端",
       "shares": 13.408325642845545,
       "market_value": 1000.2610724967964
     },
     {
       "book": "benchmark",
       "stock_id": "6257",
+      "name": "矽格",
       "shares": 6.695164082464362,
       "market_value": 1024.3601046170472
     },
     {
       "book": "benchmark",
       "stock_id": "6261",
+      "name": "久元",
       "shares": 16.571086970838103,
       "market_value": 1010.8363052211242
     },
     {
       "book": "benchmark",
       "stock_id": "6263",
+      "name": "普萊德",
       "shares": 6.879858264049585,
       "market_value": 1001.0193774192147
     },
     {
       "book": "benchmark",
       "stock_id": "6265",
+      "name": "方土昶",
       "shares": 32.5474538565435,
       "market_value": 1023.6174486200297
     },
     {
       "book": "benchmark",
       "stock_id": "6269",
+      "name": "台郡",
       "shares": 15.347376127495227,
       "market_value": 992.9751886124662
     },
     {
       "book": "benchmark",
       "stock_id": "6271",
+      "name": "同欣電",
       "shares": 5.195726293162447,
       "market_value": 1059.928163805139
     },
     {
       "book": "benchmark",
       "stock_id": "6274",
+      "name": "台燿",
       "shares": 1.2485349790828408,
       "market_value": 998.8279832662727
     },
     {
       "book": "benchmark",
       "stock_id": "6277",
+      "name": "宏正",
       "shares": 14.933823393903856,
       "market_value": 1006.539719536326
     },
     {
       "book": "benchmark",
       "stock_id": "6278",
+      "name": "台表科",
       "shares": 5.668065047086306,
       "market_value": 1042.9239686638803
     },
     {
       "book": "benchmark",
       "stock_id": "6279",
+      "name": "胡連",
       "shares": 10.445858097248061,
       "market_value": 1003.8469472064241
     },
     {
       "book": "benchmark",
       "stock_id": "6282",
+      "name": "康舒",
       "shares": 32.923414963886536,
       "market_value": 1037.087571362426
     },
     {
       "book": "benchmark",
       "stock_id": "6284",
+      "name": "佳邦",
       "shares": 17.50139382959982,
       "market_value": 1015.0808421167895
     },
     {
       "book": "benchmark",
       "stock_id": "6285",
+      "name": "啟碁",
       "shares": 4.842618681005776,
       "market_value": 1046.0056350972477
     },
     {
       "book": "benchmark",
       "stock_id": "6290",
+      "name": "良維",
       "shares": 6.082801513946279,
       "market_value": 1027.9934558569212
     },
     {
       "book": "benchmark",
       "stock_id": "6291",
+      "name": "沛亨",
       "shares": 4.218094918761902,
       "market_value": 1052.4146822310945
     },
     {
       "book": "benchmark",
       "stock_id": "6405",
+      "name": "悅城",
       "shares": 33.25264827623966,
       "market_value": 1034.157374075932
     },
     {
       "book": "benchmark",
       "stock_id": "6409",
+      "name": "旭隼",
       "shares": 1.3318817734141386,
       "market_value": 981.5968670062201
     },
     {
       "book": "benchmark",
       "stock_id": "6411",
+      "name": "晶焱",
       "shares": 17.78216533726597,
       "market_value": 1002.9141521552316
     },
     {
       "book": "benchmark",
       "stock_id": "6412",
+      "name": "群電",
       "shares": 19.074177109744397,
       "market_value": 961.3385554360021
     },
     {
       "book": "benchmark",
       "stock_id": "6414",
+      "name": "樺漢",
       "shares": 3.1223143921351797,
       "market_value": 974.1620903461761
     },
     {
       "book": "benchmark",
       "stock_id": "6415",
+      "name": "矽力*-KY",
       "shares": 2.9254529275284162,
       "market_value": 1010.7439864610678
     },
     {
       "book": "benchmark",
       "stock_id": "6416",
+      "name": "瑞祺電通",
       "shares": 9.411126870633867,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "6417",
+      "name": "韋僑",
       "shares": 11.22136592986214,
       "market_value": 994.21300426334
     },
     {
       "book": "benchmark",
       "stock_id": "6418",
+      "name": "詠昇",
       "shares": 29.601763373971416,
       "market_value": 1027.1812116611613
     },
     {
       "book": "benchmark",
       "stock_id": "6419",
+      "name": "京晨科",
       "shares": 9.110314596230044,
       "market_value": 1024.9103920758798
     },
     {
       "book": "benchmark",
       "stock_id": "6425",
+      "name": "易發",
       "shares": 15.935774322735652,
       "market_value": 1070.8839858557121
     },
     {
       "book": "benchmark",
       "stock_id": "6426",
+      "name": "統新",
       "shares": 4.0552010092975195,
       "market_value": 1062.46266443595
     },
     {
       "book": "benchmark",
       "stock_id": "6432",
+      "name": "今展科",
       "shares": 24.81540869041133,
       "market_value": 1064.5810706839547
     },
     {
       "book": "benchmark",
       "stock_id": "6435",
+      "name": "大中",
       "shares": 5.799880513297616,
       "market_value": 1029.4787911103267
     },
     {
       "book": "benchmark",
       "stock_id": "6438",
+      "name": "迅得",
       "shares": 7.255123260270471,
       "market_value": 1030.2275029584068
     },
     {
       "book": "benchmark",
       "stock_id": "6442",
+      "name": "光聖",
       "shares": 0.9975794482871898,
       "market_value": 1037.4826262186773
     },
     {
       "book": "benchmark",
       "stock_id": "6443",
+      "name": "元晶",
       "shares": 38.2947976009137,
       "market_value": 1051.1922233616929
     },
     {
       "book": "benchmark",
       "stock_id": "6446",
+      "name": "藥華藥",
       "shares": 0.8347945173951379,
       "market_value": 1018.4493112220682
     },
     {
       "book": "benchmark",
       "stock_id": "6449",
+      "name": "鈺邦",
       "shares": 7.615110292268626,
       "market_value": 1020.4247791639958
     },
     {
       "book": "benchmark",
       "stock_id": "6451",
+      "name": "訊芯-KY",
       "shares": 4.987897241435949,
       "market_value": 1059.928163805139
     },
     {
       "book": "benchmark",
       "stock_id": "6456",
+      "name": "GIS-KY",
       "shares": 15.85976826847542,
       "market_value": 1043.5728004658545
     },
     {
       "book": "benchmark",
       "stock_id": "6462",
+      "name": "神盾",
       "shares": 14.395085199954922,
       "market_value": 1029.248591796777
     },
     {
       "book": "benchmark",
       "stock_id": "6465",
+      "name": "威潤",
       "shares": 27.29355592641643,
       "market_value": 988.0267453596055
     },
     {
       "book": "benchmark",
       "stock_id": "6469",
+      "name": "大樹",
       "shares": 19.522103289149815,
       "market_value": 991.7228321946278
     },
     {
       "book": "benchmark",
       "stock_id": "6472",
+      "name": "保瑞",
       "shares": 3.620978033710308,
       "market_value": 995.7689592703347
     },
     {
       "book": "benchmark",
       "stock_id": "6477",
+      "name": "安集",
       "shares": 39.98314299729349,
       "market_value": 987.5836625378665
     },
     {
       "book": "benchmark",
       "stock_id": "6485",
+      "name": "點序",
       "shares": 19.48397330902535,
       "market_value": 1044.3409396335749
     },
     {
       "book": "benchmark",
       "stock_id": "6486",
+      "name": "互動",
       "shares": 12.65963717833811,
       "market_value": 1005.1752112771193
     },
     {
       "book": "benchmark",
       "stock_id": "6488",
+      "name": "環球晶",
       "shares": 1.8611556871029662,
       "market_value": 1045.969496151867
     },
     {
       "book": "benchmark",
       "stock_id": "6491",
+      "name": "晶碩",
       "shares": 2.75955587354686,
       "market_value": 992.0603365400962
     },
     {
       "book": "benchmark",
       "stock_id": "6498",
+      "name": "久禾光",
       "shares": 22.672260188345223,
       "market_value": 1041.7903729520249
     },
     {
       "book": "benchmark",
       "stock_id": "6499",
+      "name": "益安",
       "shares": 14.190318705288389,
       "market_value": 1023.1219569985849
     },
     {
       "book": "benchmark",
       "stock_id": "6505",
+      "name": "台塑化",
       "shares": 11.323262946255596,
       "market_value": 1020.2259741797011
     },
     {
       "book": "benchmark",
       "stock_id": "6509",
+      "name": "聚和",
       "shares": 24.631591315733083,
       "market_value": 991.4215504582565
     },
     {
       "book": "benchmark",
       "stock_id": "6510",
+      "name": "精測",
       "shares": 0.39274781428629524,
       "market_value": 1023.1080562157991
     },
     {
       "book": "benchmark",
       "stock_id": "6515",
+      "name": "穎崴",
       "shares": 0.2834032523543153,
       "market_value": 1024.5027572608499
     },
     {
       "book": "benchmark",
       "stock_id": "6517",
+      "name": "保勝光學",
       "shares": 19.221183409595213,
       "market_value": 976.4361025428376
     },
     {
       "book": "benchmark",
       "stock_id": "6525",
+      "name": "捷敏-KY",
       "shares": 10.359080131607332,
       "market_value": 1018.2976085504044
     },
     {
       "book": "benchmark",
       "stock_id": "6526",
+      "name": "達發",
       "shares": 1.4911501469165767,
       "market_value": 1021.437850637855
     },
     {
       "book": "benchmark",
       "stock_id": "6530",
+      "name": "創威",
       "shares": 16.571086970838103,
       "market_value": 1048.9497926113158
     },
     {
       "book": "benchmark",
       "stock_id": "6531",
+      "name": "愛普*",
       "shares": 1.8337857505279223,
       "market_value": 1010.4159485408852
     },
     {
       "book": "benchmark",
       "stock_id": "6532",
+      "name": "瑞耘",
       "shares": 12.485349552391218,
       "market_value": 1074.9885774097525
     },
     {
       "book": "benchmark",
       "stock_id": "6533",
+      "name": "晶心科",
       "shares": 4.784553708811462,
       "market_value": 1045.4249853753045
     },
     {
       "book": "benchmark",
       "stock_id": "6535",
+      "name": "順藥",
       "shares": 14.56320362463051,
       "market_value": 1023.7932592548954
     },
     {
       "book": "benchmark",
       "stock_id": "6538",
+      "name": "倉和",
       "shares": 4.842618681005776,
       "market_value": 1004.8433763086986
     },
     {
       "book": "benchmark",
       "stock_id": "6541",
+      "name": "泰福-KY",
       "shares": 41.65258524045049,
       "market_value": 993.4141738739445
     },
     {
       "book": "benchmark",
       "stock_id": "6546",
+      "name": "正基",
       "shares": 20.848056010424216,
       "market_value": 998.6219147109289
     },
     {
       "book": "benchmark",
       "stock_id": "6547",
+      "name": "高端疫苗",
       "shares": 23.751891625885474,
       "market_value": 985.7035024742472
     },
     {
       "book": "benchmark",
       "stock_id": "6548",
+      "name": "長科*",
       "shares": 16.598660126701084,
       "market_value": 1037.4162579188178
     },
     {
       "book": "benchmark",
       "stock_id": "6561",
+      "name": "是方",
       "shares": 3.141982514290362,
       "market_value": 1011.7183696014965
     },
     {
       "book": "benchmark",
       "stock_id": "6568",
+      "name": "宏觀",
       "shares": 9.732482422314046,
       "market_value": 1031.6431367652888
     },
     {
       "book": "benchmark",
       "stock_id": "6579",
+      "name": "研揚",
       "shares": 7.444622748411865,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "6584",
+      "name": "南俊國際",
       "shares": 3.4047080146320474,
       "market_value": 1012.9006343530341
     },
     {
       "book": "benchmark",
       "stock_id": "6585",
+      "name": "鼎基",
       "shares": 11.035170701867873,
       "market_value": 996.4759480553373
     },
     {
       "book": "benchmark",
       "stock_id": "6588",
+      "name": "東典光電",
       "shares": 14.33303836433435,
       "market_value": 1060.644838960742
     },
     {
       "book": "benchmark",
       "stock_id": "6589",
+      "name": "台康生技",
       "shares": 22.672260188345223,
       "market_value": 994.1785746638145
     },
     {
       "book": "benchmark",
       "stock_id": "6590",
+      "name": "普鴻",
       "shares": 11.736228803378703,
       "market_value": 995.232238342642
     },
     {
       "book": "benchmark",
       "stock_id": "6592",
+      "name": "和潤企業",
       "shares": 18.039411610310463,
       "market_value": 974.128226956765
     },
     {
       "book": "benchmark",
       "stock_id": "6596",
+      "name": "寬宏藝術",
       "shares": 10.273732893549559,
       "market_value": 1047.920755142055
     },
     {
       "book": "benchmark",
       "stock_id": "6603",
+      "name": "富強鑫",
       "shares": 52.50418148879946,
       "market_value": 1034.332415386861
     },
     {
       "book": "benchmark",
       "stock_id": "6605",
+      "name": "帝寶",
       "shares": 7.9806355862975185,
       "market_value": 989.5988127008923
     },
     {
       "book": "benchmark",
       "stock_id": "6609",
+      "name": "瀧澤科",
       "shares": 26.60211862099173,
       "market_value": 1080.0459754206527
     },
     {
       "book": "benchmark",
       "stock_id": "6613",
+      "name": "朋億*",
       "shares": 4.727864683825544,
       "market_value": 1033.0384334158814
     },
     {
       "book": "benchmark",
       "stock_id": "6614",
+      "name": "資拓宏宇",
       "shares": 22.801815960850053,
       "market_value": 1108.1682209045025
     },
     {
       "book": "benchmark",
       "stock_id": "6617",
+      "name": "共信-KY",
       "shares": 10.986557431265169,
       "market_value": 1005.2700049607629
     },
     {
       "book": "benchmark",
       "stock_id": "6620",
+      "name": "漢達",
       "shares": 12.195347323593438,
       "market_value": 1024.4091751818487
     },
     {
       "book": "benchmark",
       "stock_id": "6640",
+      "name": "均華",
       "shares": 1.4070231992767135,
       "market_value": 1000.3934946857432
     },
     {
       "book": "benchmark",
       "stock_id": "6642",
+      "name": "富致",
       "shares": 19.370474724023104,
       "market_value": 1020.824032734517
     },
     {
       "book": "benchmark",
       "stock_id": "6643",
+      "name": "M31",
       "shares": 3.0837077226806486,
       "market_value": 1029.9583793753366
     },
     {
       "book": "benchmark",
       "stock_id": "6651",
+      "name": "全宇昕",
       "shares": 7.824152535585803,
       "market_value": 985.8432194838111
     },
     {
       "book": "benchmark",
       "stock_id": "6658",
+      "name": "聯策",
       "shares": 7.615110292268626,
       "market_value": 1043.2701100408017
     },
     {
       "book": "benchmark",
       "stock_id": "6664",
+      "name": "群翊",
       "shares": 3.836844031873807,
       "market_value": 1041.7031546537385
     },
     {
       "book": "benchmark",
       "stock_id": "6667",
+      "name": "信紘科",
       "shares": 4.1479394939176295,
       "market_value": 1082.6122079125014
     },
     {
       "book": "benchmark",
       "stock_id": "6668",
+      "name": "中揚光",
       "shares": 26.744757873775356,
       "market_value": 1057.7551535031844
     },
     {
       "book": "benchmark",
       "stock_id": "6669",
+      "name": "緯穎",
       "shares": 0.5766355192411502,
       "market_value": 1000.4626258833956
     },
     {
       "book": "benchmark",
       "stock_id": "6670",
+      "name": "復盛應用",
       "shares": 3.7015935001379954,
       "market_value": 990.1762612869138
     },
     {
       "book": "benchmark",
       "stock_id": "6672",
+      "name": "騰輝電子-KY",
       "shares": 2.430156999481583,
       "market_value": 1030.3865677801912
     },
     {
       "book": "benchmark",
       "stock_id": "6679",
+      "name": "鈺太",
       "shares": 6.354009224759171,
       "market_value": 972.1634113881531
     },
     {
       "book": "benchmark",
       "stock_id": "6683",
+      "name": "雍智科技",
       "shares": 1.375971652809917,
       "market_value": 1053.9942860523965
     },
     {
       "book": "benchmark",
       "stock_id": "6689",
+      "name": "伊雲谷",
       "shares": 16.99453893222122,
       "market_value": 1028.169605399384
     },
     {
       "book": "benchmark",
       "stock_id": "6690",
+      "name": "安碁資訊",
       "shares": 5.089691062689744,
       "market_value": 1053.566049976777
     },
     {
       "book": "benchmark",
       "stock_id": "6691",
+      "name": "洋基工程",
       "shares": 1.854236892727119,
       "market_value": 1030.9557123562781
     },
     {
       "book": "benchmark",
       "stock_id": "6693",
+      "name": "廣閎科",
       "shares": 9.50075665035419,
       "market_value": 1002.3298266123669
     },
     {
       "book": "benchmark",
       "stock_id": "6695",
+      "name": "芯鼎",
       "shares": 22.90653193486766,
       "market_value": 990.7075061830263
     },
     {
       "book": "benchmark",
       "stock_id": "6697",
+      "name": "東捷資訊",
       "shares": 19.754048480934454,
       "market_value": 1066.7186179704606
     },
     {
       "book": "benchmark",
       "stock_id": "6706",
+      "name": "惠特",
       "shares": 10.612547322204147,
       "market_value": 1028.3558517150439
     },
     {
       "book": "benchmark",
       "stock_id": "6708",
+      "name": "天擎",
       "shares": 15.323801408132953,
       "market_value": 1054.2775836440778
     },
     {
       "book": "benchmark",
       "stock_id": "6712",
+      "name": "長聖",
       "shares": 7.335143002111689,
       "market_value": 1001.2470197882456
     },
     {
       "book": "benchmark",
       "stock_id": "6715",
+      "name": "嘉基",
       "shares": 3.463817528774965,
       "market_value": 1063.3919813339141
     },
     {
       "book": "benchmark",
       "stock_id": "6716",
+      "name": "應廣",
       "shares": 14.457673163582463,
       "market_value": 1014.9286119621719
     },
     {
       "book": "benchmark",
       "stock_id": "6719",
+      "name": "力智",
       "shares": 5.885424473670737,
       "market_value": 1000.5221605240253
     },
     {
       "book": "benchmark",
       "stock_id": "6725",
+      "name": "矽科宏晟",
       "shares": 5.466188757738027,
       "market_value": 1008.511825802666
     },
     {
       "book": "benchmark",
       "stock_id": "6727",
+      "name": "亞泰金屬",
       "shares": 3.6947386973599623,
       "market_value": 1045.6110513528693
     },
     {
       "book": "benchmark",
       "stock_id": "6732",
+      "name": "昇佳電子",
       "shares": 8.98720223682153,
       "market_value": 1006.5666505240113
     },
     {
       "book": "benchmark",
       "stock_id": "6739",
+      "name": "竹陞科技",
       "shares": 1.5160781888863069,
       "market_value": 1043.0617939537792
     },
     {
       "book": "benchmark",
       "stock_id": "6741",
+      "name": "91APP*-KY",
       "shares": 24.939486207179748,
       "market_value": 977.627878348764
     },
     {
       "book": "benchmark",
       "stock_id": "6742",
+      "name": "澤米",
       "shares": 23.03878674051707,
       "market_value": 1065.5438867489145
     },
     {
       "book": "benchmark",
       "stock_id": "6743",
+      "name": "安普新",
       "shares": 31.922542345190074,
       "market_value": 960.8685367677048
     },
     {
       "book": "benchmark",
       "stock_id": "6753",
+      "name": "龍德造船",
       "shares": 9.50075665035419,
       "market_value": 988.0786916368356
     },
     {
       "book": "benchmark",
       "stock_id": "6756",
+      "name": "威鋒電子",
       "shares": 11.506107074983184,
       "market_value": 1018.2904761360118
     },
     {
       "book": "benchmark",
       "stock_id": "6757",
+      "name": "台灣虎航",
       "shares": 19.11071712082126,
       "market_value": 1012.8680074035268
     },
     {
       "book": "benchmark",
       "stock_id": "6761",
+      "name": "穩得",
       "shares": 9.685237362011552,
       "market_value": 1036.3203977352362
     },
     {
       "book": "benchmark",
       "stock_id": "6763",
+      "name": "綠界科技*",
       "shares": 31.41982514290362,
       "market_value": 970.8725849300097
     },
     {
       "book": "benchmark",
       "stock_id": "6768",
+      "name": "志強-KY",
       "shares": 17.813918719414104,
       "market_value": 1002.9236103120727
     },
     {
       "book": "benchmark",
       "stock_id": "6770",
+      "name": "力積電",
       "shares": 18.857834017247992,
       "market_value": 1012.6657011136027
     },
     {
       "book": "benchmark",
       "stock_id": "6781",
+      "name": "AES-KY",
       "shares": 1.5023786871795028,
       "market_value": 1038.1436728410365
     },
     {
       "book": "benchmark",
       "stock_id": "6782",
+      "name": "視陽",
       "shares": 3.238894312620746,
       "market_value": 1004.0572369124312
     },
     {
       "book": "benchmark",
       "stock_id": "6788",
+      "name": "華景電",
       "shares": 3.7858802591544207,
       "market_value": 1014.6159094533848
     },
     {
       "book": "benchmark",
       "stock_id": "6789",
+      "name": "采鈺",
       "shares": 2.9778490993647457,
       "market_value": 1015.4465428833782
     },
     {
       "book": "benchmark",
       "stock_id": "6799",
+      "name": "來頡",
       "shares": 16.70987329210332,
       "market_value": 989.2245116411382
     },
     {
       "book": "benchmark",
       "stock_id": "6803",
+      "name": "崑鼎",
       "shares": 3.9352246480756996,
       "market_value": 958.2272018064328
     },
     {
       "book": "benchmark",
       "stock_id": "6805",
+      "name": "富世達",
       "shares": 0.5799880513297615,
       "market_value": 1032.3787313669754
     },
     {
       "book": "benchmark",
       "stock_id": "6811",
+      "name": "宏碁資訊",
       "shares": 4.534452037669045,
       "market_value": 1022.5189344943695
     },
     {
       "book": "benchmark",
       "stock_id": "6829",
+      "name": "千附精密",
       "shares": 6.584682826978152,
       "market_value": 1004.1641311141681
     },
     {
       "book": "benchmark",
       "stock_id": "6830",
+      "name": "汎銓",
       "shares": 2.8666076100206603,
       "market_value": 1031.9787396074378
     },
     {
       "book": "benchmark",
       "stock_id": "6831",
+      "name": "邁科",
       "shares": 3.7858802591544207,
       "market_value": 1008.9370890646532
     },
     {
       "book": "benchmark",
       "stock_id": "6834",
+      "name": "天二科技",
       "shares": 11.961384053184247,
       "market_value": 1052.6017966802137
     },
     {
       "book": "benchmark",
       "stock_id": "6841",
+      "name": "長佳智能",
       "shares": 20.848056010424216,
       "market_value": 982.9858727031107
     },
     {
       "book": "benchmark",
       "stock_id": "6854",
+      "name": "錼創科技-KY創",
       "shares": 18.13780815067618,
       "market_value": 1064.689352282741
     },
     {
       "book": "benchmark",
       "stock_id": "6861",
+      "name": "睿生光電",
       "shares": 6.856216139430859,
       "market_value": 1052.429177402637
     },
     {
       "book": "benchmark",
       "stock_id": "6862",
+      "name": "三集瑞-KY",
       "shares": 8.313162069059915,
       "market_value": 960.1702189764202
     },
     {
       "book": "benchmark",
       "stock_id": "6863",
+      "name": "永道-KY",
       "shares": 11.640367372354397,
       "market_value": 1008.0557966840997
     },
     {
       "book": "benchmark",
       "stock_id": "6869",
+      "name": "雲豹能源",
       "shares": 17.813918719414104,
       "market_value": 974.4213675428929
     },
     {
       "book": "benchmark",
       "stock_id": "6870",
+      "name": "騰雲",
       "shares": 2.050523018062055,
       "market_value": 1035.5141241213378
     },
     {
       "book": "benchmark",
       "stock_id": "6873",
+      "name": "泓德能源",
       "shares": 25.127945317785617,
       "market_value": 988.7846099126623
     },
     {
       "book": "benchmark",
       "stock_id": "6877",
+      "name": "鏵友益",
       "shares": 9.877024240467227,
       "market_value": 979.8007745120631
     },
     {
       "book": "benchmark",
       "stock_id": "6885",
+      "name": "全福生技",
       "shares": 40.55200946413926,
       "market_value": 1013.8002366034815
     },
     {
       "book": "benchmark",
       "stock_id": "6890",
+      "name": "來億-KY",
       "shares": 6.976080057952377,
       "market_value": 990.6033682292375
     },
     {
       "book": "benchmark",
       "stock_id": "6894",
+      "name": "衛司特",
       "shares": 3.375903378298443,
       "market_value": 990.827641530593
     },
     {
       "book": "benchmark",
       "stock_id": "6901",
+      "name": "鑽石投資",
       "shares": 82.10530696361143,
       "market_value": 985.263683563337
     },
     {
       "book": "benchmark",
       "stock_id": "6902",
+      "name": "GOGOLOOK",
       "shares": 8.63705150032199,
       "market_value": 1079.6314375402487
     },
     {
       "book": "benchmark",
       "stock_id": "6903",
+      "name": "巨漢",
       "shares": 4.327893484976962,
       "market_value": 1012.7270754846091
     },
     {
       "book": "benchmark",
       "stock_id": "6907",
+      "name": "雅特力-KY",
       "shares": 10.348334362000879,
       "market_value": 1045.1817705620888
     },
     {
       "book": "benchmark",
       "stock_id": "6909",
+      "name": "創控",
       "shares": 26.85274313090594,
       "market_value": 1009.663100748029
     },
     {
       "book": "benchmark",
       "stock_id": "6913",
+      "name": "鴻呈",
       "shares": 8.14350570030359,
       "market_value": 1022.0099653881006
     },
     {
       "book": "benchmark",
       "stock_id": "6919",
+      "name": "康霈*",
       "shares": 16.48891650061471,
       "market_value": 1047.046197789034
     },
     {
       "book": "benchmark",
       "stock_id": "6922",
+      "name": "宸曜",
       "shares": 5.466188757738027,
       "market_value": 1011.244920181535
     },
     {
       "book": "benchmark",
       "stock_id": "6925",
+      "name": "意藍",
       "shares": 8.75069691479991,
       "market_value": 1028.2068874889894
     },
     {
       "book": "benchmark",
       "stock_id": "6933",
+      "name": "AMAX-KY",
       "shares": 3.8740949448046202,
       "market_value": 1042.1315401524428
     },
     {
       "book": "benchmark",
       "stock_id": "6937",
+      "name": "天虹",
       "shares": 5.406934679063359,
       "market_value": 1021.9106543429749
     },
     {
       "book": "benchmark",
       "stock_id": "6944",
+      "name": "兆聯實業",
       "shares": 1.830421006031541,
       "market_value": 1012.2228163354421
     },
     {
       "book": "benchmark",
       "stock_id": "6953",
+      "name": "家碩",
       "shares": 5.089691062689744,
       "market_value": 972.1309929737412
     },
     {
       "book": "benchmark",
       "stock_id": "6957",
+      "name": "裕慶-KY",
       "shares": 2.4723158569694914,
       "market_value": 1068.0404502108204
     },
     {
       "book": "benchmark",
       "stock_id": "6962",
+      "name": "奕力-KY",
       "shares": 36.879093398288546,
       "market_value": 993.8915952203917
     },
     {
       "book": "benchmark",
       "stock_id": "6994",
+      "name": "富威電力",
       "shares": 64.35996440562515,
       "market_value": 1013.6694393885961
     },
     {
       "book": "benchmark",
       "stock_id": "7402",
+      "name": "邑錡",
       "shares": 15.25350802770923,
       "market_value": 1017.4089388981934
     },
     {
       "book": "benchmark",
       "stock_id": "7547",
+      "name": "碩網",
       "shares": 22.646525892511193,
       "market_value": 1010.035020250143
     },
     {
       "book": "benchmark",
       "stock_id": "7556",
+      "name": "意德士",
       "shares": 4.463442721642908,
       "market_value": 1026.591825977869
     },
     {
       "book": "benchmark",
       "stock_id": "7610",
+      "name": "聯友金屬-創",
       "shares": 1.2469743103589872,
       "market_value": 1025.0128831150876
     },
     {
       "book": "benchmark",
       "stock_id": "7704",
+      "name": "明遠精密",
       "shares": 18.204004784228893,
       "market_value": 1057.6526501865917
     },
     {
       "book": "benchmark",
       "stock_id": "7711",
+      "name": "永擎",
       "shares": 2.4939486207179744,
       "market_value": 1026.2598574254464
     },
     {
       "book": "benchmark",
       "stock_id": "7712",
+      "name": "博盛半導體",
       "shares": 8.63705150032199,
       "market_value": 1010.5350255376728
     },
     {
       "book": "benchmark",
       "stock_id": "7714",
+      "name": "創泓科技",
       "shares": 7.528901496507093,
       "market_value": 1020.1661527767111
     },
     {
       "book": "benchmark",
       "stock_id": "7717",
+      "name": "萊德光電-KY",
       "shares": 1.6681930573364379,
       "market_value": 1019.2659580325635
     },
     {
       "book": "benchmark",
       "stock_id": "7722",
+      "name": "LINEPAY",
       "shares": 4.281456859601673,
       "market_value": 1012.5645472957956
     },
     {
       "book": "benchmark",
       "stock_id": "7730",
+      "name": "暉盛-創",
       "shares": 7.389477394719925,
       "market_value": 1101.0321318132687
     },
     {
       "book": "benchmark",
       "stock_id": "7734",
+      "name": "印能科技",
       "shares": 0.6456824908007701,
       "market_value": 1036.320397735236
     },
     {
       "book": "benchmark",
       "stock_id": "7740",
+      "name": "熙特爾-創",
       "shares": 14.911501129058967,
       "market_value": 988.6325703628996
     },
     {
       "book": "benchmark",
       "stock_id": "7744",
+      "name": "崴寶",
       "shares": 2.4331206055785115,
       "market_value": 1031.6431367652888
     },
     {
       "book": "benchmark",
       "stock_id": "7749",
+      "name": "意騰-KY",
       "shares": 4.105265219288847,
       "market_value": 1018.105774383634
     },
     {
       "book": "benchmark",
       "stock_id": "7750",
+      "name": "新代",
       "shares": 0.8044995550703145,
       "market_value": 1037.8044260407057
     },
     {
       "book": "benchmark",
       "stock_id": "7751",
+      "name": "竑騰",
       "shares": 1.1805673944227097,
       "market_value": 1095.5665420242747
     },
     {
       "book": "benchmark",
       "stock_id": "7765",
+      "name": "中華資安",
       "shares": 3.3989078306207485,
       "market_value": 1046.8636118311906
     },
     {
       "book": "benchmark",
       "stock_id": "7769",
+      "name": "鴻勁",
       "shares": 0.3055373501645298,
       "market_value": 1026.6054965528201
     },
     {
       "book": "benchmark",
       "stock_id": "7777",
+      "name": "能率亞洲",
       "shares": 44.14068280747149,
       "market_value": 1039.5130464392853
     },
     {
       "book": "benchmark",
       "stock_id": "7780",
+      "name": "大研生醫*",
       "shares": 71.25567487765642,
       "market_value": 1008.2677723369555
     },
     {
       "book": "benchmark",
       "stock_id": "7786",
+      "name": "東方風能",
       "shares": 9.975794482871898,
       "market_value": 1032.4947289772415
     },
     {
       "book": "benchmark",
       "stock_id": "7788",
+      "name": "松川精密",
       "shares": 4.443561016869443,
       "market_value": 1037.5714974390148
     },
     {
       "book": "benchmark",
       "stock_id": "7792",
+      "name": "安葆",
       "shares": 4.534452037669045,
       "market_value": 1033.8550645885423
     },
     {
       "book": "benchmark",
       "stock_id": "7795",
+      "name": "長廣",
       "shares": 3.4758865793978737,
       "market_value": 1016.6968244738781
     },
     {
       "book": "benchmark",
       "stock_id": "7799",
+      "name": "禾榮科",
       "shares": 2.3611347888454195,
       "market_value": 1012.9268244146849
     },
     {
       "book": "benchmark",
       "stock_id": "7805",
+      "name": "威聯通",
       "shares": 2.9254529275284162,
       "market_value": 1001.9676276784826
     },
     {
       "book": "benchmark",
       "stock_id": "7810",
+      "name": "捷創科技",
       "shares": 5.973529630462215,
       "market_value": 1015.5000371785766
     },
     {
       "book": "benchmark",
       "stock_id": "7822",
+      "name": "倍利科",
       "shares": 1.854236892727119,
       "market_value": 1004.9963958580985
     },
     {
       "book": "benchmark",
       "stock_id": "7828",
+      "name": "創新服務",
       "shares": 0.7703316202989883,
       "market_value": 1032.2443712006443
     },
     {
       "book": "benchmark",
       "stock_id": "8016",
+      "name": "矽創",
       "shares": 4.105265219288847,
       "market_value": 1011.9478765547008
     },
     {
       "book": "benchmark",
       "stock_id": "8021",
+      "name": "尖點",
       "shares": 3.5564329707208193,
       "market_value": 1006.4705307139918
     },
     {
       "book": "benchmark",
       "stock_id": "8027",
+      "name": "鈦昇",
       "shares": 8.98720223682153,
       "market_value": 1038.0218583528867
     },
     {
       "book": "benchmark",
       "stock_id": "8028",
+      "name": "昇陽半導體",
       "shares": 6.176962528094054,
       "market_value": 1025.375779663613
     },
     {
       "book": "benchmark",
       "stock_id": "8033",
+      "name": "雷虎",
       "shares": 8.383020573841932,
       "market_value": 985.004917426427
     },
     {
       "book": "benchmark",
       "stock_id": "8039",
+      "name": "台虹",
       "shares": 6.477788625241492,
       "market_value": 1039.6850743512593
     },
     {
       "book": "benchmark",
       "stock_id": "8040",
+      "name": "九暘",
       "shares": 15.562862278225165,
       "market_value": 1019.3674792237483
     },
     {
       "book": "benchmark",
       "stock_id": "8042",
+      "name": "金山電",
       "shares": 12.469743103589874,
       "market_value": 1059.9281638051393
     },
     {
       "book": "benchmark",
       "stock_id": "8043",
+      "name": "蜜望實",
       "shares": 13.572509500505983,
       "market_value": 1055.9412805593774
     },
     {
       "book": "benchmark",
       "stock_id": "8044",
+      "name": "網家",
       "shares": 51.688056358655295,
       "market_value": 1018.2547497003668
     },
     {
       "book": "benchmark",
       "stock_id": "8046",
+      "name": "南電",
       "shares": 1.307443575736815,
       "market_value": 976.6603510754009
     },
     {
       "book": "benchmark",
       "stock_id": "8050",
+      "name": "廣積",
       "shares": 20.112489495492206,
       "market_value": 1001.6019615309001
     },
     {
       "book": "benchmark",
       "stock_id": "8054",
+      "name": "安國",
       "shares": 17.44019991226177,
       "market_value": 1023.7397481555826
     },
     {
       "book": "benchmark",
       "stock_id": "8064",
+      "name": "東捷",
       "shares": 13.212972824995893,
       "market_value": 1043.8248531746756
     },
     {
       "book": "benchmark",
       "stock_id": "8069",
+      "name": "元太",
       "shares": 7.824152535585803,
       "market_value": 1005.4036008227757
     },
     {
       "book": "benchmark",
       "stock_id": "8070",
+      "name": "長華*",
       "shares": 22.62084995020108,
       "market_value": 1002.103635535569
     },
     {
       "book": "benchmark",
       "stock_id": "8074",
+      "name": "鉅橡",
       "shares": 28.461611127009295,
       "market_value": 1088.6566256081055
     },
     {
       "book": "benchmark",
       "stock_id": "8076",
+      "name": "伍豐",
       "shares": 58.167899153147665,
       "market_value": 983.037473498903
     },
     {
       "book": "benchmark",
       "stock_id": "8081",
+      "name": "致新",
       "shares": 4.414068355253052,
       "market_value": 984.3372432214306
     },
     {
       "book": "benchmark",
       "stock_id": "8083",
+      "name": "瑞穎",
       "shares": 6.477788625241492,
       "market_value": 994.3405539745689
     },
     {
       "book": "benchmark",
       "stock_id": "8086",
+      "name": "宏捷科",
       "shares": 11.323262946255596,
       "market_value": 1032.6815461426543
     },
     {
       "book": "benchmark",
       "stock_id": "8088",
+      "name": "品安",
       "shares": 32.179982202812575,
       "market_value": 1013.6694393885961
     },
     {
       "book": "benchmark",
       "stock_id": "8089",
+      "name": "康全電訊",
       "shares": 35.62783743882821,
       "market_value": 1036.7700830608424
     },
     {
       "book": "benchmark",
       "stock_id": "8091",
+      "name": "翔名",
       "shares": 6.120119314645336,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "8096",
+      "name": "擎亞",
       "shares": 16.766041147683865,
       "market_value": 1034.4647516035686
     },
     {
       "book": "benchmark",
       "stock_id": "8099",
+      "name": "大世科",
       "shares": 6.196145641535341,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "8103",
+      "name": "瀚荃",
       "shares": 13.09159433385256,
       "market_value": 1010.6710426210424
     },
     {
       "book": "benchmark",
       "stock_id": "8105",
+      "name": "凌巨",
       "shares": 87.50697207617988,
       "market_value": 1001.9548135816292
     },
     {
       "book": "benchmark",
       "stock_id": "8109",
+      "name": "博大",
       "shares": 8.526320070830682,
       "market_value": 1014.6320884288511
     },
     {
       "book": "benchmark",
       "stock_id": "8110",
+      "name": "華東",
       "shares": 30.88481336998243,
       "market_value": 1025.3758274466593
     },
     {
       "book": "benchmark",
       "stock_id": "8111",
+      "name": "立碁",
       "shares": 16.93683229955237,
       "market_value": 1038.2278070407829
     },
     {
       "book": "benchmark",
       "stock_id": "8112",
+      "name": "至上",
       "shares": 12.563972658892808,
       "market_value": 992.5538400525319
     },
     {
       "book": "benchmark",
       "stock_id": "8114",
+      "name": "振樺電",
       "shares": 6.786254750252992,
       "market_value": 980.6138114115573
     },
     {
       "book": "benchmark",
       "stock_id": "8131",
+      "name": "福懋科",
       "shares": 19.991571498646746,
       "market_value": 1013.5726902337486
     },
     {
       "book": "benchmark",
       "stock_id": "8147",
+      "name": "正淩",
       "shares": 11.272084161437173,
       "market_value": 1023.5052762581662
     },
     {
       "book": "benchmark",
       "stock_id": "8150",
+      "name": "南茂",
       "shares": 13.932674155681054,
       "market_value": 1025.444796598552
     },
     {
       "book": "benchmark",
       "stock_id": "8155",
+      "name": "博智",
       "shares": 4.513934155145655,
       "market_value": 1031.4339544507823
     },
     {
       "book": "benchmark",
       "stock_id": "8162",
+      "name": "微矽電子-創",
       "shares": 20.80457627559036,
       "market_value": 1018.3840245627802
     },
     {
       "book": "benchmark",
       "stock_id": "8163",
+      "name": "達方",
       "shares": 43.8496460785578,
       "market_value": 1006.3494109575264
     },
     {
       "book": "benchmark",
       "stock_id": "8182",
+      "name": "加高",
       "shares": 36.47456798439657,
       "market_value": 1063.2336428312167
     },
     {
       "book": "benchmark",
       "stock_id": "8210",
+      "name": "勤誠",
       "shares": 2.0568648418292574,
       "market_value": 1011.9775021799946
     },
     {
       "book": "benchmark",
       "stock_id": "8213",
+      "name": "志超",
       "shares": 26.961606710464586,
       "market_value": 1071.7238667409674
     },
     {
       "book": "benchmark",
       "stock_id": "8215",
+      "name": "明基材",
       "shares": 48.662412111570234,
       "market_value": 1019.4775708638705
     },
     {
       "book": "benchmark",
       "stock_id": "8227",
+      "name": "巨有科技",
       "shares": 5.012962051694421,
       "market_value": 1060.2414739333701
     },
     {
       "book": "benchmark",
       "stock_id": "8234",
+      "name": "新漢",
       "shares": 21.78121102412522,
       "market_value": 1035.696567579409
     },
     {
       "book": "benchmark",
       "stock_id": "8240",
+      "name": "華宏",
       "shares": 26.25209074439973,
       "market_value": 1029.0819772092252
     },
     {
       "book": "benchmark",
       "stock_id": "8255",
+      "name": "朋程",
       "shares": 9.732482422314046,
       "market_value": 1017.0444131318178
     },
     {
       "book": "benchmark",
       "stock_id": "8261",
+      "name": "富鼎",
       "shares": 9.592110079684518,
       "market_value": 1035.947888605928
     },
     {
       "book": "benchmark",
       "stock_id": "8271",
+      "name": "宇瞻",
       "shares": 6.628434872340131,
       "market_value": 997.5794482871897
     },
     {
       "book": "benchmark",
       "stock_id": "8272",
+      "name": "全景軟體",
       "shares": 12.643592255951827,
       "market_value": 1038.0389049210542
     },
     {
       "book": "benchmark",
       "stock_id": "8289",
+      "name": "泰藝",
       "shares": 25.223248230872343,
       "market_value": 1036.675463801231
     },
     {
       "book": "benchmark",
       "stock_id": "8299",
+      "name": "群聯",
       "shares": 0.599146815788102,
       "market_value": 1039.519725392357
     },
     {
       "book": "benchmark",
       "stock_id": "8341",
+      "name": "日友",
       "shares": 13.703013825122394,
       "market_value": 993.4685023213735
     },
     {
       "book": "benchmark",
       "stock_id": "8358",
+      "name": "金居",
       "shares": 3.6144182908956157,
       "market_value": 1037.3380494870416
     },
     {
       "book": "benchmark",
       "stock_id": "8374",
+      "name": "羅昇",
       "shares": 18.681262542731186,
       "market_value": 1059.2276004255305
     },
     {
       "book": "benchmark",
       "stock_id": "8383",
+      "name": "千附",
       "shares": 17.229350984409095,
       "market_value": 1006.1941237793944
     },
     {
       "book": "benchmark",
       "stock_id": "8390",
+      "name": "金益鼎",
       "shares": 14.457673163582463,
       "market_value": 1007.6997753803806
     },
     {
       "book": "benchmark",
       "stock_id": "8415",
+      "name": "大國鋼",
       "shares": 23.226529233218958,
       "market_value": 999.9020657696407
     },
     {
       "book": "benchmark",
       "stock_id": "8422",
+      "name": "可寧衛*",
       "shares": 46.18423290135662,
       "market_value": 990.651830969873
     },
     {
       "book": "benchmark",
       "stock_id": "8431",
+      "name": "匯鑽科",
       "shares": 26.637634925615146,
       "market_value": 1030.8764919442087
     },
     {
       "book": "benchmark",
       "stock_id": "8432",
+      "name": "東生華",
       "shares": 15.347376127495227,
       "market_value": 1003.7184221564254
     },
     {
       "book": "benchmark",
       "stock_id": "8436",
+      "name": "大江",
       "shares": 11.084216092079886,
       "market_value": 990.9289355451134
     },
     {
       "book": "benchmark",
       "stock_id": "8438",
+      "name": "昶昕",
       "shares": 20.01162444979951,
       "market_value": 1004.5835626475931
     },
     {
       "book": "benchmark",
       "stock_id": "8454",
+      "name": "富邦媒",
       "shares": 4.914184474321132,
       "market_value": 1027.0645551331168
     },
     {
       "book": "benchmark",
       "stock_id": "8462",
+      "name": "柏文",
       "shares": 6.520127112988169,
       "market_value": 1004.099575400178
     },
     {
       "book": "benchmark",
       "stock_id": "8464",
+      "name": "億豐",
       "shares": 2.786534771751927,
       "market_value": 998.9727156730657
     },
     {
       "book": "benchmark",
       "stock_id": "8473",
+      "name": "山林水",
       "shares": 32.815113842275075,
       "market_value": 989.375669826621
     },
     {
       "book": "benchmark",
       "stock_id": "8478",
+      "name": "東哥遊艇",
       "shares": 10.046116995255526,
       "market_value": 1019.6808750184358
     },
     {
       "book": "benchmark",
       "stock_id": "8926",
+      "name": "台汽電",
       "shares": 22.168432184159773,
       "market_value": 987.6036368911464
     },
     {
       "book": "benchmark",
       "stock_id": "8932",
+      "name": "智通*",
       "shares": 20.153120167417978,
       "market_value": 1070.1306501386737
     },
     {
       "book": "benchmark",
       "stock_id": "8936",
+      "name": "國統",
       "shares": 29.470590642710263,
       "market_value": 1002.0000818521489
     },
     {
       "book": "benchmark",
       "stock_id": "8996",
+      "name": "高力",
       "shares": 1.0179382125379488,
       "market_value": 1028.1175946633282
     },
     {
       "book": "benchmark",
       "stock_id": "9802",
+      "name": "鈺齊-KY",
       "shares": 18.751493119942403,
       "market_value": 1021.9563750368609
     },
     {
       "book": "benchmark",
       "stock_id": "9904",
+      "name": "寶成",
       "shares": 39.35224588857985,
       "market_value": 987.7413868150447
     },
     {
       "book": "benchmark",
       "stock_id": "9907",
+      "name": "統一實",
       "shares": 74.16947676088436,
       "market_value": 982.7455670817178
     },
     {
       "book": "benchmark",
       "stock_id": "9910",
+      "name": "豐泰",
       "shares": 18.039411610310463,
       "market_value": 986.7558288469611
     },
     {
       "book": "benchmark",
       "stock_id": "9911",
+      "name": "櫻花",
       "shares": 12.888623108794725,
       "market_value": 979.5353562683991
     },
     {
       "book": "benchmark",
       "stock_id": "9914",
+      "name": "美利達",
       "shares": 17.40976372722139,
       "market_value": 990.6155826440882
     },
     {
       "book": "benchmark",
       "stock_id": "9917",
+      "name": "中保科",
       "shares": 9.50075665035419,
       "market_value": 997.5794482871898
     },
     {
       "book": "benchmark",
       "stock_id": "9921",
+      "name": "巨大",
       "shares": 12.708018449518342,
       "market_value": 984.8714298376715
     },
     {
       "book": "benchmark",
       "stock_id": "9925",
+      "name": "新保",
       "shares": 25.096338321690308,
       "market_value": 990.0505659376693
     },
     {
       "book": "benchmark",
       "stock_id": "9933",
+      "name": "中鼎",
       "shares": 17.813918719414104,
       "market_value": 1038.551447750901
     },
     {
       "book": "benchmark",
       "stock_id": "9938",
+      "name": "百和",
       "shares": 32.869174159756014,
       "market_value": 1002.5098118725584
     },
     {
       "book": "benchmark",
       "stock_id": "9939",
+      "name": "宏全",
       "shares": 8.313162069059915,
       "market_value": 1001.7360293217198
     },
     {
       "book": "benchmark",
       "stock_id": "9941",
+      "name": "裕融",
       "shares": 14.374343319217326,
       "market_value": 978.8927581051927
     },
     {
       "book": "benchmark",
       "stock_id": "9942",
+      "name": "茂順",
       "shares": 9.152105030157704,
       "market_value": 1002.1555008022686
     },
     {
       "book": "benchmark",
       "stock_id": "9945",
+      "name": "潤泰新",
       "shares": 38.22143424164252,
       "market_value": 982.2908891708529
     },
     {
       "book": "benchmark",
       "stock_id": "9958",
+      "name": "世紀鋼",
       "shares": 18.439546699144273,
       "market_value": 997.5794482871898
     }
-  ]
+  ],
+  "missing_name_count": 0
 }
