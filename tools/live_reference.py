@@ -282,12 +282,105 @@ def reference_source_gate(frames, as_of, stocks=(), *, calendar, required=None):
                 policy='REFERENCE_SOURCE_ROWS_80_PERCENT_PREVIOUS_20_MEDIAN_HELPER_STOCK_GAPS')
 
 
+def retain_inference_caches(root, completed, reference):
+    """Best-effort GC after caller verifies the seal, while holding its lock.
+
+    Only direct, real inference-data directories are eligible. Candidate locks
+    stay held through deletion; a separate GC lock serializes retention passes.
+    """
+    def warn(error):
+        print('WARNING cache_retention', str(error), flush=True)
+
+    try:
+        root = Path(root).resolve(strict=True)
+        completed = Path(completed).resolve(strict=True)
+        if completed.parent != root or json.loads((completed/'matrix_complete.json').read_text()).get('status') != 'COMPLETE':
+            raise ValueError('verified COMPLETE cache required')
+        keep = max(2, int(os.environ.get('LIVE_REFERENCE_KEEP_CACHES', '2')))
+        protected = {Path(reference['matrix_dir']).resolve()}
+        model = root/'reference_model.json'
+        if model.exists():
+            protected.add(Path(json.loads(model.read_text())['matrix_dir']).resolve())
+
+        def training(path):
+            return any(p == path or path in p.parents for p in protected)
+
+        def audit(path, size, action, reason):
+            event = dict(observed_at=datetime.now(TAIPEI).isoformat(),
+                         directory=path.name, bytes=size, action=action, reason=reason)
+            print('cache_retention', json.dumps(event, sort_keys=True), flush=True)
+            try:
+                with (root/'cache_retention.jsonl').open('a') as stream:
+                    stream.write(json.dumps(event, sort_keys=True)+'\n')
+            except OSError as error:
+                warn(error)
+
+        with (root/'.cache-retention.lock').open('a') as gc_lock:
+            fcntl.flock(gc_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            candidates = [p for p in root.glob('inference-data-*')
+                          if not p.is_symlink() and p.is_dir() and p.resolve().parent == root]
+            complete = []
+            for path in candidates:
+                marker = path/'matrix_complete.json'
+                if path != completed and not training(path) and marker.is_file():
+                    # Unreadable/malformed seals abort GC, never infer safe deletion.
+                    if json.loads(marker.read_text()).get('status') == 'COMPLETE':
+                        complete.append(path)
+            complete.sort(key=lambda p: (-(p/'matrix_complete.json').stat().st_mtime, p.name))
+            retained = {completed, *complete[:keep-1]}
+            for path in candidates:
+                try:
+                    size = sum((Path(base)/name).lstat().st_size
+                               for base, _, names in os.walk(path, followlinks=False) for name in names)
+                    if training(path) or path in retained:
+                        audit(path, size, 'kept', 'training_matrix' if training(path) else 'retained_complete')
+                        continue
+                    marker = path/'matrix_complete.json'
+                    if marker.exists() and path not in complete:
+                        audit(path, size, 'kept', 'unknown_seal')
+                        continue
+                    if not marker.exists() and time.time()-path.stat().st_mtime < 6*3600:
+                        audit(path, size, 'kept', 'recent_incomplete')
+                        continue
+                    # Do not follow a lock symlink, including one outside root.
+                    lock_path = path/'.run.lock'
+                    if lock_path.is_symlink():
+                        audit(path, size, 'kept', 'unsafe_lock')
+                        continue
+                    directory_id = (path.stat().st_dev, path.stat().st_ino)
+                    seal_before = marker.stat() if marker.exists() else None
+                    with lock_path.open('a') as lock:
+                        try:
+                            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        except BlockingIOError:
+                            audit(path, size, 'kept', 'active_lock')
+                            continue
+                        seal_after = marker.stat() if marker.exists() else None
+                        if (path.is_symlink() or (path.stat().st_dev, path.stat().st_ino) != directory_id
+                                or seal_before != seal_after):
+                            audit(path, size, 'kept', 'changed_during_scan')
+                            continue
+                        reason = 'excess_complete' if marker.exists() else 'stale_incomplete'
+                        audit(path, size, 'delete_attempt', reason)
+                        try:
+                            shutil.rmtree(path)
+                        except OSError as error:
+                            audit(path, size, 'delete_failed', reason)
+                            warn(error)
+                        else:
+                            audit(path, size, 'deleted', reason)
+                except Exception as error:
+                    warn(error)
+    except Exception as error:
+        warn(error)
+
+
 def current_matrix(root, reference):
     """Build/reuse a content-addressed feature cache after DataFetch changes.
 
     Reuses the training adapter, cohort and admitted TEJ contract; never fits a
     new model. Expensive complete CPU replay is explicit in the run log. Partial
-    data caches cannot be consumed, and previous versions stay immutable.
+    data caches cannot be consumed. Verified caches use bounded retention.
     """
     import hashlib
     from tools.step3 import sha256
@@ -330,16 +423,18 @@ def current_matrix(root, reference):
                 if stage=='snapshot':verify_refresh_identity('snapshot')
             # Only discover COMPLETE caches; never inspect partial contents.
             candidates=[p for p in Path(root).glob('inference-data-*') if p!=out and (p/'matrix_complete.json').is_file()]
-            candidates.sort(key=lambda p:(p/'matrix_complete.json').stat().st_mtime,reverse=True)
+            candidates.sort(key=lambda p:(-(p/'matrix_complete.json').stat().st_mtime,p.name))
             previous=candidates[0] if candidates else training
             print('incremental baseline candidate',str(previous),flush=True)
             tick=time.monotonic();train.replay(out,4,previous=previous)
             print('stage replay_with_plan seconds',round(time.monotonic()-tick,3),flush=True)
             tick=time.monotonic();train.matrix(out)
+            train.matrix(out)  # Verify the newly written seal before any GC.
             print('stage matrix seconds',round(time.monotonic()-tick,3),flush=True)
         else:
             train.matrix(out)  # Reverify every sealed payload before consumption.
         verify_refresh_identity('refresh')
+        retain_inference_caches(root, out, reference)
     elapsed=time.monotonic()-started
     print('stage current_matrix seconds',round(elapsed,3),'OVER_15_MIN' if elapsed>900 else 'WITHIN_15_MIN',flush=True)
     return out

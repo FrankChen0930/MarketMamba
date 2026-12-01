@@ -2,6 +2,10 @@
 
 [工程報告](../../reports/frontend_v2_20261201.md)與[公開schema v2契約](../../docs/operations/live-reference-data-contract.md)描述 `builder_frontend_v2` 的相容展示欄位：名稱來源優先 repo 公開 mapping，再唯讀正式 stock_info；名稱非 PIT／universe 證據，不改排序、tradable、模型或來源 gate。publisher 可補舊私人結果的公開投影，但不改私人歷史；missing_name_count 僅為檔內缺名列數。最近換股事件日期只供日曆身份相符時估算，不是排程或 execution authority。
 
+### Inference cache retention 候選（2026-12-01）
+
+[操作文件](../../docs/operations/live-reference-nightly.md)、[實作](../../tools/live_reference.py)與[合成測試](../../tests/test_live_reference_cache_retention.py)界定 `builder_cache_retention` 的 branch-local 清理政策。只有新 matrix seal 經既有 verifier 與 refresh identity gate 通過後才可回收同 root 直接 inference caches；預設新＋前一 COMPLETE，最少 2，訓練矩陣／活躍鎖／近期 partial／root 外目錄保護。retention warning 不降級 matrix integrity gate；JSONL 只記工程清理事件，不是模型、PIT、execution 或 deployment authority。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；未 repin machine authority map，未清理 operational cache 或修改 scheduler／runtime observation。
+
 102 項 Python／21 組前端離線檢查、build、lint新增診斷0及主 checkout `/home/frank/projects/MarketMamba/.artifacts/frontend-v2-20261201/publish-smoke/manifest.json` 綁的27檔公開投影僅屬工程證據；未發布、未驗證瀏覽器視覺、不代表Human acceptance或production更新。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不repin machine authority-map，不刷新runtime observation，不 supersede 模型／資料／歷史研究authority。
 
 ## DataFetch 部分日候選的證據邊界 — 2026-12-01
