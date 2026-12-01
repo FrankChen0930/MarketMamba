@@ -167,3 +167,9 @@ and `runStatusSummary.test.mjs`; four Node test files pass 28/28 via
 `node --test --test-isolation=none`. This is presentation-only engineering evidence.
 Backend schemas, source counts, publication decisions and runtime authority are unchanged.
 See [adoption state](../00_Project_Map/Current_State.md#run-status-count-patch-adoption--2026-11-13).
+
+## Branch-local stock window candidate — 2026-12-02
+
+[Frontend v3 report](../../reports/frontend_v3_20261202.md) and [schema contract](../../docs/operations/live-reference-data-contract.md) define `builder_frontend_v3b` as UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED. FinMind backward-adjusted prices_raw supplies original Close only on its global latest session; historical signal rows remain null. Holding cost uses the recorded BUY lot, return uses ledger market value / cost, and cost_basis_note discloses corporate-action vintage limitations. Shares, NAV, ranking and source admission remain unchanged.
+
+Stock snapshots contain only public fundamentals/chips, market identity and rank history; no OHLCV. All modal charts use Render Yahoo prices with one nonblocking page health request, a 30–60 second wake message and manual retry. Trade annotations align by date. Daily history is publication-key cached; remote chart failure never invalidates reference admission. 1017 snapshots now total 1,589,886 bytes; current Close coverage is 1683/1683. Build, offline checks and 124 Python tests pass; lint adds no diagnostics. Real browser/mobile/theme and live Render cold-start acceptance remain unverified. No backend, scheduler, production, external runtime observation, commit, push, merge or deployment change. Engineering completion is not Human acceptance.

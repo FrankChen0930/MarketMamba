@@ -375,7 +375,7 @@ def test_formal_schema_template_read_only(modules, tmp_path, monkeypatch, kind):
 
 
 @pytest.mark.parametrize('kind', KINDS)
-@pytest.mark.parametrize('bad', ['fraction', 'overflow', 'intraday', 'missing'])
+@pytest.mark.parametrize('bad', ['fraction', 'overflow', 'intraday'])
 def test_lossy_day_skipped_unchanged_file(modules, tmp_path, monkeypatch, caplog, kind, bad):
     f, _ = modules
     col = 'date' if kind == 'foreign_shareholding_raw' else 'Date'
@@ -446,3 +446,30 @@ def test_float_narrowing_skips_day(modules, tmp_path, monkeypatch, caplog):
         assert call(f, monkeypatch, 'per_raw', today, fetch_frame) == (0, [])
     assert before == path.read_bytes()
     assert any('lossy conversion' in r.message for r in caplog.records)
+
+
+@pytest.mark.parametrize('kind', KINDS)
+def test_absent_nullable_column_is_null_filled(modules, tmp_path, monkeypatch, caplog, kind):
+    """2026-12-01 hotfix: a legacy nullable column absent from the source is
+    stored as null (historical _append_to_parquet behaviour), never 0, and the
+    file schema is unchanged."""
+    f, _ = modules
+    col = 'date' if kind == 'foreign_shareholding_raw' else 'Date'
+    df, today = history(date_col=col)
+    df = df[~((df[col] == pd.Timestamp(today)) & (df.stock_id.astype(int) >= 8))]
+    df[col] = df[col].dt.strftime('%Y-%m-%d')
+    df['Foreign_Buy'] = 1
+    path = tmp_path / f'{kind}.parquet'
+    df.to_parquet(path, index=False)
+    schema_before = pq.read_schema(path)
+    def fetch(day):
+        return fetch_frame(day, col=col).drop(columns='Foreign_Buy', errors='ignore')
+    with caplog.at_level(logging.INFO):
+        n, days = call(f, monkeypatch, kind, today, fetch)
+    assert days == [today] and n > 0
+    out = pd.read_parquet(path)
+    assert pq.read_schema(path).equals(schema_before, check_metadata=False)
+    day_rows = out[out[col] == today]
+    assert day_rows['Foreign_Buy'].isna().all()
+    assert (out[out[col] != today]['Foreign_Buy'] == 1).all()
+    assert any('stored as null' in r.message for r in caplog.records)

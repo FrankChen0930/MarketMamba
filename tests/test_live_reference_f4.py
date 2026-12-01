@@ -32,11 +32,11 @@ def test_columns_size_roundtrip_and_top30(tmp_path):
     value=json.loads(daily.read_text())
     assert daily.stat().st_size <= 150_000
     assert value['schema_version']==2
-    assert set(value['rows'])=={'stock_id','name','rank','percentile','tradable','data_gaps'}
+    assert set(value['rows'])=={'stock_id','name','rank','percentile','tradable','data_gaps','close'}
     recovered=[dict(zip(value['rows'], row)) for row in zip(*value['rows'].values())]
     assert len(recovered)==2000
     for row, old in zip(recovered,original['rows']):
-        assert row=={k: round(old[k],4) if k=='percentile' else old[k] for k in value['rows']}
+        assert row=={k: round(old[k],4) if k=='percentile' else old.get(k) for k in value['rows']}
     latest=json.loads((out/'data/reference/latest.json').read_text())
     assert latest['top30']==[dict(stock_id=f'{i:04}',name='台灣測試',rank=i+1) for i in range(0,60,2)]
     assert 'secret' not in daily.read_text()

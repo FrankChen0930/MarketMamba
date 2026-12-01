@@ -1,0 +1,23 @@
+.stock-dialog { width: min(920px, 94vw); max-width: 94vw; max-height: 92dvh; padding: 0; border: 1px solid var(--border-bright); border-radius: 16px; background: var(--bg-panel); color: var(--text-primary); overflow-y: auto; box-shadow: 0 24px 90px #0008; }
+.stock-dialog::backdrop { background: #071323b3; backdrop-filter: blur(4px); }
+.stock-modal-header { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 2; padding: 18px 24px; background: var(--bg-panel); border-bottom: 1px solid var(--border); }
+.stock-modal-header h2 { margin: 4px 0 0; font-size: 22px; }
+.stock-close { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; color: var(--text-primary); background: var(--bg-hover); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+.stock-modal-body { padding: 20px 24px; }
+.stock-modal-body section { margin: 24px 0; }
+.stock-modal-body h3 { margin-bottom: 12px; }
+.stock-quote { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stock-quote strong { font-size: 24px; }
+.stock-quote small { width: 100%; color: var(--text-secondary); }
+.stock-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.stock-links a { display: inline-flex; align-items: center; gap: 4px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 7px; color: var(--accent-blue); }
+.stock-chart-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; font-size: 12px; }
+.stock-chart-controls button { min-height: 40px; padding: 6px 12px; background: var(--bg-hover); color: var(--text-primary); border: 1px solid var(--border); cursor: pointer; }
+.stock-chart-controls button[aria-pressed=true] { color: var(--accent-blue); border-color: var(--accent-blue); }
+.stock-rank-chart { width: 100%; height: 210px; }
+.stock-dialog :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 3px; }
+.stock-dialog li { margin: 6px 0; }
+.stock-code { display: inline-flex; align-items: center; gap: 8px; }
+.stock-open { font: inherit; color: var(--accent-blue); background: none; border: 0; cursor: pointer; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
+.stock-external { display: inline-flex; padding: 8px; color: var(--text-secondary); }
+@media (max-width: 420px) { .stock-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: 0; } .stock-modal-header, .stock-modal-body { padding: 14px; } .stock-modal-header h2 { font-size: 19px; } .stock-links a { padding: 9px; } }
