@@ -15450,6 +15450,21 @@
       "reason": "REBALANCE",
       "signal_date": "2026-11-27",
       "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-03",
+      "stock_id": "4906",
+      "name": "正文",
+      "side": "SELL",
+      "shares": 32.388943928506265,
+      "price": 32.71725,
+      "notional": 1059.6771757449217,
+      "commission": 1.5100399754365135,
+      "tax": 3.179031527234765,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
     }
   ],
   "missing_name_count": 0
