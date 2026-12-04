@@ -15465,6 +15465,21 @@
       "reason": "T6_LAST_CLOSE",
       "signal_date": null,
       "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-04",
+      "stock_id": "2520",
+      "name": "冠德",
+      "side": "SELL",
+      "shares": 30.647602816265906,
+      "price": 31.868099618911742,
+      "notional": 976.680859629602,
+      "commission": 1.3917702249721828,
+      "tax": 2.930042578888806,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
     }
   ],
   "missing_name_count": 0
