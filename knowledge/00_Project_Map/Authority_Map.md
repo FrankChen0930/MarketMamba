@@ -1,3 +1,9 @@
+## DataFetch 遷移候選權威邊界 — 2026-12-04
+
+[報告](../../reports/datafetch_migration_20261204.md)、[操作計畫](../../docs/operations/datafetch-wsl-migration.md)及新 tools/datafetch_shadow* 只界定未提交的工程候選；主 checkout `/home/frank/projects/MarketMamba/.artifacts/datafetch-migration-20261204/` 中環境版本對照、source/input hashes、run manifest 與 compare JSON 是此輪機器證據，類別 GENERATED／SHADOW_ENGINEERING_ONLY，不能升格正式 DataFetch 或 trading authority。正式 clone source HEAD／逐檔 hashes 與主 checkout identity 分開記錄，不因檔名或資料複製推定等價。
+
+單次影子已結束但 fetch exit 1／freshness 6/10，不宣告通過。18 可寫 parquet schema 相同；17 個既有 Volume 異動未歸因、stock_info 無效日期使 compare exit 1，均不因允許即時差異而放寬。20 輸入／9 程式 hashes 不變只證明本次 inventory 邊界；版本相同不能證明原生 binary／API 結果等價。舊環境 export 僅是協調者提供的版本證據，沒有進入 Ubuntu／Ubuntu-22.04 重新觀測；Windows task／bat 的既有 production authority 與 freshness 邊界不變。新 Python、工具存在及 11 synthetic tests 通過，不等於正式切換核准。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
 ## 參考線 macro 修訂邊界候選權威 — 2026-12-03
 
 [報告](../../reports/live_reference_incremental_macro_20261203.md)、[helper](../../tools/live_reference_incremental.py)及[測試](../../tests/test_live_reference_incremental.py)只界定 `builder_macro_incremental` 未整合演算法候選：在日期軸／schema／dtype 可證明時，macro 舊列變動轉最早修訂日重播；欄序／NaN payload 正規化不忽略 signed zero，列重排仍保守 full。原 replay_base／numeric quarantine／PIT aligner／materializer／lagus／B190 builders 才是數值權威。完整相交 segment 與實際 prefix guard 保留，無新 K 日近似或 thresholds。
@@ -304,7 +310,7 @@ P2 [WP1規格](../../tasks/spec-forward-p2-primary-20261124.md)與Step3 [FROZEN�
 
 ## TEJ 第二步 2b 描述診斷的 authority 邊界 — 2026-11-25
 
-最終診斷430.75秒exit0；月營收等權h20早期0.0263／後期0.0152，季報0.0347／0.0263；四條延遲曲線未觸描述性驟降警旗，不證明PIT。h20有效期實際到2026-08-21。描述性建議值得規劃固定月營收h20第三步預先登記，未啟動實驗。最新focused26 passed／兩項新mutation killed；較早collection全套1347 passed／11 skipped／5 warnings／898.37秒exit0，修正後未再完整全套，限制見報告。五份正式parquet SHA均相符，私有manifest SHA `ec10a1d6781db6fa4e3f165d8e2301d86d1dce963598f186522fe74bffd65b13`；partial-before-coverage-fix不是完成證據。
+最終診斷430.75秒exit0；月營收等權h20早期0.0263／後期0.0152，季報0.0347／0.0263；四條延遲曲線未觸描述性驟降警旗，不證明PIT。h20有效期實際到2026-08-21。描述性建議值得規劃固定月營收h20第三步預先登記，未啟動實驗。最新focused26 passed／兩項新mutation killed；較早collection全套13411 passed／11 skipped／5 warnings／898.37秒exit0，修正後未再完整全套，限制見報告。五份正式parquet SHA均相符，私有manifest SHA `ec10a1d6781db6fa4e3f165d8e2301d86d1dce963598f186522fe74bffd65b13`；partial-before-coverage-fix不是完成證據。
 
 Human 核准本輪有界描述；`job-run-mwwag5jb-fb775c/builder_tej_2b@099e17c` 的 [工具](../../tools/tej_diag.py)／[報告](../../reports/tej_diag_20261125.md)為 **DESCRIPTIVE_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**，不是確認性假說檢定。20 日主標籤事前鎖定，5／60 日僅描述。TEJ 雙表及 frozen price SHA 支持本批輸入身分，不能證明歷史版本、官方日曆、universe lifecycle 或可成交；IFRS 全表及 EPS 版本 UNKNOWN，月營收範圍與累計比較值也有明示限制。
 

@@ -1,3 +1,9 @@
+## DataFetch Ubuntu-24.04 遷移準備 — 2026-12-04
+
+[工程報告](../../reports/datafetch_migration_20261204.md)與[操作計畫](../../docs/operations/datafetch-wsl-migration.md)記 Human 核准有界準備：新 `/home/frank/.venvs/marketmamba-fetch` 為 Python 3.11.15，34 個 fetch runtime 套件版本與舊匯出相同；原指定路徑的 Python 3.12 環境已盤點保留。新影子 helper 僅執行正式 clone 的唯讀程式，config 路徑預先定向，20 份 input 共 727,153,382 bytes 複製到主 checkout `.artifacts/datafetch-migration-20261204/shadow-data/`。合成比對／guard 測試 11 passed。
+
+12-04 16:13–16:39 Asia/Taipei 單次影子（含內建兩次嘗試）結束：fetch exit 1、freshness 6/10；18 可寫 parquet schema 一致，最近五個 distinct dates 僅影子鍵 7,964、共同鍵 83 cells 異動。compare exit 1 是唯讀 stock_info 日期字串 "None" 無法比對；另 15 非影子歷史／備份檔列 missing_shadow。17 個既有 prices Volume 異動（含 12-03／1525：4020→1）原因 UNKNOWN，不能默認可接受。20 份正式輸入及 9 程式前後 hashes 一致。下一步協調者審查／另行釐清 Volume，並在來源公布後做 2–3 個交易日人工影子；本輪不符合正式切換條件。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED / SHADOW_ENGINEERING_ONLY`。未切換 bat／排程，未碰其他 distro／正式 Data／模型，沒有 commit／push／merge／部署，也不刷新 scheduler observation。
+
 ## 參考線 macro 修訂邊界候選 — 2026-12-03
 
 [工程報告](../../reports/live_reference_incremental_macro_20261203.md)與[nightly 補充](../../docs/operations/live-reference-nightly.md)記 `builder_macro_incremental`（detached base `f5b9493`）的指派候選。兩份唯讀 COMPLETE inference cache 共同 macro 歷史僅 2026-12-02 六欄 NaN 回補；新 plan 以最早修訂日 `required_from` 保留更早 sealed prefix，仍完整重算相交價格 segment 與驗 prefix fallback。逐股歷史修訂／未知全域來源仍 full；不以 K 日近似 EWM，不改數值 builders／PIT／cohort／模型 gate。首次新版因 adapter hash 不相容仍 full 一次，不放寬 baseline admission。
@@ -205,7 +211,7 @@ Human [凍結紀錄](../../tasks/decision-step4-freeze-20261127.md)批准 Q-A；
 
 本輪 `builder_step4a@7a2231e` 為 no-commit **RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED** 候選。[工程報告](../../reports/step4_engineering_20261127.md)／[契約](../../tools/step4.py)／[prepare](../../tools/step4_prepare.py)／[audit](../../tools/step4_audit.py)／[tests](../../tests/test_step4.py)只建獨立 `.artifacts/step4/bundle/` 與無標籤准入，第三步 B 矩陣／抽樣／target／共同鍵及 peer-v3 唯讀重用。不得沿用第三步模型或分數；本輪 fits=0、IC=0、eval-label 陣列未載入，季報不建歷史矩陣。真實 bundle／admission 終局與資源以工程報告及私有 manifest 為準，不能由 code presence 推定 ADMIT。
 
-4a終局：真實prepare／audit各一次exit0，admission **ADMIT、stops=[]**；300唯一檔、108jobs、48共用partitions、4,294,004 eval鍵，末日2026-09-11。prepare232.30秒／RSS1,380,792KiB／19,185,475,829 bytes，audit86.27秒／RSS1,397,032KiB；Step4＋Step3 **67 passed**、peer **24 passed**，adapter未來擾動1536鍵0差異。bundle SHA `1e0a6b7537c11939b7fecd95232817addd3778735a8fdc1df6d7e6abc84c9ed6`；完整identity與限制見報告／私有manifest。
+4a終局：真實prepare／audit各一次exit0，admission **ADMIT、stops=[]**；300唯一檔、108jobs、48共用partitions、4,294,004 eval鍵，末日2026-09-11。prepare232.30秒／RSS1,380,792KiB／19,185,475,829 bytes，audit86.27秒／RSS1,397,032KiB；Step4＋Step3 **611 passed**、peer **24 passed**，adapter未來擾動1536鍵0差異。bundle SHA `1e0a6b7537c11939b7fecd95232817addd3778735a8fdc1df6d7e6abc84c9ed6`；完整identity與限制見報告／私有manifest。
 
 Next：獨立工程審查，再依後續工作包處理108個新模型擬合；完成不等於 Human acceptance。known_at UNKNOWN、strict PIT STOP、正式universe／Data／V6/models／P2／P4d／production／scheduler authority 不變，無外部 observed_at 更新。既有 detached worktree 的 patch／唯一私有 artifacts 保存前不得移除。
 
@@ -300,7 +306,7 @@ WP1 calendar／PIT／lifecycle、WP2 seed17 bitwise、WP3真實mask／provenance
 
 TEJ 子產業 1024 檔變更者 latest/current 0 mismatch、日期排序 0 fail；另 23 檔事件早於首次掛牌、87 檔初始／現況缺失或衝突留缺。6161 與文件 9 項核對 5 不符（四分類碼、一日期），不改 raw，另留缺；共111檔未知分類。TSE 1336 檔變更者 latest mismatch10／0.7485%，日期排序0 fail，其他 gate 原因詳報告。市場1591檔變更者131／8.2338% latest mismatch，日期排序全過仍不足證明方向，維持UNKNOWN、有市場變更者不推定資格；入口只認TSE／OTC上市日，下市當日保守排除。
 
-3392 sessions／5,805,094候選日股鍵，1a由912,976至**1,386,995**、1b由33,974至**56,481**；市場已知2,043,542不變，不能把其TEJ分類全已知升格為全市場歷史完整。價格／營收時鐘、排除自身、≥3家均不變；known_at UNKNOWN、strict PIT STOP。27 passed／3.19秒；8輸入／6實作／20產物hash及5,805,094唯一鍵重驗，三日10,324分類／5,162市場與代理值oracle通過，2 source mutants killed。逐列與比對只在本worktree `.artifacts/peer/replay-v2-20261127/`，無標籤／blind／IC；作者自查非獨立review或Human acceptance。無GPU／網路／agents／正式Data／V6/models／P4d／帳本／第三步bundle／原raw與SHA／production／scheduler變更，無commit／push／merge／deploy／wakeup；runtime與治理結果詳報告。Next：獨立review與Human決定受限研究用途；市場／6161差異／publication PIT另案補證。
+3392 sessions／5,805,094候選日股鍵，1a由912,976至**1,386,995**、1b由33,974至**56,481**；市場已知2,043,542不變，不能把其TEJ分類全已知升格為全市場歷史完整。價格／營收時鐘、排除自身、≥3家均不變；known_at UNKNOWN、strict PIT STOP。211 passed／3.19秒；8輸入／6實作／20產物hash及5,805,094唯一鍵重驗，三日10,324分類／5,162市場與代理值oracle通過，2 source mutants killed。逐列與比對只在本worktree `.artifacts/peer/replay-v2-20261127/`，無標籤／blind／IC；作者自查非獨立review或Human acceptance。無GPU／網路／agents／正式Data／V6/models／P4d／帳本／第三步bundle／原raw與SHA／production／scheduler變更，無commit／push／merge／deploy／wakeup；runtime與治理結果詳報告。Next：獨立review與Human決定受限研究用途；市場／6161差異／publication PIT另案補證。
 
 本節更新下方舊同業工作包段落對**產業變更值方向及代理覆蓋**的現況敘述；舊報告保留歷史紀錄。其他authority、production及PIT STOP不變。
 
@@ -366,7 +372,7 @@ TEJ 子產業 1024 檔變更者 latest/current 0 mismatch、日期排序 0 fail�
 
 ## TEJ 第二步 2b 描述診斷候選 — 2026-11-25
 
-最終診斷430.75秒exit0；月營收等權h20早期0.0263／後期0.0152，季報0.0347／0.0263；四條延遲曲線未觸描述性驟降警旗，不證明PIT。h20有效期實際到2026-08-21。描述性建議值得規劃固定月營收h20第三步預先登記，未啟動實驗。最新focused26 passed／兩項新mutation killed；較早collection全套1347 passed／11 skipped／5 warnings／898.37秒exit0，修正後未再完整全套，限制見報告。五份正式parquet SHA均相符，私有manifest SHA `ec10a1d6781db6fa4e3f165d8e2301d86d1dce963598f186522fe74bffd65b13`；partial-before-coverage-fix不是完成證據。
+最終診斷430.75秒exit0；月營收等權h20早期0.0263／後期0.0152，季報0.0347／0.0263；四條延遲曲線未觸描述性驟降警旗，不證明PIT。h20有效期實際到2026-08-21。描述性建議值得規劃固定月營收h20第三步預先登記，未啟動實驗。最新focused26 passed／兩項新mutation killed；較早collection全套13411 passed／11 skipped／5 warnings／898.37秒exit0，修正後未再完整全套，限制見報告。五份正式parquet SHA均相符，私有manifest SHA `ec10a1d6781db6fa4e3f165d8e2301d86d1dce963598f186522fe74bffd65b13`；partial-before-coverage-fix不是完成證據。
 
 `job-run-mwwag5jb-fb775c/builder_tej_2b`，既有 detached base `099e17c6ee67ad5dfedc42a2b3045fa91557e26c`、起始 clean；本輪 no-commit patch，**DESCRIPTIVE_ONLY / RESEARCH_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED**。[程式](../../tools/tej_diag.py)與[合成測試](../../tests/test_tej_diag.py)沿用 tools／tests；[報告](../../reports/tej_diag_20261125.md)與[JSON](../../reports/tej_diag_20261125.json)是彙總，所有逐列特徵／分數只在本 worktree `.artifacts/tej/diag/`。來源唯讀主 checkout TEJ 雙表及事前 frozen raw-price snapshot，逐份 SHA、source／config／support／輸出身分見 JSON；C0+ 逐日 date／stock 成員鍵、2021 後歷史分數僅描述，不用 X/y、不重訓。
 
@@ -704,7 +710,7 @@ Pre-registered P1 ([spec](../../tasks/spec-portfolio-eval-20261119.md), [report]
 
 Part 同時驗 run identity、payload SHA-256、fold/system envelope 與每列 fold/system；改檔名搬移其他 fold/system 會拒絕。預設仍保留 ERROR，caveats 說明其可能暫時性。明確 `--retry-errors` 只重算 ERROR parts 中的 ERROR cells，保留成功 cell、原始 part 與原報告，追加 hash-linked `-retry-000001.json` attempts／報告。完整驗證的連續 attempt 鏈擁有最新恢復狀態，缺 base、缺中間 attempt 或 hash 損毀都停止；不升格正式結果。成對描述性差異分 era 列出 paired folds、requested folds 與 missing primary folds/systems，缺任一主格即 `INCOMPLETE_PAIRED_SUPPORT`。
 
-最終指定全套測試 **446 passed／1 skipped／4 warnings（146.57s）**；warnings 均為既有 stale-audit mutation 的 pandas API deprecation。逐項 RED→GREEN：缺價 6 failed→7 passed、容量 1→2、多檔 volume 7→10、part fold/system 2→2、missing paired fold 1→2、ERROR retry 1→1。另 7 個 contract/seed/matrix mismatch、retry chain corruption/missing/orphan、publish 後實際 SIGKILL/restart 測試通過。metadata 隔離新增 RED 1 failed，與缺價／retry 回歸 GREEN 13 passed；歷史 map 僅進診斷，不傳播至 engine pandas 操作。
+最終指定全套測試 **446 passed／1 skipped／4 warnings（146.57s）**；warnings 均為既有 stale-audit mutation 的 pandas API deprecation。逐項 RED→GREEN：缺價 6 failed→11 passed、容量 1→2、多檔 volume 7→10、part fold/system 2→2、missing paired fold 1→2、ERROR retry 1→1。另 7 個 contract/seed/matrix mismatch、retry chain corruption/missing/orphan、publish 後實際 SIGKILL/restart 測試通過。metadata 隔離新增 RED 1 failed，與缺價／retry 回歸 GREEN 13 passed；歷史 map 僅進診斷，不傳播至 engine pandas 操作。
 
 CPU 2023/seed17/train500 冒煙只訓練一次：每系統 390,606 eval rows、合計 781,212 rank rows，export 111.36s。初次 evaluator 過慢，exit 130 中止，未發布 part／report；隔離診斷 attrs 後，重用原 immutable scores，不重訓，evaluation 145.54s 完成 2 parts／8 COMPUTED cells／0 ERROR。兩系統主格 2023-01-03～2023-12-20，共 231 returns；pre-fold 301／in-fold 16／transient 345，16 個 in-fold 代碼持有／封鎖次數與價值皆 0。清單包含全 raw universe／歷史代碼，不限 scored candidates，不代表正式下市宇宙。2021–2023 paired 只有 2023，明列 2021／2022 缺兩系統，仍 `INCOMPLETE_PAIRED_SUPPORT`，20 bootstrap samples 僅工程 smoke。
 
