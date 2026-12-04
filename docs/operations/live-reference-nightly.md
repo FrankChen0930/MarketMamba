@@ -1,3 +1,17 @@
+# Macro 修訂邊界增量候選 — 2026-12-03
+
+`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。本段只描述 `builder_macro_incremental` 的候選，不表示 nightly 已採用；沒有改動排程、production 或既有 cache。[工程報告](../../reports/live_reference_incremental_macro_20261203.md)記錄真實兩 vintage 的診斷、位元驗證與耗時限制。
+
+macro 在舊 cutoff 前若有修訂，只有欄集合／dtype／唯一遞增 Date 軸一致時，plan 才記錄最早差異日 `required_from`。每股重用該日以前的封存 raw48，從該日起重播；價格 context 保留每個完整相交有效 segment，沒有固定 K 日截斷 EWM。所有 48 欄一起重算相交 segment，再由原 lagus／B190 builders 建矩陣，沒有近似遞迴狀態。macro 的欄位順序與 NaN payload 可正規化；signed zero 不忽略。**列順序不可正規化**：原 helper 先算 pct_change 才 merge，因此列重排、重複／缺日期、dtype／schema 變更仍全量。其他全域來源仍採原保守規則，逐股歷史修訂仍整股重算。
+
+相交 segment 的實際 retained prefix 仍逐欄位元驗證；Business／FED 等 fallback 如受後來 macro 值影響，轉整股重算並記 `NONCAUSAL_HELPER_PREFIX_CHANGED`。`required_from` 寫入既有 plan，受每批 plan SHA／resume 與 matrix seal 保護；缺／壞 prefix 仍 STOP。
+
+既有 adapter implementation hash gate **不放寬**。首次整合後，舊 adapter 的 cache 會以 `incremental adapter implementation` 不相容全量一次；只有同新版 implementation 的 COMPLETE baseline 才可正式重用。離線兩 vintage oracle 直接測修訂演算法，不將舊歷史 cache 改標為新版 baseline，也不授權 migration。
+
+專用離線產物只在 `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-macro-dev-20261203/`；`tools/live_reference_macro_validation.py` 驗 sources／payload／numeric implementation seals，以兩份 COMPLETE 原 cache 為 oracle，分批診斷並驗全市場 base48 與 50 股 B190。不得把它指向 current 作輸出；驗證程序不呼叫 snapshot／fetch／retention／training／publish。
+
+本輪實際 44 full／1,908 repair；完整市場7,527,666×48、最近20日38,427×48、50股全歷史182,135×190及另跑原完整builder raw48，位元差異均0。96相關tests passed。含診斷與額外oracle的整輪22.59分鐘；同類修訂夜間估20–35分鐘，但未做完整nightly／publish實測，不是≤15分鐘驗收或SLA。較早修訂／較多除權息仍可接近full，首次新版仍因上述hash gate full一次。
+
 # Inference cache 保留策略候選 — 2026-12-01
 
 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`：指派 `builder_cache_retention` worktree 的候選，base `a16abef`。沒有清理現存 operational cache，亦未變更排程、正式 Data、模型或 production authority。

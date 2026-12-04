@@ -1,3 +1,9 @@
+## Macro 修訂日增量候選 — 2026-12-03
+
+[本輪報告](../../reports/live_reference_incremental_macro_20261203.md)補充 12-01 候選：兩份 COMPLETE cache 的共同 macro 歷史僅 2026-12-02 六欄缺值回補；只在唯一遞增 Date 軸、schema／dtype 一致時，從最早差異日起重播完整相交價格 segment，保留更早 sealed prefix。列重排會改變原 pct_change 口徑，不能視為無語義；dtype／日期軸改變、未知全域來源仍 full。欄序與 NaN payload 可正規化，signed zero 保留。逐股源歷史改寫仍整股重算。首次新版 adapter 仍 full，不放寬舊 cache admission。
+
+現行來源比較不是 publication receipt 或 source PIT 證明，strict trading STOP 不變。數值與 oracle 仍以 frozen helpers、sealed caches、executable tests 及專用主 checkout artifacts 為準；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不修改正式 Data、current cache 或 production authority。
+
 ## 參考線逐股增量工程候選 — 2026-12-01
 
 [增量報告](../../reports/live_reference_incremental_20261201.md)新增 branch-local raw-prefix reuse：價格（含 FinMind 還原價歷史修訂）、市值及其他逐股來源在舊 cutoff 前逐列比較，bytes／數值／schema／dtype／null 不同即整股重算；全域 macro／US 歷史改變全量。這是 current-vintage 工程比較，不能證明當時可知；source publication／universe／PIT／execution 限制維持。

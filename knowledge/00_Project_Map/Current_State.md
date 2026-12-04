@@ -1,3 +1,9 @@
+## 參考線 macro 修訂邊界候選 — 2026-12-03
+
+[工程報告](../../reports/live_reference_incremental_macro_20261203.md)與[nightly 補充](../../docs/operations/live-reference-nightly.md)記 `builder_macro_incremental`（detached base `f5b9493`）的指派候選。兩份唯讀 COMPLETE inference cache 共同 macro 歷史僅 2026-12-02 六欄 NaN 回補；新 plan 以最早修訂日 `required_from` 保留更早 sealed prefix，仍完整重算相交價格 segment 與驗 prefix fallback。逐股歷史修訂／未知全域來源仍 full；不以 K 日近似 EWM，不改數值 builders／PIT／cohort／模型 gate。首次新版因 adapter hash 不相容仍 full 一次，不放寬 baseline admission。
+
+實際為 44 full／1,908 repair，完整市場 7,527,666×48、最近20日38,427×48及50股182,135×190均位元差異0，另50股原完整builder raw48差異0。最終相關回歸96 passed（653 warnings，37.58秒）。整輪診斷／重播／額外oracle 22.59分鐘；一般同類夜間估20–35分鐘，非完整nightly實測或≤15分鐘驗收。工程來源與逐欄數值以報告及主 checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-macro-dev-20261203/` 的診斷／驗證紀錄為準。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；無 commit／push／merge、production／scheduler／正式 Data／模型修改，未刷新外部 runtime observation。Next：協調者獨立審查與 Human acceptance，另行授權整合後觀測首個full及同版增量nightly。
+
 ## 參考線個股視窗與公開摘要候選 — 2026-12-02
 
 [工程報告](../../reports/frontend_v3_20261202.md)與[公開資料契約](../../docs/operations/live-reference-data-contract.md)界定 `builder_frontend_v3b` 的未提交候選：latest／daily 的 close 僅在訊號日等於 FinMind prices_raw 全檔最新日才填入（向後還原序列最新日等於原始價，price_basis=signal_session_close）；歷史補發留空。持股現價用最新交易日，成本保留帳本成交價，未實現由帳本市值／成本計算，附除權息版本說明；不改 shares／NAV／排序／tradable／模型或來源 gate。

@@ -28,6 +28,69 @@ def bits(a, b):
     assert a[live.feature_names()[:48]].to_numpy(np.float32).tobytes() == b[live.feature_names()[:48]].to_numpy(np.float32).tobytes()
 
 
+@pytest.mark.parametrize('scenario', ['recent3', 'remote', 'columns', 'rows', 'split'])
+def test_macro_revision_boundary_matches_full(scenario):
+    days, new = fixture()
+    old = live.clip_sources(new, days[-2])
+    if scenario in ('recent3', 'remote'):
+        start = days[-4] if scenario == 'recent3' else days[10]
+        new['macro'].loc[new['macro'].Date.between(start, days[-2]), 'TWII_Close'] *= .95
+    elif scenario == 'columns':
+        new['macro'] = new['macro'][list(reversed(new['macro'].columns))]
+    elif scenario == 'rows':
+        # pct_change precedes sorting in the frozen helper: row permutation
+        # IS semantic and must never be certified by sorting the raw input.
+        new['macro'] = new['macro'].iloc[::-1].reset_index(drop=True)
+    else:
+        new['prices'].loc[new['prices'].stock_id == '1101', ['Open','High','Low','Close']] *= .85
+    starts = []
+    reasons = inc.compare_frames(old, new, days[-2], ['1101','2330'], revision_starts=starts)
+    if scenario in ('recent3', 'remote'):
+        assert starts == [str(start.date())]
+        assert not any(reasons.values())
+    elif scenario == 'columns':
+        assert not starts and not any(reasons.values())
+    elif scenario == 'rows':
+        assert all(reasons.values()) and not starts
+    else:
+        assert bool(reasons['1101']) and not reasons['2330']
+    prefix = live.replay_base(old, days[:-1], days[-2])
+    pm = live.materialize_base(prefix, old['prices'][['Date','stock_id']].rename(columns={'Date':'session'}))
+    prefix = pd.DataFrame(pm['X'], columns=live.feature_names()[:48])
+    prefix.insert(0, 'stock_id', pm['stock_ids']); prefix.insert(0, 'Date', pd.to_datetime(pm['dates']))
+    member = new['prices'][['Date','stock_id']].sort_values(['Date','stock_id']).reset_index(drop=True)
+    actual = inc.rebuild(new, days, member, prefix, days[-2], reasons, required_from=min(starts) if starts else None)
+    full = live.replay_base(new, days, days[-1])
+    fm = live.materialize_base(full, member.rename(columns={'Date':'session'}))
+    expected = pd.DataFrame(fm['X'], columns=live.feature_names()[:48])
+    expected.insert(0,'stock_id',fm['stock_ids']); expected.insert(0,'Date',pd.to_datetime(fm['dates']))
+    bits(actual, expected)
+    events=pd.DataFrame(columns=['stock_id','period','available_date','revenue','scope','currency','unit','comparability_id','version','source_row'])
+    a=live.assemble(actual,days[-1],days,['1101','2330'],events,[],rows=np.arange(len(actual)))
+    b=live.assemble(expected,days[-1],days,['1101','2330'],events,[],rows=np.arange(len(expected)))
+    assert a['matrix'].tobytes()==b['matrix'].tobytes()
+
+
+def test_recent_macro_revision_changing_fallback_rebuilds_whole_stock():
+    days,new=fixture()
+    new['macro']['TW_Biz_Signal']=23.
+    new['business_indicator']=pd.DataFrame({'Date':[days[0]],'score':[99.]})
+    old=live.clip_sources(new,days[-2])
+    new['macro'].loc[new['macro'].Date==days[-3],'TW_Biz_Signal']=24.
+    starts=[]
+    reasons=inc.compare_frames(old,new,days[-2],['1101','2330'],revision_starts=starts)
+    assert not any(reasons.values()) and starts==[str(days[-3].date())]
+    pm=live.materialize_base(live.replay_base(old,days[:-1],days[-2]),
+        old['prices'][['Date','stock_id']].rename(columns={'Date':'session'}))
+    prefix=pd.DataFrame(pm['X'],columns=live.feature_names()[:48])
+    prefix.insert(0,'stock_id',pm['stock_ids']);prefix.insert(0,'Date',pd.to_datetime(pm['dates']))
+    member=new['prices'][['Date','stock_id']].sort_values(['Date','stock_id']).reset_index(drop=True)
+    actual=inc.rebuild(new,days,member,prefix,days[-2],reasons,required_from=starts[0])
+    assert all('NONCAUSAL_HELPER_PREFIX_CHANGED' in rs for rs in reasons.values())
+    full=live.materialize_base(live.replay_base(new,days,days[-1]),member.rename(columns={'Date':'session'}))
+    assert actual[live.feature_names()[:48]].to_numpy(np.float32).tobytes()==full['X'].tobytes()
+
+
 @pytest.mark.parametrize('scenario', ['append', 'rewrite', 'listing', 'global'])
 def test_incremental_matches_full_bitwise(scenario):
     days, new = fixture()
@@ -125,6 +188,58 @@ def test_sealed_plan_and_batch_resume_corruption(tmp_path):
     with pytest.raises(ValueError,match='batch identity'):train.replay_worker(str(out),0)
     (old/'batches/0000.parquet').write_bytes(b'corrupt baseline')
     with pytest.raises(ValueError,match='sealed identity'):inc.prefix_for(proof,['1101'])
+
+
+def test_macro_repair_plan_worker_and_resume(tmp_path):
+    from tools import live_reference_train as train
+    import json
+    old,out,days,frames=sealed_fixture(tmp_path)
+    path=out/'source-snapshot/macro_raw.parquet'
+    frame=pd.read_parquet(path)
+    frame.loc[frame.Date==days[-4],'TWII_Close'] *= .9
+    frame.to_parquet(path,index=False)
+    document=json.loads((out/'sources.json').read_text())
+    next(r for r in document['files'] if r['name']=='macro')['snapshot']=train.identity(path)
+    train.write_json(out/'sources.json',document)
+    proof=inc.prepare_plan(out,old)
+    assert proof['required_from']==str(days[-4].date()) and not any(proof['reasons'].values())
+    train.replay_worker(str(out),0)
+    actual=pd.read_parquet(out/'batches/0000.parquet')
+    frames['macro']=frame
+    base=live.replay_base(frames,days,days[-1])
+    full=live.materialize_base(base,frames['prices'][['Date','stock_id']].rename(columns={'Date':'session'}))
+    assert actual[live.feature_names()[:48]].to_numpy(np.float32).tobytes()==full['X'].tobytes()
+    assert train.replay_worker(str(out),0)[2]==0.
+    proof['required_from']=str(days[-3].date())
+    train.write_json(out/'incremental_plan.json',proof)
+    with pytest.raises(ValueError,match='batch identity'):train.replay_worker(str(out),0)
+
+
+@pytest.mark.parametrize('change', ['dtype', 'duplicate', 'missing_date', 'unknown_global'])
+def test_unproven_macro_revisions_stay_full(change):
+    days,new=fixture();old=live.clip_sources(new,days[-2]);starts=[]
+    if change=='dtype':new['macro']['TWII_Close']=new['macro']['TWII_Close'].astype(np.float32)
+    elif change=='duplicate':new['macro']=pd.concat([new['macro'],new['macro'].iloc[-3:-2]],ignore_index=True)
+    elif change=='missing_date':new['macro']=new['macro'].drop(index=10)
+    else:
+        old={'unknown_global':old['macro']};new={'unknown_global':new['macro'].assign(TWII_Close=1.)}
+    reasons=inc.compare_frames(old,new,days[-2],['1101','2330'],revision_starts=starts)
+    assert all(reasons.values()) and not starts
+
+
+def test_macro_nan_payload_is_unused_but_signed_zero_is_retained():
+    days,new=fixture();new['macro'].loc[10,'TWII_Close']=np.nan
+    old=live.clip_sources(new,days[-2])
+    values=new['macro']['TWII_Close'].to_numpy(copy=True)
+    values.view(np.uint64)[10]=0x7ff8000000000001
+    new['macro']['TWII_Close']=values
+    starts=[]
+    assert not any(inc.compare_frames(old,new,days[-2],['1101'],revision_starts=starts).values())
+    assert not starts
+    old['macro'].loc[11,'TWII_Close']=0.
+    new['macro'].loc[11,'TWII_Close']=-0.
+    inc.compare_frames(old,new,days[-2],['1101'],revision_starts=starts)
+    assert starts==[str(days[11].date())]
 
 
 def test_partial_baseline_full_fallback_and_plan_mismatch(tmp_path):

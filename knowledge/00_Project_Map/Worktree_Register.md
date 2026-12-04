@@ -1,3 +1,11 @@
+## 參考線 macro 修訂增量 builder — 2026-12-03
+
+- Purpose／owner／task：Human 指派 Codex `builder_macro_incremental`，namespace `job-run-mx8mz1ed-f38794`；診斷兩份 COMPLETE cache、修訂日增量與 CPU byte oracle，無其他 agents。
+- Path／branch／base：`/home/frank/projects/MarketMamba/.worktrees/ruflo-workers/run-mx8mz1ed-f38794/builder_macro_incremental`，detached HEAD／base `f5b949382ef235ff35e3c54be7fcbf99cb193027`；created UNKNOWN、接手 2026-12-04、retired N/A，起始 clean，未新增／移除 worktree。
+- State／authority：[報告](../../reports/live_reference_incremental_macro_20261203.md)與 executable tests 為候選證據；全市場48／50股190位元差異0，96相關tests passed，待獨立審查及Human acceptance。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。Human 禁止 commit／push／merge，保留未提交 patch；既有 baseline implementation hash gate 不放寬。
+- Merge／artifact dependencies：code／tests／nightly／knowledge 必須同一 coherent change；GENERATED 工程產物僅主 checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-macro-dev-20261203/`，current 為唯讀 oracle。無正式 Data／模型／排程／production 修改；工程完成不代表 acceptance。
+- Safe removal：目前不可移除；須先由協調者保存全部未提交 patch、報告與 artifact identities，確認無唯一證據及相依、另行核准 retirement。
+
 ## P4e 裁定實作與 CPU／Colab 工程 builder — 2026-11-30
 
 - Purpose／owner／task：Human／Codex builder，`job-run-mx28w16l-157cd9/builder_p4e_impl2`；只修F-53裁定、12折矩陣、CPU排練、Colab候選與報告／knowledge。

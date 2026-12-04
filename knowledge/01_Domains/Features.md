@@ -1,3 +1,7 @@
+## Macro 修訂邊界的數值依賴 — 2026-12-03
+
+[增量 macro 報告](../../reports/live_reference_incremental_macro_20261203.md)沿原 feature_engineer 證明：價格 EWM／KD／OBV 等在 `_merge_macro` 之前計算；macro 影響其 12 欄輸出及後續 RS_5d／20d／60d，不回饋價格遞迴狀態。候選沒有拆欄近似，而是由修訂日決定所需 segment，保留該完整 segment 重算全部 raw48，保留更早的 sealed rows。原 PIT size、lagus 與完整市場截面 B190 不改。Business／FED fallback 如改變更早 prefix，實際 byte guard 轉整股 full。這是工程候選 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不提升 source PIT／execution 證據。
+
 ## P4e F-53 裁定前處理 — 2026-11-30
 
 [協調者裁定](../../tasks/decision-p4e-freeze-20261130.md)明定base48完全重用P4d rankgauss，含macro36:48歸零；monthly5才做fit-only median／center／population std，單欄常數整折設0並列名、五欄全常數STOP。候選[contract](../../tasks/p4e-contract-20261130.json) SHA `97a59fb0…`與[工程報告](../../reports/p4e_engineering_20261130.md)記12折無營收常數、complete matrix `73d2682d…`、真frozen輸入及小型真價格重播擾動。凍結spec不變，舊base48常數STOP僅歷史診斷；不把因果重播認證為完整raw48／publication receipt／source PIT／universe證據。`ENGINEERING_ONLY / UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。

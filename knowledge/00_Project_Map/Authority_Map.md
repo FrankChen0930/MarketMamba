@@ -1,3 +1,9 @@
+## 參考線 macro 修訂邊界候選權威 — 2026-12-03
+
+[報告](../../reports/live_reference_incremental_macro_20261203.md)、[helper](../../tools/live_reference_incremental.py)及[測試](../../tests/test_live_reference_incremental.py)只界定 `builder_macro_incremental` 未整合演算法候選：在日期軸／schema／dtype 可證明時，macro 舊列變動轉最早修訂日重播；欄序／NaN payload 正規化不忽略 signed zero，列重排仍保守 full。原 replay_base／numeric quarantine／PIT aligner／materializer／lagus／B190 builders 才是數值權威。完整相交 segment 與實際 prefix guard 保留，無新 K 日近似或 thresholds。
+
+舊 implementation cache 的 adapter hash 不相容仍 full，首次新版重建是 baseline admission 的必要條件；離線兩 vintage 演算法 oracle 不能解除此 gate、改標歷史 artifact 或證明 production 已採用。全市場7,527,666×48及50股182,135×190位元差異0、44full／1,908repair、整輪22.59分鐘，只證明工程一致；20–35分鐘夜間估時不是SLA或完整nightly驗收。專用主 checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-macro-dev-20261203/` 為 DEVELOPMENT_ENGINEERING_ONLY／REFERENCE_ONLY；任何 byte 差異 STOP。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；不 repin machine authority-map／模型／source authority，不更新 scheduler observed_at。
+
 ## 參考線個股視窗與公開摘要候選 — 2026-12-02
 
 [工程報告](../../reports/frontend_v3_20261202.md)與[公開資料契約](../../docs/operations/live-reference-data-contract.md)界定 `builder_frontend_v3b` 的未提交候選：latest／daily 的 close 僅在訊號日等於 FinMind prices_raw 全檔最新日才填入（向後還原序列最新日等於原始價，price_basis=signal_session_close）；歷史補發留空。持股現價用最新交易日，成本保留帳本成交價，未實現由帳本市值／成本計算，附除權息版本說明；不改 shares／NAV／排序／tradable／模型或來源 gate。
