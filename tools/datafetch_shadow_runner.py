@@ -2,6 +2,7 @@
 """Isolated launcher for read-only operational code; not a production entrypoint."""
 from __future__ import annotations
 import ast
+import argparse
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import hashlib
@@ -29,6 +30,67 @@ def digest(path):
     return h.hexdigest()
 
 
+def target_date(value):
+    parsed = datetime.strptime(value, "%Y-%m-%d")
+    if parsed.strftime("%Y-%m-%d") != value:
+        raise ValueError("target date must be YYYY-MM-DD")
+    return value
+
+
+def copy_baseline(src, dst, day, *, trim):
+    """Always refresh; preserve Arrow schema and record both source/baseline hashes."""
+    import pandas as pd
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    entry = {"source": str(src.resolve()), "shadow": str(dst.resolve()),
+             "size": src.stat().st_size, "sha256": digest(src), "copied": True}
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    temporary = dst.with_name(dst.name + '.baseline.tmp')
+    if trim:
+        table = pq.read_table(src)
+        dc = next((c for c in ('Date', 'date', 'Week') if c in table.column_names), None)
+        if dc is None:
+            raise ValueError(f"no date column: {src}")
+        dates = pd.to_datetime(table[dc].to_pandas(), errors='raise')
+        if dates.isna().any():
+            raise ValueError(f"null baseline date: {src}")
+        kept = table.filter(pa.array(dates < pd.Timestamp(day)))
+        pq.write_table(kept, temporary)
+        entry.update(baseline_rows=kept.num_rows, removed_rows=table.num_rows-kept.num_rows)
+    else:
+        shutil.copy2(src, temporary)
+        if digest(temporary) != entry['sha256']:
+            raise RuntimeError('copy hash mismatch')
+    if digest(src) != entry['sha256']:
+        raise RuntimeError('formal input changed while preparing baseline; STOP')
+    temporary.replace(dst)
+    entry['baseline_sha256'] = digest(dst)
+    return entry
+
+
+def inject_target_date(ns, fetcher, source, day):
+    """Patch isolated function globals only; never alter operational source files."""
+    import pandas as pd
+    tree = ast.parse(source)
+    fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'check_freshness'), None)
+    refs = [] if fn is None else [n for n in ast.walk(fn) if isinstance(n, ast.Assign)
+        and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name) and n.targets[0].id == 'ref'
+        and isinstance(n.value, ast.Call) and isinstance(n.value.func, ast.Name) and n.value.func.id == '_max_date']
+    if len(refs) != 1:
+        raise RuntimeError('freshness reference contract changed; STOP')
+    refs[0].value = ast.Name(id='_shadow_reference_date', ctx=ast.Load())
+    scope = ns['check_freshness'].__globals__
+    scope['_shadow_reference_date'] = pd.Timestamp(day)
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[fn], type_ignores=[])), '<shadow-freshness>', 'exec'), scope)
+    ns['check_freshness'] = scope['check_freshness']
+    original = fetcher.run_daily_update
+    def fetch_for_date(*args, **kwargs):
+        if args or ('target_date' in kwargs and kwargs['target_date'] != day):
+            raise RuntimeError('conflicting shadow target date; STOP')
+        return original(target_date=day, **{k:v for k,v in kwargs.items() if k != 'target_date'})
+    fetcher.run_daily_update = fetch_for_date
+
+
 def guard(event, args):
     paths = []
     if event == "open":
@@ -49,6 +111,10 @@ def guard(event, args):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--target-date', type=target_date,
+                    default=datetime.now(ZoneInfo('Asia/Taipei')).strftime('%Y-%m-%d'))
+    args = ap.parse_args()
     now = datetime.now(ZoneInfo("Asia/Taipei"))
     if (22,30) <= (now.hour,now.minute) < (23,0):
         raise SystemExit("STOP: 22:30–23:00 Asia/Taipei DataFetch window; rerun after 23:00")
@@ -71,18 +137,13 @@ def main():
         raise SystemExit("STOP: insufficient headroom for shadow copy and parquet rewrites")
     inventory = []
     for src,dst,kind in files:
-        entry = {"source":str(src.resolve()),"shadow":str(dst.resolve()),"role":kind,
-                 "size":src.stat().st_size,"sha256":digest(src)}
-        if not dst.exists():
-            dst.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(src,dst)
-            if digest(dst) != entry["sha256"]: raise RuntimeError("copy hash mismatch")
-            entry["copied"] = True
-        else: entry["copied"] = False
+        entry = copy_baseline(src, dst, args.target_date, trim=kind == 'fetch_writable')
+        entry['role'] = kind
         inventory.append(entry)
     stamp = now.strftime("%Y%m%dT%H%M%S%z")
     record = {"observed_at":now.isoformat(),"source_checkout":str(SOURCE),"data_realpath":str(processed.resolve()),
               "python":sys.version,"executable":sys.executable,"copy_bytes":required,"inventory":inventory,
+              "target_date":args.target_date,
               "evidence_class":"SHADOW_ENGINEERING_ONLY", "status":"STARTED"}
     source_paths = [SOURCE / "V6/run_v62_daily.py",SOURCE / "V6/marketmamba/config.py"]
     source_paths += list((SOURCE / "V6/marketmamba/data").glob("*.py"))
@@ -131,6 +192,8 @@ def main():
     code = 99
     try:
         ns = runpy.run_path(str(SOURCE / "V6/run_v62_daily.py"),run_name="shadow_fetch")
+        from marketmamba.data import fetcher
+        inject_target_date(ns, fetcher, (SOURCE / 'V6/run_v62_daily.py').read_text(), args.target_date)
         def log_notify(title, body):
             logging.warning("[shadow notification suppressed] %s: %s",title,body)
             return False

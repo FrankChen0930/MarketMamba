@@ -83,3 +83,15 @@ knowledge_update: required。此任務新增開發 runtime 與候選工具／下
 - 正式程式／Data／V6/models／bat 均唯讀；本輪沒有碰其他 distro、沒有讀 MarketMamba-blind。Environment identity 與實際驗證依 artifact 為準。
 
 Completed 是工程交付，不等於 Human acceptance。
+
+## 2026-12-08 指定日期候選（A）
+
+12/4 晚間影子延至 12/5 00:11 啟動，系統日為週六，原 fetch-only 跳過寫入，因此該次不能作為抓取一致性證據。本輪依 Human 核准只修影子 helper，不修改正式程式。
+
+- shell／runner 支援 `--target-date YYYY-MM-DD`；直接包裝正式 `run_daily_update(target_date=...)`，原 freshness 的 ref 在隔離 AST 中固定為目標日。保留 coverage／重試／失敗 decision；若 freshness AST 不符既有契約則 STOP。
+- 每次從正式 Data 重新複製 18 個可寫檔並只保留 `< target_date` 的列；唯讀依賴亦重複製但不裁切。記錄來源 hash、baseline hash、保留／移除列數，避免正式已含目標日導致影子無事可做。
+- 比對限可寫檔與目標日往前五個日曆日（含當日）；`--days 1` 為當日。這不是歷史全檔驗收。
+- 離線日期注入、實際 freshness 拒絕前日資料、三種日期欄裁切／重新覆蓋、hash／來源不變、非法日期與固定窗口測試：19 passed（Python 3.11.15 fetch venv）。初始缺 helper 測試失敗後才實作。後續最終驗證見本輪交接。
+- 未執行真實影子／網路 fetch；Volume 異動原因仍 UNKNOWN，production acceptance 仍未成立。狀態 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED / SHADOW_ENGINEERING_ONLY`。
+
+A 最終驗證：fetch venv 19 passed／2.36秒，整輪相關回歸127 passed／62.71秒；AST／bash語法／diff whitespace／引用已檢查。未跑真實影子。完整本輪18檔路徑、runtime與固定交接欄位見[個股增量同輪報告](live_reference_incremental_stock_20261208.md)，機器紀錄統一位於主checkout `incremental-stock-dev-20261208` namespace。

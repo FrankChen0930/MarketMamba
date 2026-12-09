@@ -1,3 +1,7 @@
+## 個股來源修訂日候選 — 2026-12-08
+
+[個股增量報告](../../reports/live_reference_incremental_stock_20261208.md)補充下方12-03／12-01「逐股歷史變動一律full」的舊候選規則：相同schema／dtype、合法唯一遞增datetime日期軸時，從新增／刪除鍵與primitive bits找最早差異，舊cutoff前最近20個observed sessions內可逐股repair；深層價格改寫、未知或長表重複日期仍full。holdings晚到12/4週列不再被當整段歷史改寫；revenue的6164／11/1create_time修訂仍full，不忽略metadata。每股boundary寫入plan與batch identity，舊cache implementation admission不放寬。cache差異不是publication receipt，不證明歷史PIT或universe完整；strict trading STOP與reference-only邊界不變。
+
 ## Macro 修訂日增量候選 — 2026-12-03
 
 [本輪報告](../../reports/live_reference_incremental_macro_20261203.md)補充 12-01 候選：兩份 COMPLETE cache 的共同 macro 歷史僅 2026-12-02 六欄缺值回補；只在唯一遞增 Date 軸、schema／dtype 一致時，從最早差異日起重播完整相交價格 segment，保留更早 sealed prefix。列重排會改變原 pct_change 口徑，不能視為無語義；dtype／日期軸改變、未知全域來源仍 full。欄序與 NaN payload 可正規化，signed zero 保留。逐股源歷史改寫仍整股重算。首次新版 adapter 仍 full，不放寬舊 cache admission。

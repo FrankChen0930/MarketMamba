@@ -50,6 +50,19 @@ def test_invalid_days(tmp_path):
     with pytest.raises(ValueError): m.compare_directories(tmp_path, tmp_path, days=0)
 
 
+def test_target_window_excludes_future_and_old_rows(tmp_path):
+    a,b = tmp_path / 'a', tmp_path / 'b'
+    rows = {'Date': ['2026-11-29', '2026-11-30', '2026-12-04', '2026-12-05'],
+            'x': [1., 2., 3., 4.]}
+    write(a, rows); write(b, rows)
+    out = m.compare_directories(a, b, days=5, target_date='2026-12-04')
+    result = next(r for r in out['files'] if r['file'] == 'prices_raw.parquet')
+    assert result['formal_recent_rows'] == 2
+    assert result['dates'] == ['2026-11-30 00:00:00', '2026-12-04 00:00:00']
+    day = next(r for r in m.compare_directories(a,b,days=1,target_date='2026-12-04')['files'] if r['file']=='prices_raw.parquet')
+    assert day['formal_recent_rows'] == 1
+
+
 def test_weekly_and_long_form_keys(tmp_path):
     a,b = tmp_path / "a", tmp_path / "b"
     rows = {"Week": ["2026-12-01"], "stock_id": ["1"], "ratio": [0.1]}

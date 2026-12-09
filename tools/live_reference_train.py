@@ -226,7 +226,9 @@ def replay_worker(out_string, begin, count=32):
         prefix=inc.prefix_for(proof,tail) if tail else pd.DataFrame(columns=['Date','stock_id']+live.feature_names()[:48])
         member=pd.read_parquet(out/'membership.parquet',filters=[('stock_id','in',list(codes))])
         result=inc.rebuild(replay_sources(out,codes),days,member,prefix,proof['cutoff'],reasons,
-                           required_from=proof.get('required_from'))
+                           required_from=proof.get('required_from'),
+                           stock_required_from={str(c):proof.get('stock_required_from',{}).get(str(c))
+                               for c in codes if proof.get('stock_required_from',{}).get(str(c))})
         tail=[str(c) for c in codes if not reasons[str(c)]]
         tmp=target.with_suffix('.partial');result.to_parquet(tmp,index=False)
         with tmp.open('rb') as stream:os.fsync(stream.fileno())

@@ -23,6 +23,7 @@ STOCK_SOURCES=frozenset(('prices','inst','margin','per','securities','market_val
 # These sources are still hashed, date-validated and compared for invalidation.
 # None of their outputs enter the frozen 48; avoid per-segment context copies.
 EXCLUDED_CONTEXT_SOURCES=frozenset(('per','revenue','financials','balance_sheet','cashflow','dividend'))
+STOCK_REPAIR_SESSIONS = 20
 
 
 def exact_rows(a, b):
@@ -53,7 +54,46 @@ def macro_history(a, b):
     return a,b
 
 
-def compare_frames(old, new, cutoff, codes, *, revision_starts=None):
+def stock_revision_start(a, b):
+    """Earliest changed key/value on a certified per-stock causal date axis.
+
+    Duplicate dates (e.g. unproven long-form sources), dtype/schema drift and
+    row permutation stay full. Compare primitive bits without dtype promotion.
+    """
+    if list(a.columns) != list(b.columns) or not a.dtypes.equals(b.dtypes):
+        return None
+    dc = next((c for c in ('Date', 'date', 'Week') if c in a), None)
+    if dc is None:
+        return None
+    axes = []
+    for frame in (a, b):
+        if not pd.api.types.is_datetime64_any_dtype(frame[dc]):
+            return None
+        axis = pd.DatetimeIndex(frame[dc])
+        if axis.hasnans or axis.has_duplicates or not axis.is_monotonic_increasing:
+            return None
+        axes.append(axis)
+    x, y = axes
+    changed_dates = x.symmetric_difference(y)
+    common = x.intersection(y, sort=False)
+    if len(common):
+        ai, bi = x.get_indexer(common), y.get_indexer(common)
+        changed = np.zeros(len(common), dtype=bool)
+        for c in a:
+            av = a[c].iloc[ai].reset_index(drop=True)
+            bv = b[c].iloc[bi].reset_index(drop=True)
+            if av.dtype.kind in 'fciuMmb':
+                ab = av.to_numpy().view(np.uint8).reshape(len(common), -1)
+                bb = bv.to_numpy().view(np.uint8).reshape(len(common), -1)
+                changed |= np.any(ab != bb, axis=1)
+            else:
+                changed |= ~(av.eq(bv) | (av.isna() & bv.isna())).fillna(False).to_numpy(dtype=bool)
+        changed_dates = changed_dates.union(common[changed])
+    return changed_dates.min() if len(changed_dates) else None
+
+
+def compare_frames(old, new, cutoff, codes, *, revision_starts=None,
+                   stock_revision_starts=None, repair_floor=None):
     reasons={str(c):[] for c in codes}
     for name in sorted(set(old)|set(new)):
         a=old.get(name);b=new.get(name)
@@ -69,7 +109,14 @@ def compare_frames(old, new, cutoff, codes, *, revision_starts=None):
             ai=a.groupby(a.stock_id.astype(str),sort=False).indices
             bi=b.groupby(b.stock_id.astype(str),sort=False).indices
             for c in reasons:
-                if not exact_rows(a.iloc[ai.get(c,[])],b.iloc[bi.get(c,[])]):reasons[c].append(name+':STOCK_HISTORY_CHANGED')
+                x,y=a.iloc[ai.get(c,[])],b.iloc[bi.get(c,[])]
+                if not exact_rows(x,y):
+                    first = stock_revision_start(x,y) if stock_revision_starts is not None and repair_floor is not None else None
+                    if first is not None and first >= pd.Timestamp(repair_floor):
+                        first = str(first.date())
+                        stock_revision_starts[c] = min(first, stock_revision_starts.get(c,first))
+                    else:
+                        reasons[c].append(name+':STOCK_HISTORY_CHANGED')
         elif name=='macro' and revision_starts is not None and (pair:=macro_history(a,b)) is not None:
             a,b=pair
             if not exact_rows(a,b):
@@ -139,12 +186,31 @@ def tail_context(frames, days, required_from):
     return result
 
 
-def rebuild(frames, days, membership, prefix, cutoff, reasons, *, required_from=None):
+def rebuild(frames, days, membership, prefix, cutoff, reasons, *, required_from=None,
+            stock_required_from=None):
     """Replay from a proven causal revision boundary, with whole segments.
 
-    Stock revisions and unproven global feeds still rebuild fully. EWM is
+    Deep/unproven stock revisions and unproven global feeds rebuild fully. EWM is
     price-only, but retains its complete intersecting segment even on repairs.
     """
+    if stock_required_from:
+        # Group by causal boundary; each stock keeps its own sealed prefix.
+        # The existing path still rebuilds whole intersecting price segments
+        # and guards actual prefix bytes, including noncausal helper fallbacks.
+        groups = {}
+        for code in membership.stock_id.astype(str).unique():
+            boundary = stock_required_from.get(code) if not reasons[code] else None
+            if required_from is not None:
+                boundary = min(str(pd.Timestamp(required_from).date()), boundary) if boundary else required_from
+            groups.setdefault(boundary, []).append(code)
+        chunks = []
+        for boundary, codes in groups.items():
+            subset = {k:(v.loc[v.stock_id.astype(str).isin(codes)].copy()
+                         if v is not None and 'stock_id' in v else v) for k,v in frames.items()}
+            chunks.append(rebuild(subset, days, membership.loc[membership.stock_id.astype(str).isin(codes)],
+                prefix.loc[prefix.stock_id.astype(str).isin(codes)], cutoff,
+                {c:reasons[c] for c in codes}, required_from=boundary))
+        return pd.concat(chunks,ignore_index=True).sort_values(['Date','stock_id']).reset_index(drop=True)
     if required_from is not None:
         cutoff=min(pd.Timestamp(cutoff),pd.Timestamp(required_from)-pd.Timedelta(days=1))
     membership=membership.copy();membership['Date']=pd.to_datetime(membership.Date).astype('datetime64[ns]')
@@ -238,14 +304,19 @@ def plan(out, previous):
     if not np.array_equal(old_days,days[days<=cutoff.to_datetime64()]):raise ValueError('STOP incremental calendar prefix')
     a=json.loads((previous/'sources.json').read_text());b=json.loads((out/'sources.json').read_text())
     old={r['name']:r for r in a['files']};new={r['name']:r for r in b['files']}
-    reasons={c:[] for c in codes};revision_starts=[]
+    reasons={c:[] for c in codes};revision_starts=[];stock_starts={}
+    calendar=pd.DatetimeIndex(np.load(out/'raw_calendar.npy'))
+    history=calendar[calendar<=cutoff]
+    if not len(history):raise ValueError('STOP missing stock repair calendar')
+    repair_floor=history[max(0,len(history)-STOCK_REPAIR_SESSIONS)]
     for name in sorted(set(old)|set(new)):
         x=old.get(name,{}).get('snapshot');y=new.get(name,{}).get('snapshot')
         if x:verify_record(x)
         if y:verify_record(y)
         if x and y and x['sha256']==y['sha256']:continue
         frames=[pd.read_parquet(r['path']) if r else None for r in (x,y)]
-        changed=compare_frames({name:frames[0]},{name:frames[1]},cutoff,codes,revision_starts=revision_starts)
+        changed=compare_frames({name:frames[0]},{name:frames[1]},cutoff,codes,revision_starts=revision_starts,
+            stock_revision_starts=stock_starts,repair_floor=repair_floor)
         for c in codes:reasons[c].extend(r for r in changed[c] if r!='NEW_STOCK')
     # The axes, rather than source presence, define admission; no new cohort.
     old_codes=set(np.load(previous/'codes.npy').astype(str))
@@ -265,6 +336,8 @@ def plan(out, previous):
                sources=train.identity(out/'sources.json'),baseline=train.identity(previous/'matrix_complete.json'),
                replay=train.identity(replay),implementation=train.identity(Path(__file__)),reasons=reasons,
                required_from=min(revision_starts) if revision_starts else None,
+               stock_required_from={c:d for c,d in stock_starts.items() if not reasons[c]},
+               stock_repair_sessions=STOCK_REPAIR_SESSIONS,stock_repair_floor=str(repair_floor.date()),
                inputs=[train.identity(out/p) for p in ('axes.json','raw_calendar.npy','codes.npy','membership.parquet')],
                seconds=round(time.monotonic()-started,3))
     train.write_json(out/'incremental_plan.json',proof)

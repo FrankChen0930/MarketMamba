@@ -10,7 +10,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 
-def _load(path, days):
+def _load(path, days, target_date=None):
     # Project only the date column first; avoid materializing years of numeric
     # history twice on the 11-GiB WSL host. Row-group filters retain exact values.
     names = pq.read_schema(path).names
@@ -22,8 +22,12 @@ def _load(path, days):
     normalized = pd.to_datetime(raw_dates, errors="raise")
     if normalized.isna().any():
         raise ValueError("null date key")
-    latest = sorted(normalized.unique())[-days:]
-    selected = raw_dates[normalized.isin(latest)].drop_duplicates().tolist()
+    if target_date is None:
+        mask = normalized.isin(sorted(normalized.unique())[-days:])
+    else:
+        end = pd.Timestamp(target_date)
+        mask = normalized.between(end - pd.Timedelta(days=days-1), end)
+    selected = raw_dates[mask].drop_duplicates().tolist()
     frame = pd.read_parquet(path, filters=[(date_col,"in",selected)]) if selected else pd.read_parquet(path).iloc[:0]
     if "Date" not in frame and "Week" in frame:
         frame = frame.rename(columns={"Week": "Date"})
@@ -39,7 +43,7 @@ def _load(path, days):
     return frame
 
 
-def compare_directories(formal, shadow, days=5):
+def compare_directories(formal, shadow, days=5, target_date=None):
     if days < 1:
         raise ValueError("days must be positive")
     formal, shadow = Path(formal).resolve(), Path(shadow).resolve()
@@ -49,6 +53,16 @@ def compare_directories(formal, shadow, days=5):
               "shadow": str(shadow), "latest_distinct_dates": days,
               "evidence_class": "SHADOW_ENGINEERING_ONLY", "files": []}
     names = sorted({p.name for root in (formal, shadow) for p in root.glob("*.parquet")})
+    if target_date is not None:
+        try:
+            from tools.datafetch_shadow_runner import WRITABLE, target_date as validate_date
+        except ModuleNotFoundError as exc:
+            if exc.name != 'tools':
+                raise
+            from datafetch_shadow_runner import WRITABLE, target_date as validate_date
+        validate_date(target_date)
+        names = sorted(f'{name}_raw.parquet' for name in WRITABLE)
+        result.update(target_date=target_date, window='inclusive_calendar_days')
     for name in names:
         a, b = formal / name, shadow / name
         r = {"file": name}
@@ -61,7 +75,7 @@ def compare_directories(formal, shadow, days=5):
             r.update(schema_equal=sa.equals(sb, check_metadata=False), formal_schema=str(sa.remove_metadata()),
                      shadow_schema=str(sb.remove_metadata()), formal_total_rows=pq.read_metadata(a).num_rows,
                      shadow_total_rows=pq.read_metadata(b).num_rows)
-            fa, fb = _load(a, days), _load(b, days)
+            fa, fb = _load(a, days, target_date), _load(b, days, target_date)
             dates = sorted(set(fa.Date) | set(fb.Date))[-days:]
             fa, fb = fa[fa.Date.isin(dates)].copy(), fb[fb.Date.isin(dates)].copy()
             r.update(dates=[str(d) for d in dates], formal_recent_rows=len(fa), shadow_recent_rows=len(fb),
@@ -125,13 +139,14 @@ def main():
     ap.add_argument("--formal", required=True, type=Path)
     ap.add_argument("--shadow", required=True, type=Path)
     ap.add_argument("--days", type=int, default=5)
+    ap.add_argument("--target-date")
     ap.add_argument("--output", required=True, type=Path)
     a = ap.parse_args()
     # Never write the report into either input tree.
     dest = a.output.resolve()
     if any(dest.is_relative_to(p.resolve()) for p in (a.formal,a.shadow)):
         ap.error("output must be outside both parquet input directories")
-    r = compare_directories(a.formal,a.shadow,a.days)
+    r = compare_directories(a.formal,a.shadow,a.days,a.target_date)
     dest.write_text(json.dumps(r, ensure_ascii=False, indent=2, allow_nan=False)+"\n")
     statuses = {s:sum(x["status"]==s for x in r["files"]) for s in sorted({x["status"] for x in r["files"]})}
     print(json.dumps({"output":str(dest),"files":len(r["files"]),"statuses":statuses},ensure_ascii=False))

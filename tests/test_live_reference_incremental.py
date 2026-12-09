@@ -28,6 +28,86 @@ def bits(a, b):
     assert a[live.feature_names()[:48]].to_numpy(np.float32).tobytes() == b[live.feature_names()[:48]].to_numpy(np.float32).tobytes()
 
 
+@pytest.mark.parametrize('scenario', ['weekly_late', 'weekly_revision', 'deep', 'price_deep', 'deleted', 'reordered'])
+def test_stock_revision_repair_matches_full(scenario):
+    days, new = fixture()
+    new['holdings'] = new['holdings'].loc[new['holdings'].Week.isin(days[1::5])].copy()
+    old = live.clip_sources(new, days[-2])
+    date = days[-4]
+    mask = (new['holdings'].Week == date) & (new['holdings'].stock_id == '1101')
+    if scenario == 'weekly_late':
+        old['holdings'] = old['holdings'].loc[~mask].copy()
+    elif scenario == 'weekly_revision':
+        new['holdings'].loc[mask, 'Retail_Hold_Ratio'] += 5
+    elif scenario == 'deleted':
+        new['holdings'] = new['holdings'].loc[~mask].copy()
+    elif scenario == 'reordered':
+        new['holdings'] = new['holdings'].iloc[::-1].reset_index(drop=True)
+    elif scenario == 'price_deep':
+        new['prices'].loc[new['prices'].stock_id == '1101', 'Close'] *= .9
+    else:
+        date = days[6]
+        new['holdings'].loc[(new['holdings'].Week == date) & (new['holdings'].stock_id == '1101'), 'Retail_Hold_Ratio'] += 5
+    starts = {}
+    reasons = inc.compare_frames(old, new, days[-2], ['1101','2330'],
+        stock_revision_starts=starts, repair_floor=days[-21])
+    if scenario in ('weekly_late', 'weekly_revision', 'deleted'):
+        assert not any(reasons.values())
+        assert starts == {'1101': str(date.date())}
+    else:
+        assert reasons['1101'] and not starts
+    prefix_base = live.replay_base(old, days[:-1], days[-2])
+    old_member = old['prices'][['Date','stock_id']]
+    prefix = _materialized(prefix_base, old_member)
+    member = new['prices'][['Date','stock_id']]
+    actual = inc.rebuild(new, days, member, prefix, days[-2], reasons, stock_required_from=starts)
+    expected = _materialized(live.replay_base(new, days, days[-1]), member)
+    bits(actual, expected)
+    events=pd.DataFrame(columns=['stock_id','period','available_date','revenue','scope','currency','unit','comparability_id','version','source_row'])
+    a=live.assemble(actual,days[-1],days,['1101','2330'],events,[],rows=np.arange(len(actual)))
+    b=live.assemble(expected,days[-1],days,['1101','2330'],events,[],rows=np.arange(len(expected)))
+    assert a['matrix'].shape[1] == 190
+    assert a['matrix'].tobytes() == b['matrix'].tobytes()
+
+
+def _materialized(base, member):
+    m = live.materialize_base(base, member.rename(columns={'Date':'session'}))
+    result = pd.DataFrame(m['X'], columns=live.feature_names()[:48])
+    result.insert(0, 'stock_id', m['stock_ids'])
+    result.insert(0, 'Date', pd.to_datetime(m['dates']))
+    return result
+
+
+@pytest.mark.parametrize('change', ['dtype', 'duplicate', 'missing_date', 'schema', 'signed_zero'])
+def test_stock_revision_unproven_axis_and_exact_bits(change):
+    days, new = fixture(); old = live.clip_sources(new, days[-2])
+    frame = new['holdings'].copy()
+    if change == 'dtype':
+        frame['Retail_Hold_Ratio'] = frame.Retail_Hold_Ratio.astype(np.float32)
+    elif change == 'duplicate':
+        frame = pd.concat([frame,frame.iloc[-4:-3]],ignore_index=True)
+    elif change == 'missing_date':
+        frame.loc[frame.index[-4], 'Week'] = pd.NaT
+    elif change == 'schema':
+        frame['unknown'] = 1
+    else:
+        mask=(frame.Week==days[-4]) & (frame.stock_id=='1101')
+        old['holdings'].loc[mask,'Retail_Hold_Ratio'] = 0.
+        frame.loc[mask,'Retail_Hold_Ratio'] = -0.
+    new['holdings'] = frame
+    starts = {}
+    if change == 'missing_date':
+        # A null date must not disappear silently through historical clipping.
+        assert inc.stock_revision_start(old['holdings'], frame) is None
+        return
+    reasons = inc.compare_frames(old,new,days[-2],['1101','2330'],
+        stock_revision_starts=starts,repair_floor=days[-21])
+    if change == 'signed_zero':
+        assert starts == {'1101':str(days[-4].date())} and not any(reasons.values())
+    else:
+        assert reasons['1101'] and not starts
+
+
 @pytest.mark.parametrize('scenario', ['recent3', 'remote', 'columns', 'rows', 'split'])
 def test_macro_revision_boundary_matches_full(scenario):
     days, new = fixture()
@@ -213,6 +293,33 @@ def test_macro_repair_plan_worker_and_resume(tmp_path):
     proof['required_from']=str(days[-3].date())
     train.write_json(out/'incremental_plan.json',proof)
     with pytest.raises(ValueError,match='batch identity'):train.replay_worker(str(out),0)
+
+
+def test_stock_repair_plan_worker_and_resume(tmp_path):
+    from tools import live_reference_train as train
+    import json
+    old,out,days,frames=sealed_fixture(tmp_path)
+    path=out/'source-snapshot/holdings_raw.parquet'
+    frame=pd.read_parquet(path)
+    mask=(frame.Week==days[-4]) & (frame.stock_id=='1101')
+    frame.loc[mask,'Retail_Hold_Ratio'] += 5.
+    frame.to_parquet(path,index=False)
+    document=json.loads((out/'sources.json').read_text())
+    next(r for r in document['files'] if r['name']=='holdings')['snapshot']=train.identity(path)
+    train.write_json(out/'sources.json',document)
+    proof=inc.prepare_plan(out,old)
+    assert proof['stock_required_from']=={'1101':str(days[-4].date())}
+    assert proof['stock_repair_sessions']==20 and not any(proof['reasons'].values())
+    train.replay_worker(str(out),0)
+    actual=pd.read_parquet(out/'batches/0000.parquet')
+    frames['holdings']=frame
+    full=_materialized(live.replay_base(frames,days,days[-1]),frames['prices'][['Date','stock_id']])
+    bits(actual, full)
+    assert train.replay_worker(str(out),0)[2]==0.
+    proof['stock_required_from']['1101']=str(days[-3].date())
+    train.write_json(out/'incremental_plan.json',proof)
+    with pytest.raises(ValueError,match='batch identity'):
+        train.replay_worker(str(out),0)
 
 
 @pytest.mark.parametrize('change', ['dtype', 'duplicate', 'missing_date', 'unknown_global'])

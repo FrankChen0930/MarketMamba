@@ -1,3 +1,11 @@
+## 個股來源修訂邊界的候選 authority — 2026-12-08
+
+[報告](../../reports/live_reference_incremental_stock_20261208.md)、[incremental helper](../../tools/live_reference_incremental.py)及[tests](../../tests/test_live_reference_incremental.py)界定未整合每股修訂日候選。合法唯一遞增datetime日期軸、schema／dtype不變時才能證明最早差異；最近20個observed sessions只決定repair或full，不能近似EWM或放寬數值gate。深層／未知／重複日期長表仍full；每股boundary與macro boundary取較早者，完整相交segment與原prefix guard保留。數值authority仍為原replay_base／PIT aligner／numeric quarantine／materializer／lagus／B190；沒有repin machine authority。兩份COMPLETE只作唯讀工程oracle；全市場7,531,474×48與50股182,229×190位元差異0只證明工程一致，16.18分鐘不是完整nightly SLA；專用主checkout stock-dev產物為GENERATED／DEVELOPMENT_ENGINEERING_ONLY／REFERENCE_ONLY，不改標歷史cache。舊adapter admission仍需一次full。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`；production與scheduler observed_at未變。
+
+## 指定影子日期的工程邊界 — 2026-12-08
+
+[遷移報告](../../reports/datafetch_migration_20261204.md)、[runner](../../tools/datafetch_shadow_runner.py)與離線測試只界定未整合工程候選。target_date 只在隔離執行中成為 fetch／freshness 的日期基準，正式 clone 未改；原 coverage／失敗決策與切換 gate 保留。每次裁切基準有獨立 hash，不能把裁切檔當正式 Data，亦不能拿目標窗口比對取代歷史／Volume 異動調查。未執行真實影子，無 production 或 scheduler authority 變更；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
 ## DataFetch 遷移候選權威邊界 — 2026-12-04
 
 [報告](../../reports/datafetch_migration_20261204.md)、[操作計畫](../../docs/operations/datafetch-wsl-migration.md)及新 tools/datafetch_shadow* 只界定未提交的工程候選；主 checkout `/home/frank/projects/MarketMamba/.artifacts/datafetch-migration-20261204/` 中環境版本對照、source/input hashes、run manifest 與 compare JSON 是此輪機器證據，類別 GENERATED／SHADOW_ENGINEERING_ONLY，不能升格正式 DataFetch 或 trading authority。正式 clone source HEAD／逐檔 hashes 與主 checkout identity 分開記錄，不因檔名或資料複製推定等價。

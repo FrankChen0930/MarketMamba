@@ -1,3 +1,7 @@
+## 個股修訂重播的數值邊界 — 2026-12-08
+
+[個股修訂報告](../../reports/live_reference_incremental_stock_20261208.md)記每股repair boundary與macro boundary取較早者，保留更早sealed prefix，完整重算相交price segment；最近20個observed sessions是full／repair政策，不是EWM／KD／OBV的lookback。實際prefix byte guard發現非因果fallback改動則整股full，原PIT size override、lagus、完整市場截面B190與monthly表示不改。位元oracle必須同key軸／feature order／monthly identity，任何差異STOP；工程一致性不能升格source PIT或交易readiness。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。
+
 ## Macro 修訂邊界的數值依賴 — 2026-12-03
 
 [增量 macro 報告](../../reports/live_reference_incremental_macro_20261203.md)沿原 feature_engineer 證明：價格 EWM／KD／OBV 等在 `_merge_macro` 之前計算；macro 影響其 12 欄輸出及後續 RS_5d／20d／60d，不回饋價格遞迴狀態。候選沒有拆欄近似，而是由修訂日決定所需 segment，保留該完整 segment 重算全部 raw48，保留更早的 sealed rows。原 PIT size、lagus 與完整市場截面 B190 不改。Business／FED fallback 如改變更早 prefix，實際 byte guard 轉整股 full。這是工程候選 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`，不提升 source PIT／execution 證據。

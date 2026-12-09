@@ -1,4 +1,4 @@
-"""Offline macro-repair oracle; outputs only to an explicit development root.
+"""Offline revision-repair oracle; outputs only to explicit development roots.
 
 Uses two immutable COMPLETE caches. No fetch, training, scheduling or retention.
 This tests the repair algorithm separately from baseline adapter admission:
@@ -22,13 +22,14 @@ from tools import live_reference_train as train
 
 SOURCE = Path('/home/frank/projects/MarketMamba')
 OUTPUT = SOURCE/'.artifacts/live-reference/incremental-macro-dev-20261203'
+STOCK_OUTPUT = SOURCE/'.artifacts/live-reference/incremental-stock-dev-20261208'
 
 
 def dump(root, name, value):
     train.write_json(root/name, value)
 
 
-def diagnose(old, new, out):
+def diagnose(old, new, out, *, stock_repair=False):
     records = {}
     for label, root in [('old', old), ('new', new)]:
         seal = json.loads((root/'matrix_complete.json').read_text())
@@ -47,7 +48,8 @@ def diagnose(old, new, out):
     before = pd.DatetimeIndex(np.load(old/'raw_calendar.npy'))
     if not np.array_equal(before, days[days <= before[-1]]): raise ValueError('STOP calendar prefix')
     codes = np.load(new/'codes.npy').astype(str)
-    reasons = {c: [] for c in codes}; starts = []; details = {}; cells = []
+    reasons = {c: [] for c in codes}; starts = []; stock_starts = {}; details = {}; cells = []
+    floor = before[max(0,len(before)-inc.STOCK_REPAIR_SESSIONS)]
     for name in sorted(set(records['old']) | set(records['new'])):
         a, b = (records[k].get(name) for k in ('old', 'new'))
         if a and b and a['sha256'] == b['sha256']:
@@ -59,7 +61,8 @@ def diagnose(old, new, out):
                 for start in range(0,len(codes),64):
                     chunk=list(map(str,codes[start:start+64]))
                     pair=[pd.read_parquet(r['path'],filters=[('stock_id','in',chunk)]) for r in (a,b)]
-                    changed=inc.compare_frames({name:pair[0]},{name:pair[1]},before[-1],chunk)
+                    changed=inc.compare_frames({name:pair[0]},{name:pair[1]},before[-1],chunk,
+                        stock_revision_starts=stock_starts if stock_repair else None, repair_floor=floor)
                     for c in chunk:
                         rs=[r for r in changed[c] if r!='NEW_STOCK']
                         reasons[c].extend(rs)
@@ -95,6 +98,8 @@ def diagnose(old, new, out):
         if c not in set(np.load(old/'codes.npy').astype(str)): reasons[c].append('NEW_STOCK')
     proof = dict(status='COMPLETE_ALGORITHM_TEST_ONLY', old=str(old), new=str(new), cutoff=str(before[-1].date()),
                  required_from=min(starts) if starts else None, reasons=reasons,
+                 stock_required_from={c:d for c,d in stock_starts.items() if not reasons[c]},
+                 stock_repair_sessions=inc.STOCK_REPAIR_SESSIONS,stock_repair_floor=str(floor.date()),
                  full=sum(bool(r) for r in reasons.values()), tail=sum(not r for r in reasons.values()),
                  reason_counts=dict(Counter(r for rs in reasons.values() for r in rs)), sources=details,
                  oracle_seals=[train.identity(p/'matrix_complete.json') for p in (old,new)],
@@ -120,7 +125,8 @@ def worker(old, new, out, proof, begin, selected):
         replay=train.identity(old/'replay_complete.json'),implementation=train.identity(Path(inc.__file__))), codes)
     member=pd.read_parquet(new/'membership.parquet',filters=[('stock_id','in',list(codes))])
     reasons={c:list(proof['reasons'][c]) for c in codes}
-    result=inc.rebuild(frames,days,member,prefix,proof['cutoff'],reasons,required_from=proof['required_from'])
+    result=inc.rebuild(frames,days,member,prefix,proof['cutoff'],reasons,required_from=proof['required_from'],
+        stock_required_from={c:proof.get('stock_required_from',{})[c] for c in codes if c in proof.get('stock_required_from',{})})
     path=out/f'batch-{begin:04d}.parquet';result.to_parquet(path,index=False)
     elapsed=time.monotonic()-started
     chosen=[c for c in codes if c in selected]
@@ -144,8 +150,8 @@ def worker(old, new, out, proof, begin, selected):
     return record
 
 
-def validate(old, new, out, workers):
-    started=time.monotonic();proof=diagnose(old,new,out)
+def validate(old, new, out, workers, *, stock_repair=False):
+    started=time.monotonic();proof=diagnose(old,new,out,stock_repair=stock_repair)
     codes=np.load(new/'codes.npy').astype(str)
     # Evenly spaced deterministic sample across the entire stock axis.
     selected=set(codes[np.linspace(0,len(codes)-1,50,dtype=int)])
@@ -200,10 +206,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--old',type=Path,required=True);p.add_argument('--new',type=Path,required=True)
     p.add_argument('--out',type=Path,default=OUTPUT);p.add_argument('--workers',type=int,default=3)
+    p.add_argument('--stock-repair',action='store_true')
     args=p.parse_args()
-    if args.out.resolve()!=OUTPUT or args.out.is_symlink():raise ValueError('STOP output namespace')
+    allowed = STOCK_OUTPUT if args.stock_repair else OUTPUT
+    if args.out.resolve()!=allowed or args.out.is_symlink():raise ValueError('STOP output namespace')
+    if (args.out/'diagnosis.json').exists():raise ValueError('STOP validation output already exists; preserve evidence')
     args.out.mkdir(parents=True,exist_ok=True)
-    validate(args.old,args.new,args.out,args.workers)
+    validate(args.old,args.new,args.out,args.workers,stock_repair=args.stock_repair)
 
 
 if __name__=='__main__': main()

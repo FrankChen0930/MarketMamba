@@ -1,3 +1,11 @@
+## 個股來源修訂日增量候選 — 2026-12-08
+
+[工程報告](../../reports/live_reference_incremental_stock_20261208.md)與[nightly補充](../../docs/operations/live-reference-nightly.md)記 `builder_shadow_date_and_stock_incremental`（detached base `f0b67fe1`）候選。最新兩份 COMPLETE（12/4→12/7）holdings只新增12/4的2,995股週資料，無舊值修訂；revenue新增12/1的13列及6164／11/1一格create_time。每股最早修訂日位於舊cutoff前最近20個observed sessions（本輪floor11/9）時repair，深層或未知仍full。完整相交segment、prefix guard、原numerical builders與舊baseline adapter admission保留；首次新版仍full一次。候選plan為1full／1,951tail／repair，唯一full為6164深層metadata修訂。真實工程oracle全市場7,531,474×48、最近20日38,379×48與50股182,229×190逐欄位元差異0；127相關tests passed，fetch venv A專項19passed。含診斷／額外完整oracle整輪16.18分鐘；同類nightly估20–35分鐘，非完整nightly實測。結果與實測耗時以報告及專用主checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-stock-dev-20261208/`為準。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED / REFERENCE_ONLY`；未執行資料取得／訓練／GPU／production／scheduler。Next：協調者獨立審查與Human acceptance，不把工程一致性提升為source PIT或交易證據。
+
+## DataFetch 指定影子日期候選 — 2026-12-08
+
+[既有遷移報告](../../reports/datafetch_migration_20261204.md)與[操作文件](../../docs/operations/datafetch-wsl-migration.md)新增 A 候選：shell／runner 可指定 `--target-date`，隔離注入正式 `run_daily_update(target_date=...)` 與 freshness 基準。每輪重新複製正式可寫來源並裁切 `< target_date`，記來源／baseline hashes；比對只看目標日起向前五個日曆日。修復跨午夜週六跳過寫入造成的無效比對條件，不改正式程式／排程。未做真實影子、未取資料；Volume 原因仍 UNKNOWN。`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED / SHADOW_ENGINEERING_ONLY`。Next：協調者獨立審查後今晚手動指定交易日試跑。
+
 ## DataFetch Ubuntu-24.04 遷移準備 — 2026-12-04
 
 [工程報告](../../reports/datafetch_migration_20261204.md)與[操作計畫](../../docs/operations/datafetch-wsl-migration.md)記 Human 核准有界準備：新 `/home/frank/.venvs/marketmamba-fetch` 為 Python 3.11.15，34 個 fetch runtime 套件版本與舊匯出相同；原指定路徑的 Python 3.12 環境已盤點保留。新影子 helper 僅執行正式 clone 的唯讀程式，config 路徑預先定向，20 份 input 共 727,153,382 bytes 複製到主 checkout `.artifacts/datafetch-migration-20261204/shadow-data/`。合成比對／guard 測試 11 passed。

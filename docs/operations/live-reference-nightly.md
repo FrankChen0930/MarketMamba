@@ -1,3 +1,13 @@
+# 個股來源最早修訂日增量候選 — 2026-12-08
+
+`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。[工程報告](../../reports/live_reference_incremental_stock_20261208.md)記本輪兩份 COMPLETE 的 holdings／revenue 先行診斷及位元 oracle。這是 builder 候選，nightly／scheduler 尚未採用。
+
+個股歷史變動不再一律 full：只有每股唯一遞增 datetime 日期軸、相同 schema／dtype 可證明時，取新增／刪除鍵與逐欄 primitive bits 的最早差異日。舊 cutoff 前最近20個 observed sessions 為repair floor；晚近變動記每股 `stock_required_from`，深層改寫與未知仍 full。財報等長表的重複日期尚未認證，仍full。每股 boundary 與macro `required_from` 取較早者；保留更早sealed rows，完整重算相交price segment，不用K日近似遞迴狀態。原prefix byte guard／fallback full不變。
+
+plan／batch identity綁每股boundary；修改plan後不得重用舊batch。舊cache的adapter implementation admission未放寬，首次整合仍須full一次。同類夜間暫估20–35分鐘，本輪離線oracle含診斷／額外50股完整builder共16.18分鐘，全市場7,531,474×48、最近20日38,379×48及50股182,229×190位元差異0。完整nightly尚未實測，不是SLA；深層價格全歷史改寫仍可能耗時80–100分鐘以上。
+
+離線oracle沿用 `tools/live_reference_macro_validation.py --stock-repair --old <old COMPLETE> --new <new COMPLETE> --out /home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-stock-dev-20261208 --workers 3`。它只讀current caches，輸出固定隔離namespace；已有diagnosis即STOP以保護證據，不可刪掉current既有目錄重跑。不呼叫fetch／training／publish／retention；任何base48或B190位元差異STOP。最終通過數值及實測耗時見報告與validation.json，不以這段操作說明取代驗收。
+
 # Macro 修訂邊界增量候選 — 2026-12-03
 
 `UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。本段只描述 `builder_macro_incremental` 的候選，不表示 nightly 已採用；沒有改動排程、production 或既有 cache。[工程報告](../../reports/live_reference_incremental_macro_20261203.md)記錄真實兩 vintage 的診斷、位元驗證與耗時限制。

@@ -1,3 +1,11 @@
+## 指定影子日期與個股來源增量 builder — 2026-12-08
+
+- Purpose／owner／task：Human 指派 Codex builder，namespace `job-run-mxekyzfv-9beace`；A 優先的指定資料日期影子 helper、B 個股來源最早修訂日 repair 與離線 oracle，無其他 agents。
+- Path／branch／base：`/home/frank/projects/MarketMamba/.worktrees/ruflo-workers/run-mxekyzfv-9beace/builder_shadow_date_and_stock_incremental`，detached HEAD／base `f0b67fe1afa4ec38fcef1a1a554b7513d2f3b141`；created UNKNOWN、接手 2026-12-08、retired N/A，起始 clean。未新增／移除 worktree，Human 禁止 commit／push／merge。
+- State／authority：[A 報告](../../reports/datafetch_migration_20261204.md)與[B 報告](../../reports/live_reference_incremental_stock_20261208.md)記候選證據及完成限制；A19tests、全部相關127tests與B全市場48／50股190位元差異0，工程完成待獨立審查與Human acceptance；`UNMERGED / NOT_DEPLOYED / NOT_ACCEPTED`。工程完成不等於 Human acceptance；不改 baseline adapter admission／數值 builder／source PIT gate。
+- Merge／artifact dependencies：tools／tests／docs／knowledge 為 coherent patch；B GENERATED 產物僅主 checkout `/home/frank/projects/MarketMamba/.artifacts/live-reference/incremental-stock-dev-20261208/`；既有 current caches 唯讀。A 沿用既有 namespace，未跑真實影子。正式 Data／模型／production／排程均未修改，無 GPU／資料取得。
+- Safe removal：目前不可移除。協調者須先保存未提交 patch、報告與 artifact identities，確認無唯一證據或相依，另行決定 retirement。
+
 ## 參考線 macro 修訂增量 builder — 2026-12-03
 
 - Purpose／owner／task：Human 指派 Codex `builder_macro_incremental`，namespace `job-run-mx8mz1ed-f38794`；診斷兩份 COMPLETE cache、修訂日增量與 CPU byte oracle，無其他 agents。
