@@ -15480,6 +15480,36 @@
       "reason": "T6_LAST_CLOSE",
       "signal_date": null,
       "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-10",
+      "stock_id": "6141",
+      "name": "柏承",
+      "side": "SELL",
+      "shares": 31.770046509761173,
+      "price": 26.72325,
+      "notional": 848.9988953919752,
+      "commission": 1.2098234259335647,
+      "tax": 2.546996686175926,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-10",
+      "stock_id": "6417",
+      "name": "韋僑",
+      "side": "SELL",
+      "shares": 11.22136592986214,
+      "price": 93.80610152435302,
+      "notional": 1052.632591658564,
+      "commission": 1.5000014431134538,
+      "tax": 3.1578977749756922,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
     }
   ],
   "missing_name_count": 0
