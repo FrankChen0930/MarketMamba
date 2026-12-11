@@ -15510,6 +15510,21 @@
       "reason": "T6_LAST_CLOSE",
       "signal_date": null,
       "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-11",
+      "stock_id": "6953",
+      "name": "家碩",
+      "side": "SELL",
+      "shares": 5.089691062689744,
+      "price": 194.805,
+      "notional": 991.4972674672757,
+      "commission": 1.412883606140868,
+      "tax": 2.974491802401827,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
     }
   ],
   "missing_name_count": 0
