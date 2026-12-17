@@ -15555,6 +15555,21 @@
       "reason": "T6_LAST_CLOSE",
       "signal_date": null,
       "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-17",
+      "stock_id": "6870",
+      "name": "騰雲",
+      "side": "SELL",
+      "shares": 2.050523018062055,
+      "price": 530.469,
+      "notional": 1087.7388948683604,
+      "commission": 1.5500279251874136,
+      "tax": 3.2632166846050814,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
     }
   ],
   "missing_name_count": 0
