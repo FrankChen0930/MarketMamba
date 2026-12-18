@@ -13,6 +13,9 @@
   "evidence_class": "REFERENCE_ONLY_CURRENT_VINTAGE_NOT_PIT_CERTIFIED",
   "amount_proxy": "adjusted_close_x_volume",
   "policy": {
+    "policy_version": 2,
+    "rebalance_mode": "DELTA",
+    "max_signal_age_sessions": 3,
     "initial_capital": 1000000.0,
     "top_n": 30,
     "rebalance_sessions": 20,

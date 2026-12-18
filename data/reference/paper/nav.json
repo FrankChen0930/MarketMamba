@@ -3,100 +3,100 @@
   "rows": [
     {
       "date": "2026-11-30",
-      "nav": 1035083.3733885149,
+      "nav": 1035083.3733885153,
       "benchmark_nav": 1016607.9214347277,
-      "return_since_inception": 0.03508337338851475,
+      "return_since_inception": 0.035083373388515415,
       "benchmark_return_since_inception": 0.016607921434727668
     },
     {
       "date": "2026-12-01",
-      "nav": 1114785.0289051153,
+      "nav": 1114785.0289051158,
       "benchmark_nav": 1048779.8998760171,
-      "return_since_inception": 0.11478502890511533,
+      "return_since_inception": 0.11478502890511577,
       "benchmark_return_since_inception": 0.04877989987601716
     },
     {
       "date": "2026-12-02",
-      "nav": 1079664.1697833012,
+      "nav": 1079664.1697833017,
       "benchmark_nav": 1031851.4852200645,
-      "return_since_inception": 0.07966416978330115,
+      "return_since_inception": 0.0796641697833016,
       "benchmark_return_since_inception": 0.031851485220064424
     },
     {
       "date": "2026-12-03",
-      "nav": 1158503.2783180468,
+      "nav": 1158503.2783180473,
       "benchmark_nav": 1066174.4358669352,
-      "return_since_inception": 0.1585032783180469,
+      "return_since_inception": 0.15850327831804734,
       "benchmark_return_since_inception": 0.06617443586693517
     },
     {
       "date": "2026-12-04",
-      "nav": 1104219.6795669512,
+      "nav": 1104219.6795669517,
       "benchmark_nav": 1048381.4871606262,
-      "return_since_inception": 0.10421967956695122,
+      "return_since_inception": 0.10421967956695166,
       "benchmark_return_since_inception": 0.04838148716062629
     },
     {
       "date": "2026-12-07",
-      "nav": 1001983.8381503846,
+      "nav": 1001983.8381503851,
       "benchmark_nav": 998215.7971830397,
-      "return_since_inception": 0.001983838150384498,
+      "return_since_inception": 0.0019838381503851643,
       "benchmark_return_since_inception": -0.0017842028169602342
     },
     {
       "date": "2026-12-08",
-      "nav": 1011495.5862432943,
+      "nav": 1011495.5862432948,
       "benchmark_nav": 1018019.0137060087,
-      "return_since_inception": 0.011495586243294387,
+      "return_since_inception": 0.01149558624329483,
       "benchmark_return_since_inception": 0.01801901370600878
     },
     {
       "date": "2026-12-09",
-      "nav": 1000859.271497771,
+      "nav": 1000859.2714977715,
       "benchmark_nav": 1009423.5790785796,
-      "return_since_inception": 0.0008592714977710969,
+      "return_since_inception": 0.000859271497771541,
       "benchmark_return_since_inception": 0.009423579078579492
     },
     {
       "date": "2026-12-10",
-      "nav": 1020263.2914570542,
+      "nav": 1020263.2914570547,
       "benchmark_nav": 1032662.0177352543,
-      "return_since_inception": 0.02026329145705419,
+      "return_since_inception": 0.020263291457054633,
       "benchmark_return_since_inception": 0.032662017735254345
     },
     {
       "date": "2026-12-11",
-      "nav": 922411.1333473801,
+      "nav": 922411.1333473806,
       "benchmark_nav": 978613.7106625746,
-      "return_since_inception": -0.07758886665261988,
+      "return_since_inception": -0.07758886665261944,
       "benchmark_return_since_inception": -0.021386289337425368
     },
     {
       "date": "2026-12-14",
-      "nav": 879923.3297292136,
+      "nav": 879923.3297292141,
       "benchmark_nav": 969650.5694804066,
-      "return_since_inception": -0.12007667027078639,
+      "return_since_inception": -0.12007667027078595,
       "benchmark_return_since_inception": -0.03034943051959338
     },
     {
       "date": "2026-12-15",
-      "nav": 846980.3893720647,
+      "nav": 846980.3893720652,
       "benchmark_nav": 956482.5049412742,
-      "return_since_inception": -0.15301961062793523,
+      "return_since_inception": -0.1530196106279348,
       "benchmark_return_since_inception": -0.04351749505872582
     },
     {
       "date": "2026-12-16",
-      "nav": 877931.7615038464,
+      "nav": 877931.7615038469,
       "benchmark_nav": 976542.4621423731,
-      "return_since_inception": -0.12206823849615367,
+      "return_since_inception": -0.12206823849615311,
       "benchmark_return_since_inception": -0.023457537857626942
     },
     {
       "date": "2026-12-17",
-      "nav": 945833.3113591362,
+      "nav": 945833.3113591367,
       "benchmark_nav": 1013650.6958998217,
-      "return_since_inception": -0.054166688640863714,
+      "return_since_inception": -0.05416668864086327,
       "benchmark_return_since_inception": 0.013650695899821708
     }
   ]
