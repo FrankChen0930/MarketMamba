@@ -15570,6 +15570,21 @@
       "reason": "T6_LAST_CLOSE",
       "signal_date": null,
       "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-21",
+      "stock_id": "6588",
+      "name": "東典光電",
+      "side": "SELL",
+      "shares": 14.33303836433435,
+      "price": 74.72520304870605,
+      "notional": 1071.0392020797779,
+      "commission": 1.5262308629636836,
+      "tax": 3.2131176062393334,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
     }
   ],
   "missing_name_count": 0
