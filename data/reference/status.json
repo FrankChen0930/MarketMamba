@@ -1,15 +1,13 @@
 {
   "schema_version": 2,
-  "reference_status": "BLOCKED",
-  "reasons": [
-    "inst:SOURCE_COVERAGE_BELOW_80_PERCENT_OR_HISTORY_UNKNOWN"
-  ],
-  "latest_signal_date": "2026-12-28",
+  "reference_status": "OK",
+  "reasons": [],
+  "latest_signal_date": "2026-12-29",
   "paper_status": "ACTIVE",
   "paper_as_of": "2026-12-30",
   "paper_start_date": "2026-11-30",
   "pending_open": null,
-  "signal_count": 40,
+  "signal_count": 41,
   "last_rebalance_date": "2026-12-29",
   "late_signal_count": 20,
   "evidence_class": "REFERENCE_ONLY_CURRENT_VINTAGE_NOT_PIT_CERTIFIED",
@@ -32,10 +30,10 @@
   "disclaimer": "僅供研究與模擬參考，非投資建議。",
   "monthly_source_as_of": "2026-12-24",
   "monthly_latest_effective_session": "2026-12-28",
-  "monthly_age_sessions": 0,
-  "monthly_age_days": 4,
+  "monthly_age_sessions": 1,
+  "monthly_age_days": 5,
   "monthly_stale_threshold_sessions": 21,
-  "monthly_value_count": 1625,
+  "monthly_value_count": 1621,
   "monthly_stale_count": 0,
   "monthly_stale_ratio": 0.0
 }
