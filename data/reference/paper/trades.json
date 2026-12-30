@@ -31800,6 +31800,21 @@
       "reason": "REBALANCE",
       "signal_date": "2026-12-28",
       "price_basis": "adjusted_ledger"
+    },
+    {
+      "book": "benchmark",
+      "date": "2026-12-30",
+      "stock_id": "8016",
+      "name": "矽創",
+      "side": "SELL",
+      "shares": 4.578887253573303,
+      "price": 260.739,
+      "notional": 1193.8944836094493,
+      "commission": 1.7012996391434652,
+      "tax": 3.581683450828348,
+      "reason": "T6_LAST_CLOSE",
+      "signal_date": null,
+      "price_basis": "adjusted_ledger"
     }
   ],
   "missing_name_count": 0
